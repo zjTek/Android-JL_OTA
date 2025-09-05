@@ -208,7 +208,7 @@ open class BaseBluetoothFragment : BaseFragment() {
         callback = null
     }
 
-    private fun showOperationTipsDialog(content: String, method: () -> Unit) {
+    fun showOperationTipsDialog(content: String, method: () -> Unit) {
         if (!isFragmentValid) return
         TipsDialog.Builder()
             .title(getString(R.string.tips))

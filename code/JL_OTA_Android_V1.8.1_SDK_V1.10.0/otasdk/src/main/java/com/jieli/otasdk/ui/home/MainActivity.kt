@@ -101,13 +101,13 @@ class MainActivity : BaseActivity() {
 
     fun switchSubFragment(itemIndex: Int) {
         if (!isValidActivity()) return
-        val selectedItemId = when (itemIndex) {
-            TAB_UPDATE -> R.id.action_upgrade
-            TAB_SETTING -> R.id.action_setting
-            else -> R.id.action_connect
-        }
-        binding.bnvMainBottom.selectedItemId = selectedItemId
-        binding.vp2Container.setCurrentItem(itemIndex, true)
+//        val selectedItemId = when (itemIndex) {
+//            TAB_UPDATE -> R.id.action_upgrade
+////            TAB_SETTING -> R.id.action_setting
+////            else -> R.id.action_connect
+//        }
+//        binding.bnvMainBottom.selectedItemId = selectedItemId
+//        binding.vp2Container.setCurrentItem(itemIndex, true)
     }
 
     private fun switchSubFragment(itemIndex: Int, smoothScroll: Boolean) {
@@ -124,11 +124,12 @@ class MainActivity : BaseActivity() {
             "App Version : $appVersion($appVersionCode)"
         )
         val isAutoTest = configViewModel.isAutoTest()
-        val fragments = if (isAutoTest) {
-            arrayOf<Fragment>(ScanFragment(), OtaAutoTestFragment(), SettingsFragment())
-        } else {
-            arrayOf<Fragment>(ScanFragment(), OtaFragment(), SettingsFragment())
-        }
+//        val fragments = if (isAutoTest) {
+//            arrayOf<Fragment>(ScanFragment(), OtaAutoTestFragment(), SettingsFragment())
+//        } else {
+//            arrayOf<Fragment>(ScanFragment(), OtaFragment(), SettingsFragment())
+//        }
+        val fragments = listOf(OtaFragment())
         binding.vp2Container.also {
             it.isUserInputEnabled = false
             it.offscreenPageLimit = 3
@@ -146,42 +147,42 @@ class MainActivity : BaseActivity() {
         (childView as? RecyclerView)?.overScrollMode = View.OVER_SCROLL_NEVER
 
         binding.bnvMainBottom.itemIconTintList = null//不隐藏显示不出原来的logo
-        binding.bnvMainBottom.setOnItemSelectedListener { menuItem ->
-            var isJumpSwitchFragment = false
-            when (menuItem.itemId) {
-                R.id.action_connect, R.id.action_upgrade -> {
-                    if (configViewModel.isChangeConfig()) {//未保存设置
-                        isJumpSwitchFragment = true
-                    }
-                }
-            }
-            if (isJumpSwitchFragment) {
-                lifecycleScope.launch(Dispatchers.Main) { //要延时，否则刷新失败
-                    delay(50)
-                    binding.bnvMainBottom.selectedItemId = R.id.action_setting
-                    TipsDialog.Builder()
-                        .content(getString(R.string.setting_no_save))
-                        .cancelBtn(getString(R.string.ignore)) { dialog, _ ->
-                            dialog.dismiss()
-                            configViewModel.saveConfiguration(false)
-                        }
-                        .confirmBtn(getString(R.string.save)) { dialog, _ ->
-                            dialog.dismiss()
-                            configViewModel.saveConfiguration(true)
-                        }.also {
-                            it.cancelable = false
-                        }.build().show(supportFragmentManager, TipsDialog::class.simpleName)
-                }
-                return@setOnItemSelectedListener true
-            }
-            val itemIndex = when (menuItem.itemId) {
-                R.id.action_upgrade -> TAB_UPDATE
-                R.id.action_setting -> TAB_SETTING
-                else -> TAB_CONNECT
-            }
-            switchSubFragment(itemIndex, false)
-            return@setOnItemSelectedListener true
-        }
+//        binding.bnvMainBottom.setOnItemSelectedListener { menuItem ->
+//            var isJumpSwitchFragment = false
+//            when (menuItem.itemId) {
+//                R.id.action_connect, R.id.action_upgrade -> {
+//                    if (configViewModel.isChangeConfig()) {//未保存设置
+//                        isJumpSwitchFragment = true
+//                    }
+//                }
+//            }
+////            if (isJumpSwitchFragment) {
+////                lifecycleScope.launch(Dispatchers.Main) { //要延时，否则刷新失败
+////                    delay(50)
+////                    binding.bnvMainBottom.selectedItemId = R.id.action_setting
+////                    TipsDialog.Builder()
+////                        .content(getString(R.string.setting_no_save))
+////                        .cancelBtn(getString(R.string.ignore)) { dialog, _ ->
+////                            dialog.dismiss()
+////                            configViewModel.saveConfiguration(false)
+////                        }
+////                        .confirmBtn(getString(R.string.save)) { dialog, _ ->
+////                            dialog.dismiss()
+////                            configViewModel.saveConfiguration(true)
+////                        }.also {
+////                            it.cancelable = false
+////                        }.build().show(supportFragmentManager, TipsDialog::class.simpleName)
+////                }
+////                return@setOnItemSelectedListener true
+////            }
+//            val itemIndex = when (menuItem.itemId) {
+//                R.id.action_upgrade -> TAB_UPDATE
+////                R.id.action_setting -> TAB_SETTING
+//                else -> TAB_CONNECT
+//            }
+//            switchSubFragment(itemIndex, false)
+//            return@setOnItemSelectedListener true
+//        }
     }
 
     private fun handleIntent(intent: Intent?) {

@@ -2,6 +2,7 @@ package com.jieli.otasdk.ui.ota
 
 
 import android.Manifest
+import android.annotation.SuppressLint
 import android.bluetooth.BluetoothDevice
 import android.content.ActivityNotFoundException
 import android.os.Build
@@ -36,25 +37,50 @@ import com.jieli.otasdk.util.AppUtil
 import com.jieli.otasdk.util.DeviceUtil
 import com.jieli.otasdk.util.UIHelper
 import com.jieli.otasdk.util.getView
+import com.jieli.otasdk.data.model.ScanResult
+import com.jieli.otasdk.data.model.device.ScanDevice
+import com.jieli.otasdk.ui.device.ConnectViewModel
+import com.jieli.otasdk.ui.device.BaseBluetoothFragment
+import com.jieli.otasdk.util.PermissionUtil
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+import androidx.lifecycle.lifecycleScope
+import com.jieli.otasdk.tool.ota.ble.BleManager
 import permissions.dispatcher.NeedsPermission
+import permissions.dispatcher.OnNeverAskAgain
 import permissions.dispatcher.OnPermissionDenied
 import permissions.dispatcher.OnShowRationale
 import permissions.dispatcher.PermissionRequest
 import permissions.dispatcher.RuntimePermissions
 
 
+
 /**
  * 升级界面
  */
 @RuntimePermissions
-class OtaFragment : BaseFileFragment() {
+class OtaFragment : BaseBluetoothFragment() {
 
     private lateinit var binding: FragmentOtaBinding
     private lateinit var otaViewModel: OTAViewModel
     private lateinit var downloadFileViewModel: DownloadFileViewModel
+    private lateinit var connectViewModel: ConnectViewModel
     private lateinit var adapter: FileAdapter
 
     private lateinit var filePickerLauncher: ActivityResultLauncher<String>
+    
+    // Auto OTA properties
+    private var isAutoModeEnabled = false
+    private var deviceNameFilter = ""
+    private var isAutoScanning = false
+    private var isAutoConnecting = false
+    private var isAutoOtaInProgress = false
+    
+    // Version management
+    private var selectedFileVersion: String? = null
+    private val deviceVersionMap = mutableMapOf<String, String>() // MAC -> Version
+    private var currentScannedDevices = mutableListOf<ScanDevice>()
+    private var currentDeviceIndex = 0
 
     private val qrCodeLauncher = registerForActivityResult(StartActivityForResult()) { result ->
         if (null == result) return@registerForActivityResult
@@ -98,8 +124,10 @@ class OtaFragment : BaseFileFragment() {
         otaViewModel = ViewModelProvider(requireActivity())[OTAViewModel::class.java]
         downloadFileViewModel =
             ViewModelProvider(requireActivity())[DownloadFileViewModel::class.java]
+        connectViewModel = ViewModelProvider(requireActivity())[ConnectViewModel::class.java]
         initUI()
         observeCallback()
+        observeAutoModeCallbacks()
         updateOTAConnectionUI(otaViewModel.isConnected(), otaViewModel.getConnectedDevice())
     }
 
@@ -116,10 +144,20 @@ class OtaFragment : BaseFileFragment() {
     ) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
         onRequestPermissionsResult(requestCode, grantResults)
+        
+        // Handle external storage permission
+        if (requestCode == 1001) {
+            if (grantResults.isNotEmpty() && grantResults[0] == android.content.pm.PackageManager.PERMISSION_GRANTED) {
+                onStorageSuccess()
+            } else {
+                onStorageFail()
+            }
+        }
     }
 
     override fun onDestroy() {
         super.onDestroy()
+        disableAutoMode()
         otaViewModel.destroy()
     }
 
@@ -172,6 +210,20 @@ class OtaFragment : BaseFileFragment() {
         binding.rvFileList.layoutManager = LinearLayoutManager(requireContext())
         binding.rvFileList.adapter = adapter
 
+        // Initialize auto mode UI
+//        binding.switchAutoMode.setOnCheckedChangeListener { _, isChecked ->
+//            if (isChecked) {
+//                val filter = binding.etDeviceFilter.text.toString().trim()
+//                enableAutoMode(filter)
+//                binding.tvAutoStatus.text = "Auto mode enabled - scanning for devices..."
+//                binding.etDeviceFilter.isEnabled = false
+//            } else {
+//                disableAutoMode()
+//                binding.tvAutoStatus.text = "Auto mode disabled"
+//                binding.etDeviceFilter.isEnabled = true
+//            }
+//        }
+
         binding.ibtnFileOperation.setOnClickListener { view ->
             tryToCheckStorageEnvironment {
                 if (it == true) {
@@ -212,12 +264,18 @@ class OtaFragment : BaseFileFragment() {
                 showTips(getString(R.string.ota_please_chose_file))
                 return@setOnClickListener
             }
-            if (otaViewModel.getDeviceInfo() == null) {
-                showTips(getString(R.string.bt_not_connect_device))
-                return@setOnClickListener
-            }
-            showOTADialog()
-            otaViewModel.startOTA(pathList[0])
+//            if (otaViewModel.getDeviceInfo() == null) {
+//                showTips(getString(R.string.bt_not_connect_device))
+//                return@setOnClickListener
+//            }
+
+            val filter = binding.etDeviceFilter.text.toString().trim()
+            enableAutoMode(filter)
+
+
+
+//            showOTADialog()
+//            otaViewModel.startOTA(pathList[0])
         }
     }
 
@@ -235,6 +293,14 @@ class OtaFragment : BaseFileFragment() {
             }
             adapter.onUpdateDataList(fileList)
             adapter.setList(fileList)
+            
+            // Extract version from selected file if any
+            val selectedFiles = adapter.getSelectedItems()
+            if (selectedFiles.isNotEmpty()) {
+                val fileName = selectedFiles[0]
+                selectedFileVersion = extractVersionFromFileName(fileName)
+                JL_Log.d(TAG, "Extracted version from file '$fileName': $selectedFileVersion")
+            }
         }
         otaViewModel.otaConnectionMLD.observe(viewLifecycleOwner) { otaConnection ->
             JL_Log.d(TAG, "otaConnection", "$otaConnection")
@@ -264,12 +330,265 @@ class OtaFragment : BaseFileFragment() {
                             otaViewModel.isDeviceConnected(otaEnd.device),
                             otaEnd.device
                         )
+                        
+                        // Handle auto mode loop after OTA completion
+                        if (isAutoModeEnabled && isAutoOtaInProgress) {
+                            isAutoOtaInProgress = false
+                            JL_Log.d(TAG, "Auto OTA completed, updating version map")
+                            updateAutoStatus("OTA completed - updating version map...")
+                            
+                            // Update device version map with the uploaded version
+                            updateDeviceVersionAfterOTA()
+                            
+                            // Disconnect current device and restart the auto process
+                            otaEnd.device?.let { device ->
+                                connectViewModel.disconnectBtDevice(device)
+                            }
+                            lifecycleScope.launch {
+                                delay(3000) // Wait 3 seconds before restarting
+                                startAutoScan()
+                            }
+                        }
                     }
                 }
             }
         }
     }
 
+    @SuppressLint("MissingPermission")
+    private fun observeAutoModeCallbacks() {
+        // Observe scan results for auto mode
+        connectViewModel.scanResultMLD.observe(viewLifecycleOwner) { result ->
+            if (!isAutoModeEnabled || !isFragmentValid) return@observe
+            
+            when (result.state) {
+                ScanResult.SCAN_STATUS_IDLE -> {  // Scan finished
+                    if (isAutoScanning) {
+                        isAutoScanning = false
+                        // Filter devices by version and start processing
+                        val allDevices = connectViewModel.scanDeviceList
+                        currentScannedDevices = filterDevicesByVersion(allDevices).toMutableList()
+                        currentDeviceIndex = 0
+                        
+                        JL_Log.d(TAG, "Scan finished. Found ${currentScannedDevices.size} devices needing OTA")
+                        updateAutoStatus("Found ${currentScannedDevices.size} devices needing OTA")
+                        
+                        if (currentScannedDevices.isNotEmpty()) {
+                            processNextDevice()
+                        } else {
+                            JL_Log.d(TAG, "No devices need OTA, restarting scan")
+                            lifecycleScope.launch {
+                                delay(3000)
+                                startAutoScan()
+                            }
+                        }
+                    }
+                }
+                ScanResult.SCAN_STATUS_SCANNING -> { // Scan started
+                    if (isAutoScanning) {
+                        JL_Log.d(TAG, "Auto scan started")
+                        updateAutoStatus("Scanning for devices...")
+                    }
+                }
+                ScanResult.SCAN_STATUS_FOUND_DEV -> { // Device found
+                    // Just collect devices, processing happens when scan is idle
+                }
+            }
+        }
+        
+        // Observe device connection for auto mode
+        connectViewModel.deviceConnectionMLD.observe(viewLifecycleOwner) { deviceConnection ->
+            if (!isAutoModeEnabled || !isFragmentValid) return@observe
+            
+            when (deviceConnection.state) {
+                StateCode.CONNECTION_OK -> { // Device connected
+                    if (isAutoConnecting) {
+                        isAutoConnecting = false
+                        if (otaViewModel.getDeviceInfo() != null) {
+                            JL_Log.d(TAG, "Auto connected to device: ${otaViewModel.getDeviceInfo()}")
+                            updateAutoStatus("Connected to device - reading version...")
+                            
+                            // Read device version via BLE command 0x39
+                            lifecycleScope.launch {
+                                delay(1000) // Wait for connection to stabilize
+                                readDeviceVersion()
+                            }
+                        }
+                    }
+                }
+                StateCode.CONNECTION_FAILED, StateCode.CONNECTION_DISCONNECT -> { // Connection failed
+                    if (isAutoConnecting) {
+                        isAutoConnecting = false
+                        JL_Log.w(TAG, "Auto connection failed, restarting scan")
+                        // Restart the auto process
+                        lifecycleScope.launch {
+                            delay(2000) // Wait 2 seconds before restarting
+                            startAutoScan()
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    @SuppressLint("MissingPermission")
+    private fun isValidDeviceForAutoMode(scanDevice: ScanDevice): Boolean {
+        if (deviceNameFilter.isEmpty()) return true
+        
+        val deviceName = scanDevice.device.name ?: scanDevice.device.address
+        return deviceName.startsWith(deviceNameFilter, ignoreCase = true)
+    }
+
+    @SuppressLint("MissingPermission")
+    private fun connectToFirstValidDevice(scanDevice: ScanDevice) {
+//        val validDevices = connectViewModel.scanDeviceList.filter { isValidDeviceForAutoMode(it) }
+//        if (validDevices.isNotEmpty()) {
+//            val firstDevice = validDevices.first()
+//            JL_Log.d(TAG, "Auto connecting to first valid device: ${firstDevice.device.name}")
+            isAutoConnecting = true
+            connectViewModel.connectBtDevice(scanDevice.device)
+//        } else {
+//            JL_Log.w(TAG, "No valid devices found for auto mode, restarting scan")
+//            // Restart scan if no valid devices found
+//            lifecycleScope.launch {
+//                delay(3000) // Wait 3 seconds before restarting
+//                startAutoScan()
+//            }
+//        }
+    }
+
+    private fun startAutoOTA() {
+        if (isAutoOtaInProgress) return
+        
+        val pathList = adapter.getSelectedItems()
+        if (pathList.isEmpty()) {
+            JL_Log.w(TAG, "No OTA file selected for auto mode")
+            // Restart the process
+            lifecycleScope.launch {
+                delay(2000)
+                startAutoScan()
+            }
+            return
+        }
+        
+        if (otaViewModel.getDeviceInfo() == null) {
+            JL_Log.w(TAG, "Device info not available for auto OTA")
+            return
+        }
+        
+        JL_Log.d(TAG, "Starting auto OTA with file: ${pathList[0]}")
+        isAutoOtaInProgress = true
+        updateAutoStatus("OTA in progress...")
+        showOTADialog()
+        otaViewModel.startOTA(pathList[0])
+    }
+
+    private fun startAutoScan() {
+        if (!isAutoModeEnabled || isAutoScanning) return
+        
+        if (!PermissionUtil.hasBluetoothPermission(requireContext()) || 
+            !PermissionUtil.hasLocationPermission(requireContext())) {
+            JL_Log.w(TAG, "Missing permissions for auto scan")
+            return
+        }
+        
+        tryToCheckBluetoothEnvironment(false) { isBluetoothOk ->
+            if (isBluetoothOk) {
+                isAutoScanning = true
+                connectViewModel.startScan()
+                JL_Log.d(TAG, "Started auto scan with filter: '$deviceNameFilter'")
+            }
+        }
+    }
+
+    fun enableAutoMode(deviceNameFilter: String) {
+        this.deviceNameFilter = deviceNameFilter
+        this.isAutoModeEnabled = true
+        
+        // Ensure we have a selected file version
+        val selectedFiles = adapter.getSelectedItems()
+        if (selectedFiles.isNotEmpty()) {
+            val fileName = selectedFiles[0]
+            selectedFileVersion = extractVersionFromFileName(fileName)
+            JL_Log.d(TAG, "Auto mode enabled with file version: $selectedFileVersion")
+        } else {
+            JL_Log.w(TAG, "No file selected for auto mode")
+            showTips(getString(R.string.ota_please_chose_file))
+            return
+        }
+        
+        JL_Log.d(TAG, "Auto mode enabled with filter: '$deviceNameFilter'")
+        updateAutoStatus("Auto mode enabled - scanning for devices...")
+        startAutoScan()
+    }
+
+    fun disableAutoMode() {
+        isAutoModeEnabled = false
+        isAutoScanning = false
+        isAutoConnecting = false
+        isAutoOtaInProgress = false
+        connectViewModel.stopScan()
+        updateAutoStatus("Auto mode disabled")
+        JL_Log.d(TAG, "Auto mode disabled")
+    }
+
+    private fun updateAutoStatus(status: String) {
+        if (isFragmentValid) {
+            binding.tvAutoStatus.text = status
+        }
+    }
+
+    // Storage environment check methods (from BaseFileFragment)
+    private var storageCallback: androidx.core.util.Consumer<Boolean>? = null
+
+    fun tryToCheckStorageEnvironment(callback: androidx.core.util.Consumer<Boolean>) {
+        if (this.storageCallback != null) return
+        this.storageCallback = callback
+        checkExternalStorageEnvironment()
+    }
+
+    @NeedsPermission(Manifest.permission.READ_EXTERNAL_STORAGE)
+    fun grantExternalPermission() {
+        dismissPermissionTipsDialog()
+        onStorageSuccess()
+    }
+
+    @OnShowRationale(Manifest.permission.READ_EXTERNAL_STORAGE)
+    fun showRationaleForStoragePermission(request: PermissionRequest) {
+        request.proceed()
+    }
+
+    @OnNeverAskAgain(Manifest.permission.READ_EXTERNAL_STORAGE)
+    fun onStoragePermissionsNeverAskAgain() {
+        onStoragePermissionsDenied()
+    }
+
+    @OnPermissionDenied(Manifest.permission.READ_EXTERNAL_STORAGE)
+    fun onStoragePermissionsDenied() {
+        dismissPermissionTipsDialog()
+        showOperationTipsDialog(getString(R.string.grant_external_storage_permission)) {
+            goToAppDetailsSettings()
+        }
+    }
+
+    private fun checkExternalStorageEnvironment() {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU && !PermissionUtil.hasReadStoragePermission(requireContext())) {
+            showPermissionTipsDialog(getString(R.string.grant_external_storage_permission))
+            requestPermissions(arrayOf(Manifest.permission.READ_EXTERNAL_STORAGE), 1001)
+            return
+        }
+        onStorageSuccess()
+    }
+
+    private fun onStorageSuccess() {
+        storageCallback?.accept(true)
+        storageCallback = null
+    }
+
+    private fun onStorageFail() {
+        storageCallback?.accept(false)
+        storageCallback = null
+    }
 
     private fun updateOTABtn(isConnected: Boolean) {
         binding.btnUpgrade.let {
@@ -319,5 +638,163 @@ class OtaFragment : BaseFileFragment() {
     private fun showDownloadDialog() {
         DialogDownloadFile.Builder(downloadFileViewModel).build()
             .show(childFragmentManager, DialogDownloadFile::class.simpleName)
+    }
+    
+    /**
+     * Extract version from file name in format S6_x.y.z_2M.ufw
+     * @param fileName The file name to extract version from
+     * @return Version string in format x.y.z or null if not found
+     */
+    private fun extractVersionFromFileName(fileName: String): String? {
+        val regex = Regex("S6_(\\d+\\.\\d+\\.\\d+)_2M\\.ufw")
+        val matchResult = regex.find(fileName)
+        return matchResult?.groupValues?.get(1)
+    }
+    
+    /**
+     * Compare two version strings in format x.y.z
+     * @param version1 First version
+     * @param version2 Second version
+     * @return -1 if version1 < version2, 0 if equal, 1 if version1 > version2
+     */
+    private fun compareVersions(version1: String, version2: String): Int {
+        val v1Parts = version1.split(".").map { it.toIntOrNull() ?: 0 }
+        val v2Parts = version2.split(".").map { it.toIntOrNull() ?: 0 }
+        
+        val maxLength = maxOf(v1Parts.size, v2Parts.size)
+        
+        for (i in 0 until maxLength) {
+            val v1Part = v1Parts.getOrNull(i) ?: 0
+            val v2Part = v2Parts.getOrNull(i) ?: 0
+            
+            when {
+                v1Part < v2Part -> return -1
+                v1Part > v2Part -> return 1
+            }
+        }
+        return 0
+    }
+    
+    /**
+     * Filter devices based on version comparison
+     * @param devices List of scanned devices
+     * @return Filtered list of devices that need OTA
+     */
+    private fun filterDevicesByVersion(devices: List<ScanDevice>): List<ScanDevice> {
+        if (selectedFileVersion == null) return devices
+        
+        return devices.filter { scanDevice ->
+            val macAddress = scanDevice.device.address
+            val storedVersion = deviceVersionMap[macAddress]
+            
+            if (storedVersion == null) {
+                // No stored version, device needs OTA
+                true
+            } else {
+                // Compare stored version with selected file version
+                val comparison = compareVersions(storedVersion, selectedFileVersion!!)
+                comparison < 0 // Device needs OTA if stored version is lower
+            }
+        }
+    }
+    
+    /**
+     * Send BLE command 0x39 to read device version
+     * 
+     * Note: This method currently simulates the BLE command. In a real implementation,
+     * you would need to:
+     * 1. Use BleManager or similar to send command 0x39
+     * 2. Parse the response to extract the version string
+     * 3. Call handleDeviceVersionResponse() with the actual version
+     * 
+     * Example implementation:
+     * BleManager.getInstance().sendCommand(0x39) { response ->
+     *     val version = parseVersionFromResponse(response)
+     *     handleDeviceVersionResponse(version)
+     * }
+     */
+    private fun readDeviceVersion() {
+        JL_Log.d(TAG, "Reading device version via BLE command 0x39")
+        
+        // For now, simulate reading version - replace with actual BLE implementation
+        lifecycleScope.launch {
+            delay(1000) // Simulate BLE communication delay
+            val simulatedVersion = "1.0.0" // Replace with actual version from BLE
+            handleDeviceVersionResponse(simulatedVersion)
+        }
+    }
+    
+    /**
+     * Handle response from BLE command 0x39
+     * @param deviceVersion The version read from device
+     */
+    private fun handleDeviceVersionResponse(deviceVersion: String) {
+        val connectedDevice = otaViewModel.getConnectedDevice()
+        if (connectedDevice == null) {
+            JL_Log.w(TAG, "No connected device to handle version response")
+            return
+        }
+        
+        val macAddress = connectedDevice.address
+        val fileVersion = selectedFileVersion
+        
+        if (fileVersion == null) {
+            JL_Log.w(TAG, "No selected file version to compare")
+            return
+        }
+        
+        JL_Log.d(TAG, "Device version: $deviceVersion, File version: $fileVersion")
+        
+        val comparison = compareVersions(deviceVersion, fileVersion)
+        
+        when {
+            comparison >= 0 -> {
+                // Device version is higher or equal to file version
+                JL_Log.d(TAG, "Device version is up to date, disconnecting")
+                deviceVersionMap[macAddress] = deviceVersion
+                connectViewModel.disconnectBtDevice(connectedDevice)
+                
+                // Move to next device
+                processNextDevice()
+            }
+            comparison < 0 -> {
+                // Device version is lower, start OTA
+                JL_Log.d(TAG, "Device needs OTA, starting auto OTA")
+                startAutoOTA()
+            }
+        }
+    }
+    
+    /**
+     * Process the next device in the filtered list
+     */
+    @SuppressLint("MissingPermission")
+    private fun processNextDevice() {
+        if (currentDeviceIndex >= currentScannedDevices.size) {
+            // All devices processed, restart scan
+            JL_Log.d(TAG, "All devices processed, restarting scan")
+            lifecycleScope.launch {
+                delay(2000)
+                startAutoScan()
+            }
+            return
+        }
+        
+        val nextDevice = currentScannedDevices[currentDeviceIndex]
+        currentDeviceIndex++
+        
+        JL_Log.d(TAG, "Processing device ${nextDevice.device.name} (${nextDevice.device.address})")
+        connectToFirstValidDevice(nextDevice)
+    }
+    
+    /**
+     * Update device version map after OTA completion
+     */
+    private fun updateDeviceVersionAfterOTA() {
+        val connectedDevice = otaViewModel.getConnectedDevice()
+        if (connectedDevice != null && selectedFileVersion != null) {
+            deviceVersionMap[connectedDevice.address] = selectedFileVersion!!
+            JL_Log.d(TAG, "Updated device version map: ${connectedDevice.address} -> $selectedFileVersion")
+        }
     }
 }
