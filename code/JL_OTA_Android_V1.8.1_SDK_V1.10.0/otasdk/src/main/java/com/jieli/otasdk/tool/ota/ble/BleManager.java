@@ -226,6 +226,15 @@ public class BleManager {
         }
         return null;
     }
+    
+    /**
+     * 获取已发现的BLE设备列表
+     *
+     * @return 已发现的BLE设备列表
+     */
+    public List<BluetoothDevice> getDiscoveredDevices() {
+        return new ArrayList<>(mDiscoveredBleDevices);
+    }
 
     public void destroy() {
         JL_Log.w(TAG, "destroy", "instance : " + instance);

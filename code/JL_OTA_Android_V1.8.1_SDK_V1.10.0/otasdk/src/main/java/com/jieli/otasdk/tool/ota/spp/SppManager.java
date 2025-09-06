@@ -223,6 +223,15 @@ public class SppManager implements SendSppDataThread.ISppOp {
         if (!AppUtil.checkHasScanPermission(mContext)) return false;
         return mBtAdapter != null && mBtAdapter.isDiscovering();
     }
+    
+    /**
+     * 获取已发现的EDR设备列表
+     *
+     * @return 已发现的EDR设备列表
+     */
+    public List<BluetoothDevice> getDiscoveredDevices() {
+        return new ArrayList<>(mDiscoveredEdrDevices);
+    }
 
     /**
      * 开始发现设备

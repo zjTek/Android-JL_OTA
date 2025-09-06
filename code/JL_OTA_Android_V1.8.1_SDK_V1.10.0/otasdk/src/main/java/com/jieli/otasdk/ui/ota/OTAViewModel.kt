@@ -140,6 +140,26 @@ class OTAViewModel : BluetoothViewModel() {
         bluetoothHelper.reconnectDevice(devAddr, isUseNewAdv)
     }
 
+    fun startScan(timeout: Long): Boolean {
+        return bluetoothHelper.startScan(timeout)
+    }
+
+    fun stopScan() {
+        bluetoothHelper.stopScan()
+    }
+
+    fun connectDevice(device: BluetoothDevice?): Boolean {
+        return bluetoothHelper.connectDevice(device)
+    }
+
+    fun disconnectDevice(device: BluetoothDevice?) {
+        bluetoothHelper.disconnectDevice(device)
+    }
+    
+    fun getDiscoveredDevices(): List<BluetoothDevice> {
+        return bluetoothHelper.getDiscoveredDevices()
+    }
+
     private class CustomUpdateCallback(
         val context: Context,
         val device: BluetoothDevice?,

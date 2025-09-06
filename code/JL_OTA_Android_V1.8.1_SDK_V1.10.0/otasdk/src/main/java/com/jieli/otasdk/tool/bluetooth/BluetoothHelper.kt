@@ -203,6 +203,14 @@ class BluetoothHelper {
             sppManager.stopDeviceScan()
         }
     }
+    
+    fun getDiscoveredDevices(): List<BluetoothDevice> {
+        return if (configHelper.isBleWay()) {
+            bleManager.getDiscoveredDevices()
+        } else {
+            sppManager.getDiscoveredDevices()
+        }
+    }
 
     fun connectDevice(device: BluetoothDevice?): Boolean =
         if (configHelper.isBleWay()) {

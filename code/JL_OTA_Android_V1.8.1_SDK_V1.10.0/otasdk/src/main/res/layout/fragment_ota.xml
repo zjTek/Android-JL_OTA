@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
+
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
@@ -13,64 +14,132 @@
         android:background="@color/bg_color"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/view_top_bar">
-
+        <!-- BLE Filter Section -->
         <TextView
-            android:id="@+id/tv_connect_status_title"
+            android:id="@+id/tv_ble_filter_title"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginStart="24dp"
+            android:layout_marginStart="20dp"
             android:layout_marginTop="20dp"
             android:gravity="center_vertical"
-            android:text="@string/device_status"
+            android:text="过滤名称:"
             android:textColor="@color/text_color"
             android:textSize="@dimen/text_15sp"
             android:textStyle="bold"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
 
-        <TextView
-            android:id="@+id/tv_connect_status"
-            android:layout_width="wrap_content"
+        <EditText
+            android:id="@+id/et_ble_filter"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginStart="6dp"
-            android:layout_marginEnd="6dp"
-            android:gravity="center_vertical"
-            android:text="@string/device_status_disconnected"
-            android:textColor="@color/main_color"
-            android:textSize="@dimen/text_15sp"
-            android:textStyle="bold"
-            app:layout_constraintBottom_toBottomOf="@+id/tv_connect_status_title"
-            app:layout_constraintStart_toEndOf="@+id/tv_connect_status_title"
-            app:layout_constraintTop_toTopOf="@+id/tv_connect_status_title"
-            tools:text="已连接" />
-
-        <TextView
-            android:id="@+id/tv_connect_dev_type_key"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
-            android:gravity="center_vertical"
-            android:text="@string/device_type"
+            android:layout_marginStart="16dp"
+            android:layout_marginTop="8dp"
+            android:layout_marginEnd="16dp"
+            android:background="@drawable/bg_card_white_8_shape"
+            android:hint="输入过滤名字"
+            android:padding="12dp"
             android:textColor="@color/text_color"
-            android:textSize="@dimen/text_15sp"
-            android:textStyle="bold"
-            app:layout_constraintStart_toStartOf="@+id/tv_connect_status_title"
-            app:layout_constraintTop_toBottomOf="@+id/tv_connect_status_title" />
+            android:textColorHint="@color/gray_484848"
+            android:textSize="@dimen/text_14sp"
+            android:focusable="true"
+            android:focusableInTouchMode="true"
+            android:clickable="true"
+            android:inputType="text"
+            android:imeOptions="actionDone"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/tv_ble_filter_title" />
 
-        <TextView
-            android:id="@+id/tv_connect_dev_type_vale"
-            android:layout_width="wrap_content"
+        <!-- Status Display Section -->
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/cl_status_display"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginStart="6dp"
-            android:layout_marginEnd="6dp"
-            android:gravity="center_vertical"
-            android:textColor="@color/gray_484848"
-            android:textSize="@dimen/text_15sp"
-            android:textStyle="bold"
-            app:layout_constraintBottom_toBottomOf="@+id/tv_connect_dev_type_key"
-            app:layout_constraintStart_toEndOf="@+id/tv_connect_dev_type_key"
-            app:layout_constraintTop_toTopOf="@+id/tv_connect_dev_type_key"
-            tools:text="BLE设备" />
+            android:layout_margin="16dp"
+            android:layout_marginTop="20dp"
+            android:background="@drawable/bg_card_white_8_shape"
+            android:padding="16dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/et_ble_filter"
+            app:layout_constraintVertical_weight="0">
+
+
+            <TextView
+                android:id="@+id/tv_connection_status"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Connection: Disconnected"
+                android:textColor="@color/gray_484848"
+                android:textSize="@dimen/text_14sp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <TextView
+                android:id="@+id/tv_ota_status"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="OTA: Idle"
+                android:textColor="@color/gray_484848"
+                android:textSize="@dimen/text_14sp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/tv_connection_status" />
+
+            <TextView
+                android:id="@+id/tv_auto_ota_status"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="Auto OTA: Stopped"
+                android:textColor="@color/gray_484848"
+                android:textSize="@dimen/text_14sp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/tv_ota_status" />
+
+            <TextView
+                android:id="@+id/tv_device_count"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="Devices Found: 0"
+                android:textColor="@color/gray_484848"
+                android:textSize="@dimen/text_14sp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/tv_auto_ota_status" />
+
+            <TextView
+                android:id="@+id/tv_current_device"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:ellipsize="end"
+                android:maxLines="2"
+                android:text="Current Device: None"
+                android:textColor="@color/gray_484848"
+                android:textSize="@dimen/text_14sp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/tv_device_count" />
+
+            <TextView
+                android:id="@+id/tv_logs_content"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="monospace"
+                android:text="Logs will appear here..."
+                android:textColor="@color/gray_484848"
+                android:textIsSelectable="true"
+                android:textSize="@dimen/text_12sp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/tv_current_device" />
+
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:id="@+id/cl_file_list"
@@ -79,7 +148,7 @@
             android:layout_margin="16dp"
             android:background="@drawable/bg_card_white_8_shape"
             app:layout_constraintBottom_toTopOf="@+id/cl_bottom"
-            app:layout_constraintTop_toBottomOf="@+id/tv_connect_dev_type_key"
+            app:layout_constraintTop_toBottomOf="@+id/cl_status_display"
             app:layout_constraintVertical_weight="3">
 
             <ImageView
@@ -88,9 +157,9 @@
                 android:layout_height="wrap_content"
                 android:layout_marginEnd="16dp"
                 android:src="@drawable/ic_add_file"
+                app:layout_constraintBottom_toBottomOf="@+id/tv_file_selection"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintTop_toTopOf="@+id/tv_file_selection"
-                app:layout_constraintBottom_toBottomOf="@+id/tv_file_selection"
                 tools:ignore="ContentDescription" />
 
             <TextView
@@ -113,8 +182,8 @@
                 android:layout_marginBottom="8dp"
                 android:overScrollMode="never"
                 android:scrollbars="none"
-                app:layout_constraintTop_toBottomOf="@+id/tv_file_selection"
                 app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/tv_file_selection"
                 tools:itemCount="20"
                 tools:listitem="@layout/item_file_list" />
 
@@ -126,25 +195,25 @@
             android:layout_height="0dp"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/cl_file_list"
-            app:layout_constraintVertical_weight="2">
+            app:layout_constraintVertical_weight="1">
 
             <Button
                 android:id="@+id/btn_upgrade"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:padding="14dp"
                 android:layout_marginStart="16dp"
                 android:layout_marginEnd="16dp"
                 android:background="@drawable/dbg_btn_unenable"
+                android:padding="14dp"
                 android:text="@string/upgrade"
                 android:textAllCaps="false"
                 android:textColor="@color/text_white"
                 android:textStyle="bold"
+                app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintVertical_bias="0.18"/>
+                app:layout_constraintVertical_bias="0.18" />
 
         </androidx.constraintlayout.widget.ConstraintLayout>
     </androidx.constraintlayout.widget.ConstraintLayout>

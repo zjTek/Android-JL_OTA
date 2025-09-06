@@ -12,6 +12,7 @@ android {
         targetSdk 34
         versionCode 10807
         versionName "1.8.1"
+        applicationId "com.deerxy.com.cn.otasdk"
         archivesBaseName = getAppName("JLOTA", versionName, versionCode)
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
