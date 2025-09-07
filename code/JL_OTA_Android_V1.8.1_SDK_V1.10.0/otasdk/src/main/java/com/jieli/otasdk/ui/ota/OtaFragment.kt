@@ -66,7 +66,6 @@ class OtaFragment : BaseFileFragment() {
 
     // Auto OTA variables
     private var isAutoOTAInProgress = false
-    private var isWaitingForConnection = false
     private var isOTAInProgress = false
     private var currentDeviceIndex = 0
     private var discoveredDevices = mutableListOf<BluetoothDevice>()
@@ -278,23 +277,13 @@ class OtaFragment : BaseFileFragment() {
             adapter.setList(fileList)
         }
         otaViewModel.otaConnectionMLD.observe(viewLifecycleOwner) { otaConnection ->
-            JL_Log.i(TAG, "otaConnectionMLD", "=== Connection State Changed ===")
             JL_Log.i(TAG, "otaConnectionMLD", "Connection state: ${otaConnection.state}")
             JL_Log.i(
                 TAG,
                 "otaConnectionMLD",
                 "Device: ${otaConnection.device?.name ?: otaConnection.device?.address ?: "Unknown"}"
             )
-            JL_Log.i(
-                TAG,
-                "otaConnectionMLD",
-                "Is connected: ${otaConnection.state == StateCode.CONNECTION_OK}"
-            )
-            addLogMessage("=== Connection State Changed ===")
-            addLogMessage("Connection state: ${otaConnection.state}")
-            addLogMessage("Device: ${otaConnection.device?.name ?: otaConnection.device?.address ?: "Unknown"}")
             addLogMessage("Is connected: ${otaConnection.state == StateCode.CONNECTION_OK}")
-
             updateOTAConnectionUI(
                 otaConnection.state == StateCode.CONNECTION_OK,
                 otaConnection.device
@@ -304,47 +293,13 @@ class OtaFragment : BaseFileFragment() {
             // Check if we're waiting for connection and device is now connected
             if (!isOTAInProgress && otaConnection.state == StateCode.CONNECTION_OK) {
                 JL_Log.i(TAG, "otaConnectionMLD", "Device connected! Checking if OTA can start...")
-                addLogMessage("Device connected! Checking if OTA can start...")
 
                 // Only start OTA if not already in progress
                 JL_Log.i(TAG, "otaConnectionMLD", "OTA not in progress. Starting OTA process...")
                 addLogMessage("OTA not in progress. Starting OTA process...")
-                isWaitingForConnection = false
                 isOTAInProgress = true
                 startOTAOnConnectedDevice(otaConnection.device)
             }
-
-//            } else if (isWaitingForConnection && otaConnection.state != StateCode.CONNECTION_OK) {
-//                // Connection failed or lost while waiting
-//                JL_Log.w(
-//                    TAG,
-//                    "otaConnectionMLD",
-//                    "Connection failed or lost while waiting. State: ${otaConnection.state}"
-//                )
-//                addLogMessage("Connection failed or lost while waiting. State: ${otaConnection.state}")
-//                isWaitingForConnection = false
-//
-//                // Move to next device due to connection failure
-//                currentDeviceIndex++
-//                JL_Log.i(
-//                    TAG,
-//                    "otaConnectionMLD",
-//                    "Moving to next device due to connection failure. New index: $currentDeviceIndex"
-//                )
-//                addLogMessage("Moving to next device due to connection failure. New index: $currentDeviceIndex")
-//                updateStatusDisplay()
-//
-//                // Start OTA on next device after a short delay
-//                Handler(Looper.getMainLooper()).postDelayed({
-//                    JL_Log.i(
-//                        TAG,
-//                        "otaConnectionMLD",
-//                        "Delay completed. Starting next device processing..."
-//                    )
-//                    addLogMessage("Delay completed. Starting next device processing...")
-//                    startOTAOnNextDevice()
-//                }, 2000) // 2 seconds delay
-//            }
         }
         otaViewModel.mandatoryUpgradeMLD.observe(viewLifecycleOwner) { device ->
             JL_Log.d(
@@ -359,16 +314,7 @@ class OtaFragment : BaseFileFragment() {
         }
         otaViewModel.otaStateMLD.observe(viewLifecycleOwner) { otaState ->
             otaState?.let {
-                JL_Log.i(TAG, "otaStateMLD", "=== OTA State Changed ===")
                 JL_Log.i(TAG, "otaStateMLD", "OTA State: ${otaState.state}")
-                JL_Log.i(
-                    TAG,
-                    "otaStateMLD",
-                    "Device: ${otaState.device?.name ?: otaState.device?.address ?: "Unknown"}"
-                )
-                addLogMessage("=== OTA State Changed ===")
-                addLogMessage("OTA State: ${otaState.state}")
-                addLogMessage("Device: ${otaState.device?.name ?: otaState.device?.address ?: "Unknown"}")
 
                 when (otaState.state) {
                     OTAState.OTA_STATE_START -> { //OTA开始
@@ -510,8 +456,7 @@ class OtaFragment : BaseFileFragment() {
         addLogMessage("Current scan attempt: $scanAttempts, Max attempts: $maxScanAttempts")
 
         if (scanAttempts >= maxScanAttempts) {
-            addLogMessage("ERROR: Max scan attempts reached ($maxScanAttempts). Stopping auto OTA process.")
-            addLogMessage("No devices found after $maxScanAttempts scan attempts. Stopping auto OTA process.")
+            addLogMessage("未发现目标设备，自动升级结束")
             isAutoOTAInProgress = false
             updateStatusDisplay()
             updateOTABtn(false) // Re-enable button
@@ -521,7 +466,7 @@ class OtaFragment : BaseFileFragment() {
         scanAttempts++
         JL_Log.i(TAG, "startAutoScan", "Starting scan attempt $scanAttempts/$maxScanAttempts")
         JL_Log.i(TAG, "startAutoScan", "Scan duration: ${scanDuration}ms")
-        addLogMessage("Scanning for BLE devices (Attempt $scanAttempts/$maxScanAttempts)...")
+        addLogMessage("设备搜索中 (尝试次数 $scanAttempts/$maxScanAttempts)...")
 
         // Start BLE scan
         val scanStarted = otaViewModel.startScan(scanDuration)
@@ -534,7 +479,6 @@ class OtaFragment : BaseFileFragment() {
                 "startAutoScan",
                 "Scan timeout reached. Stopping scan and processing devices..."
             )
-            addLogMessage("Scan timeout reached. Stopping scan and processing devices...")
             stopScanAndProcessDevices()
         }, scanDuration)
     }
@@ -542,22 +486,19 @@ class OtaFragment : BaseFileFragment() {
     @SuppressLint("MissingPermission")
     private fun stopScanAndProcessDevices() {
         JL_Log.i(TAG, "stopScanAndProcessDevices", "=== Processing Scan Results ===")
-        addLogMessage("=== Processing Scan Results ===")
 
         otaViewModel.stopScan()
         JL_Log.i(TAG, "stopScanAndProcessDevices", "BLE scan stopped")
-        addLogMessage("BLE scan stopped")
 
         // Get discovered devices (this would need to be implemented in the ViewModel)
         // For now, we'll simulate getting devices
         val devices = getDiscoveredDevices()
         JL_Log.i(TAG, "stopScanAndProcessDevices", "Discovered devices count: ${devices.size}")
-        addLogMessage("Discovered devices count: ${devices.size}")
+        addLogMessage("找到设备数量: ${devices.size}")
 
         if (devices.isEmpty()) {
             JL_Log.w(TAG, "stopScanAndProcessDevices", "No devices found in this scan attempt")
-            addLogMessage("WARNING: No devices found in this scan attempt")
-            addLogMessage("No devices found. Retrying...")
+            addLogMessage("设备未发现. 准备进行下一次搜索...")
             startAutoScan()
         } else {
             JL_Log.i(
@@ -565,12 +506,29 @@ class OtaFragment : BaseFileFragment() {
                 "stopScanAndProcessDevices",
                 "Devices found. Adding to discovered devices list"
             )
-            addLogMessage("Devices found. Adding to discovered devices list")
+            
+            // Filter out already processed devices
+            val newDevices = devices.filter { device ->
+                val deviceAddress = device.address
+                !processedDevices.contains(deviceAddress)
+            }
+            
+            JL_Log.i(TAG, "stopScanAndProcessDevices", "New devices count: ${newDevices.size}")
+            
+            if (newDevices.isEmpty()) {
+                JL_Log.i(TAG, "stopScanAndProcessDevices", "All discovered devices have been processed. Starting new scan...")
+                addLogMessage("All discovered devices have been processed. Starting new scan...")
+                startAutoScan()
+                return
+            }
+            
+            // Add new devices to discovered devices list
             discoveredDevices.clear()
-            discoveredDevices.addAll(devices)
+            discoveredDevices.addAll(newDevices)
+            currentDeviceIndex = 0
 
             // Log each discovered device
-            devices.forEachIndexed { index, device ->
+            newDevices.forEachIndexed { index, device ->
                 JL_Log.i(
                     TAG,
                     "stopScanAndProcessDevices",
@@ -580,9 +538,8 @@ class OtaFragment : BaseFileFragment() {
             }
 
             updateStatusDisplay()
-            addLogMessage("Found ${devices.size} devices. Starting OTA process...")
-            JL_Log.i(TAG, "stopScanAndProcessDevices", "Starting OTA process on discovered devices")
-            addLogMessage("Starting OTA process on discovered devices")
+            addLogMessage("共发现 ${newDevices.size} 设备. 准备升级...")
+            JL_Log.i(TAG, "stopScanAndProcessDevices", "Starting OTA process on new devices")
             startOTAOnNextDevice()
         }
     }
@@ -617,7 +574,7 @@ class OtaFragment : BaseFileFragment() {
             "checkLocationPermissionAndStart",
             "Requesting location permissions before starting auto OTA"
         )
-        addLogMessage("Requesting location permissions...")
+        addLogMessage("请求定位权限以开始设备搜索...")
 
         // Use permission dispatcher to request location permission
         startAutoOTAWithLocationPermissionWithPermissionCheck()
@@ -654,7 +611,7 @@ class OtaFragment : BaseFileFragment() {
         addLogMessage("Starting OTA with file: $filePath")
 
         // Mark device as processed to prevent duplicate processing
-        val deviceAddress = device?.address
+        val deviceAddress = device.address
         if (deviceAddress != null) {
             processedDevices.add(deviceAddress)
             JL_Log.i(TAG, "startOTAOnConnectedDevice", "Marked device as processed: $deviceAddress")
@@ -692,7 +649,7 @@ class OtaFragment : BaseFileFragment() {
             showTips("All devices updated. Starting new scan...")
             currentDeviceIndex = 0
             discoveredDevices.clear()
-            processedDevices.clear()
+            // Don't clear processedDevices to avoid re-processing the same devices
             scanAttempts = 0
             updateStatusDisplay()
             startAutoScan()
@@ -722,9 +679,8 @@ class OtaFragment : BaseFileFragment() {
             "startOTAOnNextDevice",
             "Processing device: ${device.name ?: "Unknown"} (${device.address})"
         )
-        addLogMessage("Processing device: ${device.name ?: "Unknown"} (${device.address})")
         updateStatusDisplay()
-        addLogMessage("Connecting to device ${device.name ?: device.address}...")
+        addLogMessage("连接设备 ${device.name ?: device.address}...")
 
         // Connect to device and start OTA
         connectAndStartOTA(device)
@@ -738,22 +694,17 @@ class OtaFragment : BaseFileFragment() {
             "connectAndStartOTA",
             "Device: ${device.name ?: "Unknown"} (${device.address})"
         )
-        addLogMessage("=== Connecting to Device ===")
-        addLogMessage("Device: ${device.name ?: "Unknown"} (${device.address})")
 
         // Set waiting flag to wait for connection confirmation
-        isWaitingForConnection = true
         JL_Log.i(
             TAG,
             "connectAndStartOTA",
             "Set waiting flag. Waiting for connection confirmation..."
         )
-        addLogMessage("Waiting for connection confirmation...")
 
         // Connect to the device
         val connected = otaViewModel.connectDevice(device)
         JL_Log.i(TAG, "connectAndStartOTA", "Connection attempt result: $connected")
-        addLogMessage("Connection attempt result: $connected")
 
         if (connected) {
             JL_Log.i(
@@ -766,7 +717,6 @@ class OtaFragment : BaseFileFragment() {
         } else {
             JL_Log.w(TAG, "connectAndStartOTA", "Failed to initiate connection to device")
             addLogMessage("ERROR: Failed to initiate connection to device")
-            isWaitingForConnection = false
 
             // Move to next device without calling onOTACompleted to avoid duplicate processing
             currentDeviceIndex++
@@ -795,27 +745,30 @@ class OtaFragment : BaseFileFragment() {
     private fun onOTACompleted(device: BluetoothDevice) {
         JL_Log.i(TAG, "onOTACompleted", "=== OTA Process Completed ===")
         JL_Log.i(TAG, "onOTACompleted", "Device: ${device.name ?: "Unknown"} (${device.address})")
-        addLogMessage("=== OTA Process Completed ===")
-        addLogMessage("Device: ${device.name ?: "Unknown"} (${device.address})")
 
         // Disconnect current device
         JL_Log.i(TAG, "onOTACompleted", "Disconnecting from device")
-        addLogMessage("Disconnecting from device")
+        addLogMessage("断开连接")
         otaViewModel.disconnectDevice(device)
 
-        // Move to next device
-        currentDeviceIndex++
-        JL_Log.i(TAG, "onOTACompleted", "Moving to next device. New index: $currentDeviceIndex")
-        addLogMessage("Moving to next device. New index: $currentDeviceIndex")
+        // Mark device as processed to avoid re-processing
+        val deviceAddress = device.address
+        processedDevices.add(deviceAddress)
+        JL_Log.i(TAG, "onOTACompleted", "Marked device as processed: $deviceAddress")
+        addLogMessage("Marked device as processed: $deviceAddress")
+
+        // Reset scan attempts for new search
+        scanAttempts = 0
+        JL_Log.i(TAG, "onOTACompleted", "Reset scan attempts for new device search")
+        addLogMessage("Reset scan attempts for new device search")
         updateStatusDisplay()
 
-        // Start OTA on next device after a short delay
-        JL_Log.i(TAG, "onOTACompleted", "Scheduling next device processing in 2000ms")
-        addLogMessage("Scheduling next device processing in 2000ms")
+        // Search for devices again after a short delay
+        addLogMessage("Scheduling new device search in 2000ms")
         Handler(Looper.getMainLooper()).postDelayed({
-            JL_Log.i(TAG, "onOTACompleted", "Delay completed. Starting next device processing...")
-            addLogMessage("Delay completed. Starting next device processing...")
-            startOTAOnNextDevice()
+            JL_Log.i(TAG, "onOTACompleted", "Delay completed. Starting new device search...")
+            addLogMessage("搜索结束. 准备进行下一次搜索...")
+            startAutoScan()
         }, 2000) // 2 seconds delay
     }
 
@@ -833,11 +786,11 @@ class OtaFragment : BaseFileFragment() {
             if (isAutoOTAInProgress) {
                 it.setBackgroundResource(R.drawable.background_button)
                 it.setTextColor(ContextCompat.getColor(requireContext(), R.color.gray_484848))
-                it.text = "Stop Auto OTA"
+                it.text = "停止自动OTA"
             } else {
                 it.setBackgroundResource(R.drawable.bg_btn_upgrade)
                 it.setTextColor(ContextCompat.getColor(requireContext(), R.color.white))
-                it.text = "Start Auto OTA"
+                it.text = "开始自动OTA"
             }
         }
     }
@@ -869,13 +822,12 @@ class OtaFragment : BaseFileFragment() {
 
         // Update Auto OTA status
         val autoOtaStatus = when {
-            isWaitingForConnection -> "等待连接"
             isAutoOTAInProgress -> "运行中"
             else -> "已停止"
         }
         binding.tvAutoOtaStatus.text = "自动OTA: $autoOtaStatus"
         binding.tvAutoOtaStatus.setTextColor(
-            if (isAutoOTAInProgress || isWaitingForConnection) getColor(R.color.main_color) else getColor(
+            if (isAutoOTAInProgress ) getColor(R.color.main_color) else getColor(
                 R.color.gray_484848
             )
         )
@@ -920,7 +872,6 @@ class OtaFragment : BaseFileFragment() {
         addLogMessage("=== Stopping Auto OTA Process ===")
 
         isAutoOTAInProgress = false
-        isWaitingForConnection = false
         isOTAInProgress = false
         autoOTACoroutine?.cancel()
         otaViewModel.stopScan()
