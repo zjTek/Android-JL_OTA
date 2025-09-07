@@ -17,6 +17,9 @@ import android.view.WindowManager
 import android.widget.PopupWindow
 import android.widget.ScrollView
 import android.widget.TextView
+import android.widget.Toast
+import java.io.FileWriter
+import java.io.IOException
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.result.contract.ActivityResultContracts.StartActivityForResult
@@ -75,7 +78,9 @@ class OtaFragment : BaseFileFragment() {
     private val scanDuration = 10000L // 10 seconds
     private var autoOTACoroutine: Job? = null
 
-//    private var logText: String = ""
+    // Log variables
+    private val logBuffer = StringBuilder()
+    private val maxLogLines = 1000 // Maximum number of log lines to keep in memory
 
 
     private val qrCodeLauncher = registerForActivityResult(StartActivityForResult()) { result ->
@@ -123,7 +128,6 @@ class OtaFragment : BaseFileFragment() {
         initUI()
         observeCallback()
         updateOTAConnectionUI(otaViewModel.isConnected(), otaViewModel.getConnectedDevice())
-        updateStatusDisplay()
     }
 
     override fun onResume() {
@@ -252,6 +256,16 @@ class OtaFragment : BaseFileFragment() {
                 checkLocationPermissionAndStart()
             }
         }
+        
+        // Setup log buttons
+        binding.btnSaveLog.setOnClickListener {
+            saveLogToFile()
+        }
+        
+        binding.btnClearLog.setOnClickListener {
+            clearLog()
+        }
+        
         // Initialize logging display
         addLogMessage("Auto OTA Fragment initialized")
         addLogMessage("Ready to start auto OTA process")
@@ -288,7 +302,6 @@ class OtaFragment : BaseFileFragment() {
                 otaConnection.state == StateCode.CONNECTION_OK,
                 otaConnection.device
             )
-            updateStatusDisplay()
 
             // Check if we're waiting for connection and device is now connected
             if (!isOTAInProgress && otaConnection.state == StateCode.CONNECTION_OK) {
@@ -321,7 +334,6 @@ class OtaFragment : BaseFileFragment() {
                         JL_Log.i(TAG, "otaStateMLD", "OTA started")
                         addLogMessage("OTA started")
                         isOTAInProgress = true
-                        updateStatusDisplay()
                     }
 
                     OTAState.OTA_STATE_WORKING -> { //OTA进行中
@@ -332,7 +344,6 @@ class OtaFragment : BaseFileFragment() {
                             "OTA working. Progress: ${otaWorking.progress}%"
                         )
                         addLogMessage("OTA working. Progress: ${otaWorking.progress}%")
-                        updateStatusDisplay()
                     }
 
                     OTAState.OTA_STATE_IDLE -> { //OTA结束
@@ -344,11 +355,10 @@ class OtaFragment : BaseFileFragment() {
                         )
                         addLogMessage("OTA completed. Error code: ${otaEnd.code}, Message: ${otaEnd.message}")
                         isOTAInProgress = false
-                        updateConnectedDeviceInfo(
-                            otaViewModel.isDeviceConnected(otaEnd.device),
-                            otaEnd.device
-                        )
-                        updateStatusDisplay()
+//                        updateConnectedDeviceInfo(
+//                            otaViewModel.isDeviceConnected(otaEnd.device),
+//                            otaEnd.device
+//                        )
 
                         // If auto OTA is in progress, move to next device
                         if (isAutoOTAInProgress) {
@@ -372,7 +382,6 @@ class OtaFragment : BaseFileFragment() {
                         }
                     }
                 }
-                updateStatusDisplay()
             }
         }
     }
@@ -438,7 +447,6 @@ class OtaFragment : BaseFileFragment() {
         processedDevices.clear()
         scanAttempts = 0
 
-        updateStatusDisplay()
         updateOTABtn(false) // Update button state
         JL_Log.i(TAG, "startAutoOTAProcess", "Auto OTA process initialized successfully")
         addLogMessage("Auto OTA process initialized successfully")
@@ -458,7 +466,6 @@ class OtaFragment : BaseFileFragment() {
         if (scanAttempts >= maxScanAttempts) {
             addLogMessage("未发现目标设备，自动升级结束")
             isAutoOTAInProgress = false
-            updateStatusDisplay()
             updateOTABtn(false) // Re-enable button
             return
         }
@@ -537,7 +544,6 @@ class OtaFragment : BaseFileFragment() {
                 addLogMessage("Device $index: ${device.name ?: "Unknown"} (${device.address})")
             }
 
-            updateStatusDisplay()
             addLogMessage("共发现 ${newDevices.size} 设备. 准备升级...")
             JL_Log.i(TAG, "stopScanAndProcessDevices", "Starting OTA process on new devices")
             startOTAOnNextDevice()
@@ -577,6 +583,8 @@ class OtaFragment : BaseFileFragment() {
         addLogMessage("请求定位权限以开始设备搜索...")
 
         // Use permission dispatcher to request location permission
+        // Note: This function is generated by PermissionsDispatcher
+        // If it doesn't exist, clean and rebuild the project
         startAutoOTAWithLocationPermissionWithPermissionCheck()
     }
 
@@ -651,7 +659,6 @@ class OtaFragment : BaseFileFragment() {
             discoveredDevices.clear()
             // Don't clear processedDevices to avoid re-processing the same devices
             scanAttempts = 0
-            updateStatusDisplay()
             startAutoScan()
             return
         }
@@ -668,7 +675,6 @@ class OtaFragment : BaseFileFragment() {
             )
             addLogMessage("Device already processed. Skipping: ${device.name ?: "Unknown"} (${device.address})")
             currentDeviceIndex++
-            updateStatusDisplay()
             // Recursively call to process next device
             startOTAOnNextDevice()
             return
@@ -679,7 +685,6 @@ class OtaFragment : BaseFileFragment() {
             "startOTAOnNextDevice",
             "Processing device: ${device.name ?: "Unknown"} (${device.address})"
         )
-        updateStatusDisplay()
         addLogMessage("连接设备 ${device.name ?: device.address}...")
 
         // Connect to device and start OTA
@@ -726,7 +731,6 @@ class OtaFragment : BaseFileFragment() {
                 "Moving to next device due to connection failure. New index: $currentDeviceIndex"
             )
             addLogMessage("Moving to next device due to connection failure. New index: $currentDeviceIndex")
-            updateStatusDisplay()
 
             // Start OTA on next device after a short delay
             Handler(Looper.getMainLooper()).postDelayed({
@@ -761,7 +765,6 @@ class OtaFragment : BaseFileFragment() {
         scanAttempts = 0
         JL_Log.i(TAG, "onOTACompleted", "Reset scan attempts for new device search")
         addLogMessage("Reset scan attempts for new device search")
-        updateStatusDisplay()
 
         // Search for devices again after a short delay
         addLogMessage("Scheduling new device search in 2000ms")
@@ -795,75 +798,76 @@ class OtaFragment : BaseFileFragment() {
         }
     }
 
-    @SuppressLint("MissingPermission")
-    private fun updateStatusDisplay() {
-        if (!isFragmentValid) return
-
-        // Update connection status
-        val isConnected = otaViewModel.isConnected()
-        val connectedDevice = otaViewModel.getConnectedDevice()
-        binding.tvConnectionStatus.text = "连接状态: ${if (isConnected) "已连接" else "未连接"}"
-        binding.tvConnectionStatus.setTextColor(
-            if (isConnected) getColor(R.color.main_color) else getColor(R.color.gray_484848)
-        )
-
-        // Update OTA status
-        val otaStatus = when {
-            isOTAInProgress -> "运行中"
-            otaViewModel.isOTA() -> "运行中 (SDK)"
-            else -> "空闲"
-        }
-        binding.tvOtaStatus.text = "OTA状态: $otaStatus"
-        binding.tvOtaStatus.setTextColor(
-            if (isOTAInProgress || otaViewModel.isOTA()) getColor(R.color.main_color) else getColor(
-                R.color.gray_484848
-            )
-        )
-
-        // Update Auto OTA status
-        val autoOtaStatus = when {
-            isAutoOTAInProgress -> "运行中"
-            else -> "已停止"
-        }
-        binding.tvAutoOtaStatus.text = "自动OTA: $autoOtaStatus"
-        binding.tvAutoOtaStatus.setTextColor(
-            if (isAutoOTAInProgress ) getColor(R.color.main_color) else getColor(
-                R.color.gray_484848
-            )
-        )
-
-        // Update device count
-        binding.tvDeviceCount.text = "发现设备: ${discoveredDevices.size}"
-
-        // Update current device with index
-        val currentDeviceText = if (currentDeviceIndex < discoveredDevices.size) {
-            val device = discoveredDevices[currentDeviceIndex]
-            "当前设备: [${currentDeviceIndex + 1}/${discoveredDevices.size}] ${device.name ?: device.address}"
-        } else {
-            "当前设备: [${currentDeviceIndex + 1}/${discoveredDevices.size}] 无"
-        }
-        binding.tvCurrentDevice.text = currentDeviceText
-    }
-
-    @SuppressLint("NewApi")
-    private fun getColor(colorResId: Int): Int {
-        return requireContext().getColor(colorResId)
-    }
 
     private fun addLogMessage(message: String) {
-//        val timestamp = java.text.SimpleDateFormat("HH:mm:ss", java.util.Locale.getDefault()).format(java.util.Date())
-//        val logMessage = "[$timestamp] $message"
+        val timestamp = java.text.SimpleDateFormat("HH:mm:ss", java.util.Locale.getDefault()).format(java.util.Date())
+        val logMessage = "[$timestamp] $message"
+        
+        // Add to log buffer
+        synchronized(logBuffer) {
+            logBuffer.append(logMessage).append("\n")
+            
+            // Limit log buffer size to prevent memory issues
+            val lines = logBuffer.toString().split("\n")
+            if (lines.size > maxLogLines) {
+                val newLines = lines.drop(lines.size - maxLogLines)
+                logBuffer.clear()
+                logBuffer.append(newLines.joinToString("\n"))
+            }
+        }
+        
         // Update UI on main thread
         if (isFragmentValid) {
             Handler(Looper.getMainLooper()).post {
-                updateLogDisplay(message)
+                updateLogDisplay()
             }
         }
     }
 
-    private fun updateLogDisplay(logText: String) {
+    private fun updateLogDisplay() {
         if (!isFragmentValid) return
+        
+        val logText = synchronized(logBuffer) { logBuffer.toString() }
         binding.tvLogsContent.text = logText
+        
+        // Auto-scroll to bottom
+        binding.svLogContent.post {
+            binding.svLogContent.fullScroll(ScrollView.FOCUS_DOWN)
+        }
+    }
+    
+    private fun clearLog() {
+        synchronized(logBuffer) {
+            logBuffer.clear()
+        }
+        addLogMessage("日志已清空")
+    }
+    
+    private fun saveLogToFile() {
+        try {
+            val timestamp = java.text.SimpleDateFormat("yyyyMMdd_HHmmss", java.util.Locale.getDefault()).format(java.util.Date())
+            val fileName = "ota_log_$timestamp.txt"
+            
+            // Get external files directory
+            val externalDir = requireContext().getExternalFilesDir(null)
+            val logFile = java.io.File(externalDir, fileName)
+            
+            val logContent = synchronized(logBuffer) { logBuffer.toString() }
+            
+            FileWriter(logFile).use { writer ->
+                writer.write("=== OTA Auto Upgrade Log ===\n")
+                writer.write("Generated: ${java.text.SimpleDateFormat("yyyy-MM-dd HH:mm:ss", java.util.Locale.getDefault()).format(java.util.Date())}\n")
+                writer.write("================================\n\n")
+                writer.write(logContent)
+            }
+            
+            addLogMessage("日志已保存到: ${logFile.absolutePath}")
+            Toast.makeText(requireContext(), "日志已保存到: $fileName", Toast.LENGTH_LONG).show()
+            
+        } catch (e: IOException) {
+            addLogMessage("保存日志失败: ${e.message}")
+            Toast.makeText(requireContext(), "保存日志失败: ${e.message}", Toast.LENGTH_SHORT).show()
+        }
     }
 
 
@@ -876,7 +880,6 @@ class OtaFragment : BaseFileFragment() {
         autoOTACoroutine?.cancel()
         otaViewModel.stopScan()
 
-        updateStatusDisplay()
         updateOTABtn(false) // Re-enable button
         addLogMessage("Auto OTA process stopped")
     }
@@ -884,23 +887,6 @@ class OtaFragment : BaseFileFragment() {
     private fun updateOTAConnectionUI(isConnected: Boolean, device: BluetoothDevice?) {
         if (!isFragmentValid) return
         updateOTABtn(isConnected)
-        updateConnectedDeviceInfo(isConnected, device)
-    }
-
-    private fun updateConnectedDeviceInfo(isConnected: Boolean, device: BluetoothDevice?) {
-        if (!isFragmentValid) return
-//        binding.tvConnectDevTypeVale.text = if (!isConnected) {
-//            ""
-//        } else {
-//            DeviceUtil.getBtDeviceTypeString(requireContext(), device)
-//        }
-//        binding.tvConnectStatus.let {
-//            it.text = if (isConnected) {
-//                getString(R.string.device_status_connected)
-//            } else {
-//                getString(R.string.device_status_disconnected)
-//            }
-//        }
     }
 
     private fun showOTADialog() {

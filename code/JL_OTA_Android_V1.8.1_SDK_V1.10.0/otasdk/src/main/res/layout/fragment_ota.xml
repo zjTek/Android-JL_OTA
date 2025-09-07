@@ -51,11 +51,11 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/tv_ble_filter_title" />
 
-        <!-- Status Display Section -->
+        <!-- Log Display Section -->
         <androidx.constraintlayout.widget.ConstraintLayout
-            android:id="@+id/cl_status_display"
+            android:id="@+id/cl_log_display"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="0dp"
             android:layout_margin="16dp"
             android:layout_marginTop="20dp"
             android:background="@drawable/bg_card_white_8_shape"
@@ -63,80 +63,77 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/et_ble_filter"
-            app:layout_constraintVertical_weight="0">
-
+            app:layout_constraintVertical_weight="2">
 
             <TextView
-                android:id="@+id/tv_connection_status"
+                android:id="@+id/tv_log_title"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:text="Connection: Disconnected"
-                android:textColor="@color/gray_484848"
-                android:textSize="@dimen/text_14sp"
+                android:text="运行日志"
+                android:textColor="@color/text_color"
+                android:textSize="@dimen/text_15sp"
+                android:textStyle="bold"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent" />
 
-            <TextView
-                android:id="@+id/tv_ota_status"
+            <Button
+                android:id="@+id/btn_save_log"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
-                android:text="OTA: Idle"
-                android:textColor="@color/gray_484848"
-                android:textSize="@dimen/text_14sp"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/tv_connection_status" />
-
-            <TextView
-                android:id="@+id/tv_auto_ota_status"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
-                android:text="Auto OTA: Stopped"
-                android:textColor="@color/gray_484848"
-                android:textSize="@dimen/text_14sp"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/tv_ota_status" />
-
-            <TextView
-                android:id="@+id/tv_device_count"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
-                android:text="Devices Found: 0"
-                android:textColor="@color/gray_484848"
-                android:textSize="@dimen/text_14sp"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/tv_auto_ota_status" />
-
-            <TextView
-                android:id="@+id/tv_current_device"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
-                android:ellipsize="end"
-                android:maxLines="2"
-                android:text="Current Device: None"
-                android:textColor="@color/gray_484848"
-                android:textSize="@dimen/text_14sp"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/tv_device_count" />
-
-            <TextView
-                android:id="@+id/tv_logs_content"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:fontFamily="monospace"
-                android:text="Logs will appear here..."
-                android:textColor="@color/gray_484848"
-                android:textIsSelectable="true"
+                android:layout_marginEnd="8dp"
+                android:background="@drawable/bg_btn_upgrade"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp"
+                android:paddingTop="6dp"
+                android:paddingBottom="6dp"
+                android:text="保存日志"
+                android:textAllCaps="false"
+                android:textColor="@color/white"
                 android:textSize="@dimen/text_12sp"
                 app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/tv_current_device" />
+                app:layout_constraintTop_toTopOf="parent" />
 
+            <Button
+                android:id="@+id/btn_clear_log"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="8dp"
+                android:background="@drawable/background_button"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp"
+                android:paddingTop="6dp"
+                android:paddingBottom="6dp"
+                android:text="清空日志"
+                android:textAllCaps="false"
+                android:textColor="@color/gray_484848"
+                android:textSize="@dimen/text_12sp"
+                app:layout_constraintEnd_toStartOf="@+id/btn_save_log"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <ScrollView
+                android:id="@+id/sv_log_content"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_marginTop="8dp"
+                android:background="@color/white"
+                android:padding="8dp"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/tv_log_title">
+
+                <TextView
+                    android:id="@+id/tv_logs_content"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="monospace"
+                    android:text="日志将在此显示..."
+                    android:textColor="@color/text_color"
+                    android:textIsSelectable="true"
+                    android:textSize="@dimen/text_12sp"
+                    android:lineSpacingExtra="2dp" />
+
+            </ScrollView>
 
         </androidx.constraintlayout.widget.ConstraintLayout>
 
@@ -148,7 +145,7 @@
             android:layout_margin="16dp"
             android:background="@drawable/bg_card_white_8_shape"
             app:layout_constraintBottom_toTopOf="@+id/cl_bottom"
-            app:layout_constraintTop_toBottomOf="@+id/cl_status_display"
+            app:layout_constraintTop_toBottomOf="@+id/cl_log_display"
             app:layout_constraintVertical_weight="3">
 
             <ImageView
