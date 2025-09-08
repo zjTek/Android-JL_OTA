@@ -1,9 +1,12 @@
 package com.jieli.otasdk.ui.ota
 
 import android.Manifest
+import android.content.Intent
 import android.os.Build
 import android.os.Bundle
+import android.provider.Settings
 import androidx.core.util.Consumer
+import com.jieli.jl_bt_ota.util.BluetoothUtil
 import com.jieli.otasdk.R
 import com.jieli.otasdk.ui.base.BaseFragment
 import com.jieli.otasdk.ui.dialog.TipsDialog
@@ -13,6 +16,7 @@ import permissions.dispatcher.OnNeverAskAgain
 import permissions.dispatcher.OnPermissionDenied
 import permissions.dispatcher.OnShowRationale
 import permissions.dispatcher.PermissionRequest
+import permissions.dispatcher.PermissionUtils
 import permissions.dispatcher.RuntimePermissions
 
 /**
@@ -37,8 +41,7 @@ open class BaseFileFragment : BaseFragment() {
     @Deprecated("Deprecated in Java")
     @Suppress("DEPRECATION")
     override fun onRequestPermissionsResult(
-        requestCode: Int, permissions: Array<out String>,
-        grantResults: IntArray
+        requestCode: Int, permissions: Array<out String>, grantResults: IntArray
     ) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
         onRequestPermissionsResult(requestCode, grantResults)
@@ -51,7 +54,9 @@ open class BaseFileFragment : BaseFragment() {
     }
 
     @NeedsPermission(
-        Manifest.permission.READ_EXTERNAL_STORAGE
+        Manifest.permission.READ_EXTERNAL_STORAGE,
+        Manifest.permission.BLUETOOTH_SCAN,
+        Manifest.permission.BLUETOOTH_CONNECT
     )
     fun grantExternalPermission() {
         dismissPermissionTipsDialog()
@@ -59,21 +64,27 @@ open class BaseFileFragment : BaseFragment() {
     }
 
     @OnShowRationale(
-        Manifest.permission.READ_EXTERNAL_STORAGE
+        Manifest.permission.READ_EXTERNAL_STORAGE,
+        Manifest.permission.BLUETOOTH_SCAN,
+        Manifest.permission.BLUETOOTH_CONNECT
     )
     fun showRationaleForPermission(request: PermissionRequest) {
         request.proceed()
     }
 
     @OnNeverAskAgain(
-        Manifest.permission.READ_EXTERNAL_STORAGE
+        Manifest.permission.READ_EXTERNAL_STORAGE,
+        Manifest.permission.BLUETOOTH_SCAN,
+        Manifest.permission.BLUETOOTH_CONNECT
     )
     fun onPermissionsNeverAskAgain() {
         onPermissionsDenied()
     }
 
     @OnPermissionDenied(
-        Manifest.permission.READ_EXTERNAL_STORAGE
+        Manifest.permission.READ_EXTERNAL_STORAGE,
+        Manifest.permission.BLUETOOTH_SCAN,
+        Manifest.permission.BLUETOOTH_CONNECT
     )
     fun onPermissionsDenied() {
         dismissPermissionTipsDialog()
@@ -84,7 +95,10 @@ open class BaseFileFragment : BaseFragment() {
     }
 
     private fun checkExternalStorageEnvironment() {
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU && !PermissionUtil.hasReadStoragePermission(requireContext())) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU && !PermissionUtil.hasReadStoragePermission(
+                requireContext()
+            )
+        ) {
             showPermissionTipsDialog(getString(R.string.grant_external_storage_permission))
             grantExternalPermissionWithPermissionCheck()
             return
@@ -104,14 +118,11 @@ open class BaseFileFragment : BaseFragment() {
 
     private fun showOperationTipsDialog(content: String, method: () -> Unit) {
         if (!isFragmentValid) return
-        TipsDialog.Builder()
-            .title(getString(R.string.tips))
-            .content(content)
+        TipsDialog.Builder().title(getString(R.string.tips)).content(content)
             .cancelBtn(color = R.color.gray_text_444444) { dialog, _ ->
                 dialog.dismiss()
                 onFail()
-            }
-            .confirmBtn(getString(R.string.to_setting), R.color.red_FF688C) { dialog, _ ->
+            }.confirmBtn(getString(R.string.to_setting), R.color.red_FF688C) { dialog, _ ->
                 dialog.dismiss()
                 method()
             }.build().also {
@@ -119,4 +130,5 @@ open class BaseFileFragment : BaseFragment() {
                 it.show(childFragmentManager, TipsDialog::class.simpleName)
             }
     }
+
 }

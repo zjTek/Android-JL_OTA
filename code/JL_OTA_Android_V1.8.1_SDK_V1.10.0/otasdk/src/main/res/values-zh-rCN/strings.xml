@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!--Global-->
-    <string name="app_name">杰理OTA升级</string>
-    <string name="company_name">珠海市杰理科技股份有限公司</string>
-    <string name="copy_right">Copyright @2021&#8211;2025 Zhuhai Jieli Technology co., LTD All Rights Reserved</string>
+    <string name="app_name">PowerbandOTA升级</string>
+    <string name="company_name">珠海市Powerband科技股份有限公司</string>
+    <string name="copy_right">Copyright @2021&#8211;2025 Zhuhai Powerband Technology co., LTD All Rights Reserved</string>
 
     <!--Dialog-->
     <string name="tips">提示</string>

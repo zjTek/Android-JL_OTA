@@ -1,9 +1,9 @@
 <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="ExtraTranslation">
 
     <!--Global-->
-    <string name="app_name">JieLi OTA</string>
-    <string name="company_name">ZhuHai JieLi Technology co., LTD</string>
-    <string name="copy_right">Copyright @2021&#8211;2025 ZhuHai JieLi Technology co., LTD All Rights Reserved</string>
+    <string name="app_name">PowerbandOTA</string>
+    <string name="company_name">ZhuHai PowerbandTechnology co., LTD</string>
+    <string name="copy_right">Copyright @2021&#8211;2025 ZhuHai PowerbandTechnology co., LTD All Rights Reserved</string>
 
     <!--Dialog-->
     <string name="sure">Sure</string>

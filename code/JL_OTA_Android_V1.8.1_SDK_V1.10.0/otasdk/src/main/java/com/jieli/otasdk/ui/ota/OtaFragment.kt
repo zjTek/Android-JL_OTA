@@ -18,13 +18,18 @@ import android.widget.PopupWindow
 import android.widget.ScrollView
 import android.widget.TextView
 import android.widget.Toast
+import android.content.SharedPreferences
+import android.os.PowerManager
+import android.view.inputmethod.EditorInfo
 import java.io.FileWriter
 import java.io.IOException
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.result.contract.ActivityResultContracts.StartActivityForResult
 import androidx.core.content.ContextCompat
+import androidx.core.app.ActivityCompat
 import androidx.lifecycle.ViewModelProvider
+import android.content.pm.PackageManager
 import androidx.recyclerview.widget.LinearLayoutManager
 import kotlinx.coroutines.*
 import java.io.File
@@ -39,6 +44,7 @@ import com.jieli.otasdk.data.model.ota.OTAEnd
 import com.jieli.otasdk.data.model.ota.OTAState
 import com.jieli.otasdk.databinding.FragmentOtaBinding
 import com.jieli.otasdk.ui.base.ContentActivity
+import com.jieli.otasdk.ui.device.BaseBluetoothFragment
 import com.jieli.otasdk.ui.dialog.DialogDownloadFile
 import com.jieli.otasdk.ui.dialog.DialogOTA
 import com.jieli.otasdk.ui.home.MainActivity
@@ -74,13 +80,25 @@ class OtaFragment : BaseFileFragment() {
     private var discoveredDevices = mutableListOf<BluetoothDevice>()
     private var processedDevices = mutableSetOf<String>() // Track processed device addresses
     private var scanAttempts = 0
-    private val maxScanAttempts = 3
+    private val maxScanAttempts = 100
     private val scanDuration = 10000L // 10 seconds
     private var autoOTACoroutine: Job? = null
 
     // Log variables
     private val logBuffer = StringBuilder()
     private val maxLogLines = 1000 // Maximum number of log lines to keep in memory
+
+    // SharedPreferences for BLE filter persistence
+    private lateinit var sharedPreferences: SharedPreferences
+    private val BLE_FILTER_KEY = "ble_filter_value"
+    private val PREF_NAME = "ota_fragment_prefs"
+
+    // Wake lock to keep screen on during auto-OTA
+    private var wakeLock: PowerManager.WakeLock? = null
+    private val WAKE_LOCK_TAG = "OTA::AutoOTAWakeLock"
+    
+    // Permission request codes
+    private val REQUEST_BLUETOOTH_PERMISSIONS = 1001
 
 
     private val qrCodeLauncher = registerForActivityResult(StartActivityForResult()) { result ->
@@ -125,25 +143,20 @@ class OtaFragment : BaseFileFragment() {
         otaViewModel = ViewModelProvider(requireActivity())[OTAViewModel::class.java]
         downloadFileViewModel =
             ViewModelProvider(requireActivity())[DownloadFileViewModel::class.java]
+        
+        // Initialize SharedPreferences
+        sharedPreferences = requireContext().getSharedPreferences(PREF_NAME, android.content.Context.MODE_PRIVATE)
+        
         initUI()
         observeCallback()
         updateOTAConnectionUI(otaViewModel.isConnected(), otaViewModel.getConnectedDevice())
     }
 
-    override fun onResume() {
-        super.onResume()
-        otaViewModel.readFileList()
-    }
+//    override fun onResume() {
+//        super.onResume()
+//        otaViewModel.readFileList()
+//    }
 
-    @Deprecated("Deprecated in Java")
-    @Suppress("DEPRECATION")
-    override fun onRequestPermissionsResult(
-        requestCode: Int, permissions: Array<out String>,
-        grantResults: IntArray
-    ) {
-        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
-        onRequestPermissionsResult(requestCode, grantResults)
-    }
 
     override fun onDestroy() {
         super.onDestroy()
@@ -155,7 +168,25 @@ class OtaFragment : BaseFileFragment() {
         autoOTACoroutine?.cancel()
         otaViewModel.destroy()
 
+        // Release wake lock if still held
+        releaseWakeLock()
+
+        // Dismiss EditText
+        dismissEditText()
+
         JL_Log.i(TAG, "onDestroy", "Cleanup completed")
+    }
+    
+    override fun onPause() {
+        super.onPause()
+        // Dismiss EditText when fragment is paused
+        dismissEditText()
+    }
+    
+    override fun onResume() {
+        super.onResume()
+        // Check if EditText has focus when resuming and clear if keyboard is not visible
+        otaViewModel.readFileList()
     }
 
     @NeedsPermission(Manifest.permission.CAMERA)
@@ -187,6 +218,21 @@ class OtaFragment : BaseFileFragment() {
         startAutoOTAProcess()
     }
 
+    @NeedsPermission(
+        Manifest.permission.BLUETOOTH_SCAN,
+        Manifest.permission.BLUETOOTH_CONNECT
+    )
+    fun startAutoOTAWithBluetoothPermission() {
+        JL_Log.i(
+            TAG,
+            "startAutoOTAWithBluetoothPermission",
+            "Bluetooth permissions granted. Now checking location permissions"
+        )
+        addLogMessage("蓝牙权限已获取，正在检查定位权限...")
+        // After Bluetooth permissions are granted, check location permissions
+        checkLocationPermissionAndStart()
+    }
+
     @OnShowRationale(Manifest.permission.ACCESS_FINE_LOCATION)
     fun showRationaleForLocation(request: PermissionRequest?) {
         JL_Log.i(TAG, "showRationaleForLocation", "Showing rationale for location permission")
@@ -201,6 +247,28 @@ class OtaFragment : BaseFileFragment() {
         addLogMessage("ERROR: Location permission denied. Cannot start BLE scanning")
         addLogMessage("Please grant location permissions in Settings to scan for BLE devices")
         showTips("Location permission denied. Please grant location permissions in Settings to scan for BLE devices.")
+    }
+
+    @OnShowRationale(
+        Manifest.permission.BLUETOOTH_SCAN,
+        Manifest.permission.BLUETOOTH_CONNECT
+    )
+    fun showRationaleForBluetooth(request: PermissionRequest?) {
+        JL_Log.i(TAG, "showRationaleForBluetooth", "Showing rationale for Bluetooth permissions")
+        addLogMessage("Bluetooth permissions are required to connect and communicate with devices")
+        showTips("Bluetooth permissions are required to connect and communicate with devices. Please grant permissions to continue.")
+        request?.proceed()
+    }
+
+    @OnPermissionDenied(
+        Manifest.permission.BLUETOOTH_SCAN,
+        Manifest.permission.BLUETOOTH_CONNECT
+    )
+    fun onBluetoothDenied() {
+        JL_Log.w(TAG, "onBluetoothDenied", "Bluetooth permissions denied by user")
+        addLogMessage("ERROR: Bluetooth permissions denied. Cannot connect to devices")
+        addLogMessage("Please grant Bluetooth permissions in Settings to connect to devices")
+        showTips("Bluetooth permissions denied. Please grant Bluetooth permissions in Settings to connect to devices.")
     }
 
     private fun initUI() {
@@ -253,7 +321,9 @@ class OtaFragment : BaseFileFragment() {
                 stopAutoOTAProcess()
             } else {
                 // If process is not running, check permissions first
-                checkLocationPermissionAndStart()
+                tryToCheckStorageEnvironment {
+                    startAutoOTAProcess()
+                }
             }
         }
         
@@ -269,9 +339,26 @@ class OtaFragment : BaseFileFragment() {
         // Initialize logging display
         addLogMessage("Auto OTA Fragment initialized")
         addLogMessage("Ready to start auto OTA process")
+        
+        // Initialize OTA status
+        updateOTAStatus("OTA状态: 空闲")
+
+        // Restore saved BLE filter
+        val savedFilter = restoreBleFilter()
+        if (savedFilter.isNotEmpty()) {
+            binding.etBleFilter.setText(savedFilter)
+            addLogMessage("已恢复上次的BLE过滤名称: $savedFilter")
+        }
 
         // Setup EditText to ensure keyboard shows up when tapped
         setupEditText()
+        
+        // Setup touch outside to clear focus
+        setupTouchOutsideToClearFocus()
+        
+        // Setup keyboard visibility listener
+        // Temporarily disabled - might be causing focus issues
+        // setupKeyboardVisibilityListener()
     }
 
     @SuppressLint("MissingPermission")
@@ -334,6 +421,7 @@ class OtaFragment : BaseFileFragment() {
                         JL_Log.i(TAG, "otaStateMLD", "OTA started")
                         addLogMessage("OTA started")
                         isOTAInProgress = true
+                        updateOTAStatus("OTA状态: 开始升级")
                     }
 
                     OTAState.OTA_STATE_WORKING -> { //OTA进行中
@@ -343,7 +431,8 @@ class OtaFragment : BaseFileFragment() {
                             "otaStateMLD",
                             "OTA working. Progress: ${otaWorking.progress}%"
                         )
-                        addLogMessage("OTA working. Progress: ${otaWorking.progress}%")
+                        // Don't add progress to log, show in status area instead
+                        updateOTAStatus("OTA状态: 升级中 ${otaWorking.progress}%")
                     }
 
                     OTAState.OTA_STATE_IDLE -> { //OTA结束
@@ -355,6 +444,7 @@ class OtaFragment : BaseFileFragment() {
                         )
                         addLogMessage("OTA completed. Error code: ${otaEnd.code}, Message: ${otaEnd.message}")
                         isOTAInProgress = false
+                        updateOTAStatus("OTA状态: 升级完成",)
 //                        updateConnectedDeviceInfo(
 //                            otaViewModel.isDeviceConnected(otaEnd.device),
 //                            otaEnd.device
@@ -397,7 +487,7 @@ class OtaFragment : BaseFileFragment() {
             return
         }
 
-        val bleFilter = binding.etBleFilter.text.toString().trim()
+        val bleFilter = binding.etBleFilter.text.toString()
         val pathList = adapter.getSelectedItems()
 
         JL_Log.i(TAG, "startAutoOTAProcess", "BLE Filter: '$bleFilter'")
@@ -424,7 +514,7 @@ class OtaFragment : BaseFileFragment() {
         JL_Log.i(TAG, "startAutoOTAProcess", "OTA File: '$fileName'")
         addLogMessage("OTA File: '$fileName'")
 
-        if (!fileName.contains(bleFilter, ignoreCase = true)) {
+        if (!fileName.contains(bleFilter.trim(), ignoreCase = true)) {
             JL_Log.w(
                 TAG,
                 "startAutoOTAProcess",
@@ -448,6 +538,11 @@ class OtaFragment : BaseFileFragment() {
         scanAttempts = 0
 
         updateOTABtn(false) // Update button state
+        updateOTAStatus("自动OTA: 搜索设备中...")
+        
+        // Acquire wake lock to keep screen on during auto-OTA
+        acquireWakeLock()
+        
         JL_Log.i(TAG, "startAutoOTAProcess", "Auto OTA process initialized successfully")
         addLogMessage("Auto OTA process initialized successfully")
         startAutoScan()
@@ -466,7 +561,11 @@ class OtaFragment : BaseFileFragment() {
         if (scanAttempts >= maxScanAttempts) {
             addLogMessage("未发现目标设备，自动升级结束")
             isAutoOTAInProgress = false
+            updateOTAStatus("自动OTA: 未发现目标设备，已结束")
             updateOTABtn(false) // Re-enable button
+            
+            // Release wake lock when auto-OTA ends due to no devices found
+            releaseWakeLock()
             return
         }
 
@@ -544,6 +643,7 @@ class OtaFragment : BaseFileFragment() {
                 addLogMessage("Device $index: ${device.name ?: "Unknown"} (${device.address})")
             }
 
+            updateOTAStatus("自动OTA: 发现 ${newDevices.size} 个设备，准备升级...")
             addLogMessage("共发现 ${newDevices.size} 设备. 准备升级...")
             JL_Log.i(TAG, "stopScanAndProcessDevices", "Starting OTA process on new devices")
             startOTAOnNextDevice()
@@ -581,11 +681,54 @@ class OtaFragment : BaseFileFragment() {
             "Requesting location permissions before starting auto OTA"
         )
         addLogMessage("请求定位权限以开始设备搜索...")
-
         // Use permission dispatcher to request location permission
         // Note: This function is generated by PermissionsDispatcher
         // If it doesn't exist, clean and rebuild the project
         startAutoOTAWithLocationPermissionWithPermissionCheck()
+    }
+
+    private fun checkBluetoothPermissionAndStart() {
+        JL_Log.i(
+            TAG,
+            "checkBluetoothPermissionAndStart",
+            "Requesting Bluetooth permissions before starting auto OTA"
+        )
+        addLogMessage("请求蓝牙权限以连接设备...")
+
+        // Check if Bluetooth permissions are already granted
+        if (hasBluetoothPermissions()) {
+            JL_Log.i(TAG, "checkBluetoothPermissionAndStart", "Bluetooth permissions already granted")
+            addLogMessage("蓝牙权限已获取，正在检查定位权限...")
+            checkLocationPermissionAndStart()
+        } else {
+            // Request Bluetooth permissions
+            requestBluetoothPermissions()
+        }
+    }
+    
+    private fun hasBluetoothPermissions(): Boolean {
+        return ContextCompat.checkSelfPermission(requireContext(), Manifest.permission.BLUETOOTH_SCAN) == PackageManager.PERMISSION_GRANTED &&
+               ContextCompat.checkSelfPermission(requireContext(), Manifest.permission.BLUETOOTH_CONNECT) == PackageManager.PERMISSION_GRANTED
+    }
+    
+    private fun requestBluetoothPermissions() {
+        val permissions = arrayOf(
+            Manifest.permission.BLUETOOTH_SCAN,
+            Manifest.permission.BLUETOOTH_CONNECT
+        )
+        
+        // Check if we should show rationale
+        if (shouldShowRequestPermissionRationale(Manifest.permission.BLUETOOTH_SCAN) ||
+            shouldShowRequestPermissionRationale(Manifest.permission.BLUETOOTH_CONNECT)) {
+            showRationaleForBluetooth(null)
+        } else {
+            // Request permissions
+            requestPermissions(permissions, REQUEST_BLUETOOTH_PERMISSIONS)
+        }
+    }
+    
+    override fun shouldShowRequestPermissionRationale(permission: String): Boolean {
+        return ActivityCompat.shouldShowRequestPermissionRationale(requireActivity(), permission)
     }
 
     @SuppressLint("MissingPermission")
@@ -630,6 +773,7 @@ class OtaFragment : BaseFileFragment() {
         isOTAInProgress = true
         JL_Log.i(TAG, "startOTAOnConnectedDevice", "Set OTA in progress flag")
         addLogMessage("Set OTA in progress flag")
+        updateOTAStatus("OTA状态: 准备升级设备 ${device.name ?: device.address}")
 
         // Start OTA on the connected device
         otaViewModel.startOTA(filePath)
@@ -778,7 +922,6 @@ class OtaFragment : BaseFileFragment() {
     private fun updateOTABtn(isConnected: Boolean) {
         binding.btnUpgrade.let {
             // Disable button when auto OTA process is running
-            it.isEnabled = !isAutoOTAInProgress
             it.visibility = if (otaViewModel.isOTA()) {
                 View.INVISIBLE
             } else {
@@ -881,12 +1024,89 @@ class OtaFragment : BaseFileFragment() {
         otaViewModel.stopScan()
 
         updateOTABtn(false) // Re-enable button
+        updateOTAStatus("OTA状态: 空闲")
+        
+        // Release wake lock when auto-OTA stops
+        releaseWakeLock()
+        
         addLogMessage("Auto OTA process stopped")
     }
 
     private fun updateOTAConnectionUI(isConnected: Boolean, device: BluetoothDevice?) {
         if (!isFragmentValid) return
         updateOTABtn(isConnected)
+    }
+    
+    private fun updateOTAStatus(statusText: String) {
+        if (!isFragmentValid) return
+        
+        binding.tvOtaProgress.text = statusText
+    }
+    
+    private fun saveBleFilter(filter: String) {
+        try {
+            sharedPreferences.edit()
+                .putString(BLE_FILTER_KEY, filter)
+                .apply()
+            JL_Log.i(TAG, "saveBleFilter", "BLE filter saved: $filter")
+        } catch (e: Exception) {
+            JL_Log.e(TAG, "saveBleFilter", "Failed to save BLE filter: ${e.message}")
+        }
+    }
+    
+    private fun restoreBleFilter(): String {
+        return try {
+            val savedFilter = sharedPreferences.getString(BLE_FILTER_KEY, "") ?: ""
+            JL_Log.i(TAG, "restoreBleFilter", "BLE filter restored: $savedFilter")
+            savedFilter
+        } catch (e: Exception) {
+            JL_Log.e(TAG, "restoreBleFilter", "Failed to restore BLE filter: ${e.message}")
+            ""
+        }
+    }
+    
+    private fun clearBleFilter() {
+        try {
+            sharedPreferences.edit()
+                .remove(BLE_FILTER_KEY)
+                .apply()
+            binding.etBleFilter.setText("")
+            JL_Log.i(TAG, "clearBleFilter", "BLE filter cleared")
+            addLogMessage("BLE过滤名称已清空")
+        } catch (e: Exception) {
+            JL_Log.e(TAG, "clearBleFilter", "Failed to clear BLE filter: ${e.message}")
+        }
+    }
+    
+    private fun acquireWakeLock() {
+        try {
+            if (wakeLock == null || !wakeLock!!.isHeld) {
+                val powerManager = requireContext().getSystemService(android.content.Context.POWER_SERVICE) as PowerManager
+                wakeLock = powerManager.newWakeLock(
+                    PowerManager.SCREEN_BRIGHT_WAKE_LOCK or PowerManager.ACQUIRE_CAUSES_WAKEUP,
+                    WAKE_LOCK_TAG
+                )
+                wakeLock?.acquire(10 * 60 * 1000L) // 10 minutes timeout as safety measure
+                JL_Log.i(TAG, "acquireWakeLock", "Wake lock acquired to keep screen on")
+                addLogMessage("屏幕保持常亮已启用")
+            }
+        } catch (e: Exception) {
+            JL_Log.e(TAG, "acquireWakeLock", "Failed to acquire wake lock: ${e.message}")
+            addLogMessage("警告: 无法保持屏幕常亮 - ${e.message}")
+        }
+    }
+    
+    private fun releaseWakeLock() {
+        try {
+            if (wakeLock?.isHeld == true) {
+                wakeLock?.release()
+                JL_Log.i(TAG, "releaseWakeLock", "Wake lock released")
+                addLogMessage("屏幕保持常亮已关闭")
+            }
+            wakeLock = null
+        } catch (e: Exception) {
+            JL_Log.e(TAG, "releaseWakeLock", "Failed to release wake lock: ${e.message}")
+        }
     }
 
     private fun showOTADialog() {
@@ -900,31 +1120,113 @@ class OtaFragment : BaseFileFragment() {
     }
 
     private fun setupEditText() {
-        binding.etBleFilter.setOnClickListener {
-            // Ensure the EditText can request focus and show keyboard
-            binding.etBleFilter.requestFocus()
-            binding.etBleFilter.isFocusableInTouchMode = true
-            binding.etBleFilter.isFocusable = true
+        // Ensure EditText is always focusable and clickable
+        binding.etBleFilter.isFocusable = true
+        binding.etBleFilter.isFocusableInTouchMode = true
+        binding.etBleFilter.isClickable = true
+        
+        // Let Android handle focus and keyboard naturally
+        // Removed custom listeners that might interfere
 
-            // Show keyboard
-            val imm =
-                requireContext().getSystemService(android.content.Context.INPUT_METHOD_SERVICE) as android.view.inputmethod.InputMethodManager
-            imm.showSoftInput(
-                binding.etBleFilter,
-                android.view.inputmethod.InputMethodManager.SHOW_IMPLICIT
-            )
-        }
-
-        binding.etBleFilter.setOnFocusChangeListener { _, hasFocus ->
-            if (hasFocus) {
-                // Show keyboard when EditText gains focus
-                val imm =
-                    requireContext().getSystemService(android.content.Context.INPUT_METHOD_SERVICE) as android.view.inputmethod.InputMethodManager
-                imm.showSoftInput(
-                    binding.etBleFilter,
-                    android.view.inputmethod.InputMethodManager.SHOW_IMPLICIT
-                )
+        // Handle IME action (Done button on keyboard)
+        binding.etBleFilter.setOnEditorActionListener { _, actionId, _ ->
+            when (actionId) {
+                android.view.inputmethod.EditorInfo.IME_ACTION_DONE,
+                android.view.inputmethod.EditorInfo.IME_ACTION_GO,
+                android.view.inputmethod.EditorInfo.IME_ACTION_SEARCH,
+                android.view.inputmethod.EditorInfo.IME_ACTION_SEND -> {
+                    // Dismiss EditText for any action
+                    dismissEditText()
+                    true
+                }
+                else -> false
             }
+        }
+        
+
+        // Add TextWatcher to save BLE filter as user types
+        binding.etBleFilter.addTextChangedListener(object : android.text.TextWatcher {
+            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {
+                // Not needed
+            }
+
+            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
+                // Not needed
+            }
+
+            override fun afterTextChanged(s: android.text.Editable?) {
+                val filter = s?.toString()?.trim() ?: ""
+                if (filter.isNotEmpty()) {
+                    saveBleFilter(filter)
+                }
+            }
+        })
+    }
+    
+    private fun showKeyboard() {
+        try {
+            val imm = requireContext().getSystemService(android.content.Context.INPUT_METHOD_SERVICE) as android.view.inputmethod.InputMethodManager
+            // Use post to ensure the view is ready
+            binding.etBleFilter.post {
+                imm.showSoftInput(binding.etBleFilter, android.view.inputmethod.InputMethodManager.SHOW_IMPLICIT)
+            }
+        } catch (e: Exception) {
+            JL_Log.e(TAG, "showKeyboard", "Failed to show keyboard: ${e.message}")
+        }
+    }
+    
+    private fun hideKeyboard() {
+        try {
+            val imm = requireContext().getSystemService(android.content.Context.INPUT_METHOD_SERVICE) as android.view.inputmethod.InputMethodManager
+            imm.hideSoftInputFromWindow(binding.etBleFilter.windowToken, 0)
+            
+            JL_Log.d(TAG, "hideKeyboard", "Keyboard hidden")
+        } catch (e: Exception) {
+            JL_Log.e(TAG, "hideKeyboard", "Failed to hide keyboard: ${e.message}")
+        }
+    }
+    
+    private fun dismissEditText() {
+        try {
+            // Clear focus from EditText
+            binding.etBleFilter.clearFocus()
+            
+            // Hide keyboard
+            hideKeyboard()
+            
+            // Clear any selection
+            binding.etBleFilter.clearComposingText()
+            
+            JL_Log.d(TAG, "dismissEditText", "EditText dismissed and focus cleared")
+        } catch (e: Exception) {
+            JL_Log.e(TAG, "dismissEditText", "Failed to dismiss EditText: ${e.message}")
+        }
+    }
+
+    
+    private fun setupTouchOutsideToClearFocus() {
+        // Set up touch listener on the root view to clear focus when touching outside
+        binding.root.setOnTouchListener { view, event ->
+            if (event.action == android.view.MotionEvent.ACTION_DOWN) {
+                // Check if the touch is outside the EditText
+                val editTextRect = android.graphics.Rect()
+                binding.etBleFilter.getGlobalVisibleRect(editTextRect)
+                
+                val touchX = event.rawX.toInt()
+                val touchY = event.rawY.toInt()
+                
+                JL_Log.d(TAG, "setupTouchOutsideToClearFocus", "Touch at ($touchX, $touchY), EditText rect: $editTextRect")
+                
+                if (!editTextRect.contains(touchX, touchY)) {
+                    // Touch is outside EditText, dismiss EditText
+                    JL_Log.d(TAG, "setupTouchOutsideToClearFocus", "Touch outside EditText, dismissing")
+                    dismissEditText()
+                } else {
+                    // Touch is on EditText, let it handle the touch
+                    JL_Log.d(TAG, "setupTouchOutsideToClearFocus", "Touch on EditText, allowing default handling")
+                }
+            }
+            false // Let other touch events continue
         }
     }
 }

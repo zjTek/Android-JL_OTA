@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!--Global-->
-    <string name="app_name">JieLi OTA</string>
-    <string name="company_name">Zhuhai Jieli Technology co., LTD</string>
-    <string name="copy_right">Copyright @2021&#8211;2025 Zhuhai Jieli Technology co., LTD All Rights Reserved</string>
+    <string name="app_name">PowerbandOTA</string>
+    <string name="company_name">Zhuhai PowerbandTechnology co., LTD</string>
+    <string name="copy_right">Copyright @2021&#8211;2025 Zhuhai PowerbandTechnology co., LTD All Rights Reserved</string>
 
     <!--Dialog-->
     <string name="sure">확인</string>
