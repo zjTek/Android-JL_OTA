@@ -2,6 +2,7 @@ package com.jieli.otasdk.ui.device
 
 import android.Manifest
 import android.content.Intent
+import android.os.Build
 import android.os.Bundle
 import android.provider.Settings
 import androidx.activity.result.ActivityResultLauncher
@@ -18,6 +19,7 @@ import permissions.dispatcher.OnNeverAskAgain
 import permissions.dispatcher.OnPermissionDenied
 import permissions.dispatcher.OnShowRationale
 import permissions.dispatcher.PermissionRequest
+import permissions.dispatcher.PermissionUtils
 import permissions.dispatcher.RuntimePermissions
 
 /**
@@ -27,6 +29,12 @@ import permissions.dispatcher.RuntimePermissions
  * @Author:         ZhangHuanMing
  * @CreateDate:     2022/11/7 10:58
  */
+
+private const val REQUEST_GRANTEXTERNALPERMISSION: Int = 2
+
+private val PERMISSION_GRANTEXTERNALPERMISSION: Array<String> =
+    arrayOf("android.permission.READ_EXTERNAL_STORAGE")
+
 @RuntimePermissions
 open class BaseBluetoothFragment : BaseFragment() {
 
@@ -147,6 +155,40 @@ open class BaseBluetoothFragment : BaseFragment() {
             goToAppDetailsSettings()
         }
     }
+
+    @NeedsPermission(
+        Manifest.permission.READ_EXTERNAL_STORAGE
+    )
+    fun grantExternalPermission() {
+        dismissPermissionTipsDialog()
+        onSuccess()
+    }
+
+    @OnShowRationale(
+        Manifest.permission.READ_EXTERNAL_STORAGE,
+    )
+    fun showRationaleForPermission(request: PermissionRequest) {
+        request.proceed()
+    }
+
+    @OnNeverAskAgain(
+        Manifest.permission.READ_EXTERNAL_STORAGE
+    )
+    fun onPermissionsNeverAskAgain() {
+        onPermissionsDenied()
+    }
+
+    @OnPermissionDenied(
+        Manifest.permission.READ_EXTERNAL_STORAGE
+    )
+    fun onPermissionsDenied() {
+        dismissPermissionTipsDialog()
+        onFail()
+        showOperationTipsDialog(getString(R.string.grant_external_storage_permission)) {
+            goToAppDetailsSettings()
+        }
+    }
+
 
     fun tryToCheckBluetoothEnvironment(isUser: Boolean, callback: Consumer<Boolean>) {
         if (this.callback != null) return

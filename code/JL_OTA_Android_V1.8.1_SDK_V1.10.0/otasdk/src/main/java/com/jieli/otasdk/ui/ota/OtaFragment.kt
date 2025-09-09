@@ -30,6 +30,7 @@ import androidx.core.content.ContextCompat
 import androidx.core.app.ActivityCompat
 import androidx.lifecycle.ViewModelProvider
 import android.content.pm.PackageManager
+import android.graphics.Rect
 import androidx.recyclerview.widget.LinearLayoutManager
 import kotlinx.coroutines.*
 import java.io.File
@@ -51,6 +52,7 @@ import com.jieli.otasdk.ui.home.MainActivity
 import com.jieli.otasdk.ui.qr_code.QrCodeFragment
 import com.jieli.otasdk.util.AppUtil
 import com.jieli.otasdk.util.DeviceUtil
+import com.jieli.otasdk.util.PermissionUtil
 import com.jieli.otasdk.util.UIHelper
 import com.jieli.otasdk.util.getView
 import permissions.dispatcher.NeedsPermission
@@ -64,7 +66,7 @@ import permissions.dispatcher.RuntimePermissions
  * 升级界面
  */
 @RuntimePermissions
-class OtaFragment : BaseFileFragment() {
+class OtaFragment : BaseBluetoothFragment() {
 
     private lateinit var binding: FragmentOtaBinding
     private lateinit var otaViewModel: OTAViewModel
@@ -78,7 +80,6 @@ class OtaFragment : BaseFileFragment() {
     private var isOTAInProgress = false
     private var currentDeviceIndex = 0
     private var discoveredDevices = mutableListOf<BluetoothDevice>()
-    private var processedDevices = mutableSetOf<String>() // Track processed device addresses
     private var scanAttempts = 0
     private val maxScanAttempts = 100
     private val scanDuration = 10000L // 10 seconds
@@ -99,6 +100,8 @@ class OtaFragment : BaseFileFragment() {
     
     // Permission request codes
     private val REQUEST_BLUETOOTH_PERMISSIONS = 1001
+    private val REQUEST_STORAGE_PERMISSION = 1002
+    private val REQUEST_LOCATION_PERMISSION = 1003
 
 
     private val qrCodeLauncher = registerForActivityResult(StartActivityForResult()) { result ->
@@ -150,13 +153,27 @@ class OtaFragment : BaseFileFragment() {
         initUI()
         observeCallback()
         updateOTAConnectionUI(otaViewModel.isConnected(), otaViewModel.getConnectedDevice())
+
+        setupKeyboardListener()
     }
 
-//    override fun onResume() {
-//        super.onResume()
-//        otaViewModel.readFileList()
-//    }
+    private fun setupKeyboardListener() {
+        binding.root.viewTreeObserver.addOnGlobalLayoutListener {
+            val r = Rect()
+            binding.root.getWindowVisibleDisplayFrame(r)
+            val screenHeight = binding.root.rootView.height
+            val keypadHeight = screenHeight - r.bottom
 
+            if (keypadHeight > screenHeight * 0.15) {
+                // Keyboard is visible
+            } else {
+                // Keyboard is hidden
+                binding.etBleFilter.clearFocus()
+//                val imm = getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager
+//                imm.hideSoftInputFromWindow(editText.windowToken, 0)
+            }
+        }
+    }
 
     override fun onDestroy() {
         super.onDestroy()
@@ -303,17 +320,7 @@ class OtaFragment : BaseFileFragment() {
         binding.rvFileList.adapter = adapter
 
         binding.ibtnFileOperation.setOnClickListener { view ->
-            tryToCheckStorageEnvironment {
-                if (it == true) {
-                    // Directly launch file picker for local file selection
-                    try {
-                        // "application/octet-stream" 在小米手机有兼容性问题，需要用 "application/*" 或者 "*/*"
-                        filePickerLauncher.launch("application/*")
-                    } catch (e: ActivityNotFoundException) {
-                        showTips(getString(R.string.read_file_failed))
-                    }
-                }
-            }
+            checkStoragePermissionAndLaunchFilePicker()
         }
         binding.btnUpgrade.setOnClickListener {
             if (isAutoOTAInProgress) {
@@ -321,9 +328,7 @@ class OtaFragment : BaseFileFragment() {
                 stopAutoOTAProcess()
             } else {
                 // If process is not running, check permissions first
-                tryToCheckStorageEnvironment {
-                    startAutoOTAProcess()
-                }
+                checkBluetoothAndLocationPermissionsAndStartOTA()
             }
         }
         
@@ -498,7 +503,7 @@ class OtaFragment : BaseFileFragment() {
         // Validation
         if (bleFilter.isEmpty()) {
             JL_Log.w(TAG, "startAutoOTAProcess", "Validation failed: BLE filter name is empty")
-            showTips("Please enter BLE filter name")
+            showTips("请输入BLE过滤名称")
             return
         }
 
@@ -520,7 +525,7 @@ class OtaFragment : BaseFileFragment() {
                 "startAutoOTAProcess",
                 "Validation failed: BLE filter '$bleFilter' does not match file '$fileName'"
             )
-            showTips("BLE filter name '$bleFilter' does not match OTA file '$fileName'")
+            showTips("过滤名称 '$bleFilter' 与OTA文件不匹配 '$fileName'")
             return
         }
 
@@ -534,7 +539,6 @@ class OtaFragment : BaseFileFragment() {
         isAutoOTAInProgress = true
         currentDeviceIndex = 0
         discoveredDevices.clear()
-        processedDevices.clear()
         scanAttempts = 0
 
         updateOTABtn(false) // Update button state
@@ -605,36 +609,17 @@ class OtaFragment : BaseFileFragment() {
         if (devices.isEmpty()) {
             JL_Log.w(TAG, "stopScanAndProcessDevices", "No devices found in this scan attempt")
             addLogMessage("设备未发现. 准备进行下一次搜索...")
-            startAutoScan()
-        } else {
-            JL_Log.i(
-                TAG,
-                "stopScanAndProcessDevices",
-                "Devices found. Adding to discovered devices list"
-            )
-            
-            // Filter out already processed devices
-            val newDevices = devices.filter { device ->
-                val deviceAddress = device.address
-                !processedDevices.contains(deviceAddress)
-            }
-            
-            JL_Log.i(TAG, "stopScanAndProcessDevices", "New devices count: ${newDevices.size}")
-            
-            if (newDevices.isEmpty()) {
-                JL_Log.i(TAG, "stopScanAndProcessDevices", "All discovered devices have been processed. Starting new scan...")
-                addLogMessage("All discovered devices have been processed. Starting new scan...")
+            if (isAutoOTAInProgress) {
                 startAutoScan()
-                return
             }
-            
+        } else {
             // Add new devices to discovered devices list
             discoveredDevices.clear()
-            discoveredDevices.addAll(newDevices)
+            discoveredDevices.addAll(devices)
             currentDeviceIndex = 0
 
             // Log each discovered device
-            newDevices.forEachIndexed { index, device ->
+            devices.forEachIndexed { index, device ->
                 JL_Log.i(
                     TAG,
                     "stopScanAndProcessDevices",
@@ -643,8 +628,8 @@ class OtaFragment : BaseFileFragment() {
                 addLogMessage("Device $index: ${device.name ?: "Unknown"} (${device.address})")
             }
 
-            updateOTAStatus("自动OTA: 发现 ${newDevices.size} 个设备，准备升级...")
-            addLogMessage("共发现 ${newDevices.size} 设备. 准备升级...")
+            updateOTAStatus("自动OTA: 发现 ${devices.size} 个设备，准备升级...")
+            addLogMessage("共发现 ${devices.size} 设备. 准备升级...")
             JL_Log.i(TAG, "stopScanAndProcessDevices", "Starting OTA process on new devices")
             startOTAOnNextDevice()
         }
@@ -705,18 +690,117 @@ class OtaFragment : BaseFileFragment() {
             requestBluetoothPermissions()
         }
     }
+
+    /**
+     * Check storage permission and launch file picker
+     */
+    private fun checkStoragePermissionAndLaunchFilePicker() {
+        JL_Log.i(TAG, "checkStoragePermissionAndLaunchFilePicker", "Checking storage permission for file picker")
+        addLogMessage("检查存储权限以选择文件...")
+        
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU && 
+            !PermissionUtil.hasReadStoragePermission(requireContext())) {
+            // Request storage permission
+            requestStoragePermission()
+        } else {
+            // Permission already granted or not needed, launch file picker
+            launchFilePicker()
+        }
+    }
+
+    /**
+     * Check Bluetooth and Location permissions before starting OTA
+     */
+    private fun checkBluetoothAndLocationPermissionsAndStartOTA() {
+        JL_Log.i(TAG, "checkBluetoothAndLocationPermissionsAndStartOTA", "Checking permissions before starting OTA")
+        addLogMessage("检查蓝牙和定位权限以开始OTA...")
+        
+        // First check Bluetooth permissions
+        if (!hasBluetoothPermissions()) {
+            JL_Log.i(TAG, "checkBluetoothAndLocationPermissionsAndStartOTA", "Bluetooth permissions not granted, requesting...")
+            addLogMessage("请求蓝牙权限...")
+            requestBluetoothPermissions()
+            return
+        }
+        
+        // Then check Location permissions
+        if (!PermissionUtil.hasLocationPermission(requireContext())) {
+            JL_Log.i(TAG, "checkBluetoothAndLocationPermissionsAndStartOTA", "Location permissions not granted, requesting...")
+            addLogMessage("请求定位权限...")
+            requestLocationPermission()
+            return
+        }
+        
+        // All permissions granted, start OTA process
+        JL_Log.i(TAG, "checkBluetoothAndLocationPermissionsAndStartOTA", "All permissions granted, starting OTA process")
+        addLogMessage("所有权限已获取，开始OTA流程...")
+        startAutoOTAProcess()
+    }
+
+    /**
+     * Launch file picker
+     */
+    private fun launchFilePicker() {
+        try {
+            JL_Log.i(TAG, "launchFilePicker", "Launching file picker")
+            addLogMessage("启动文件选择器...")
+            // "application/octet-stream" 在小米手机有兼容性问题，需要用 "application/*" 或者 "*/*"
+            filePickerLauncher.launch("application/*")
+        } catch (e: ActivityNotFoundException) {
+            JL_Log.e(TAG, "launchFilePicker", "Failed to launch file picker: ${e.message}")
+            addLogMessage("启动文件选择器失败: ${e.message}")
+            showTips(getString(R.string.read_file_failed))
+        }
+    }
+
+    /**
+     * Request storage permission
+     */
+    private fun requestStoragePermission() {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
+            val permissions = arrayOf(Manifest.permission.READ_EXTERNAL_STORAGE)
+            requestPermissions(permissions, REQUEST_STORAGE_PERMISSION)
+        }
+    }
+
+    /**
+     * Request location permission
+     */
+    private fun requestLocationPermission() {
+        val permissions = arrayOf(
+            Manifest.permission.ACCESS_FINE_LOCATION,
+            Manifest.permission.ACCESS_COARSE_LOCATION
+        )
+        requestPermissions(permissions, REQUEST_LOCATION_PERMISSION)
+    }
     
     private fun hasBluetoothPermissions(): Boolean {
-        return ContextCompat.checkSelfPermission(requireContext(), Manifest.permission.BLUETOOTH_SCAN) == PackageManager.PERMISSION_GRANTED &&
-               ContextCompat.checkSelfPermission(requireContext(), Manifest.permission.BLUETOOTH_CONNECT) == PackageManager.PERMISSION_GRANTED
+        return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            ContextCompat.checkSelfPermission(requireContext(), Manifest.permission.BLUETOOTH_SCAN) == PackageManager.PERMISSION_GRANTED &&
+                   ContextCompat.checkSelfPermission(requireContext(), Manifest.permission.BLUETOOTH_CONNECT) == PackageManager.PERMISSION_GRANTED
+        } else {
+            true
+        }
     }
     
     private fun requestBluetoothPermissions() {
-        val permissions = arrayOf(
-            Manifest.permission.BLUETOOTH_SCAN,
-            Manifest.permission.BLUETOOTH_CONNECT
-        )
-        
+        val permissions = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            arrayOf(
+                Manifest.permission.BLUETOOTH_SCAN,
+                Manifest.permission.BLUETOOTH_CONNECT
+            )
+        } else {
+            emptyArray<String>()
+        }
+
+        if (permissions.isEmpty()) {
+            // No permissions to request
+            JL_Log.i(TAG, "requestBluetoothPermissions", "No Bluetooth permissions to request on this Android version")
+            addLogMessage("蓝牙权限不需要请求，正在检查定位权限...")
+            checkLocationPermissionAndStart()
+            return
+        }
+
         // Check if we should show rationale
         if (shouldShowRequestPermissionRationale(Manifest.permission.BLUETOOTH_SCAN) ||
             shouldShowRequestPermissionRationale(Manifest.permission.BLUETOOTH_CONNECT)) {
@@ -729,6 +813,50 @@ class OtaFragment : BaseFileFragment() {
     
     override fun shouldShowRequestPermissionRationale(permission: String): Boolean {
         return ActivityCompat.shouldShowRequestPermissionRationale(requireActivity(), permission)
+    }
+
+    override fun onRequestPermissionsResult(
+        requestCode: Int,
+        permissions: Array<out String>,
+        grantResults: IntArray
+    ) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        
+        when (requestCode) {
+            REQUEST_STORAGE_PERMISSION -> {
+                if (grantResults.isNotEmpty() && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
+                    JL_Log.i(TAG, "onRequestPermissionsResult", "Storage permission granted")
+                    addLogMessage("存储权限已获取，启动文件选择器...")
+                    launchFilePicker()
+                } else {
+                    JL_Log.w(TAG, "onRequestPermissionsResult", "Storage permission denied")
+                    addLogMessage("存储权限被拒绝，无法选择文件")
+                    showTips("需要存储权限才能选择文件")
+                }
+            }
+            REQUEST_LOCATION_PERMISSION -> {
+                if (grantResults.isNotEmpty() && grantResults.all { it == PackageManager.PERMISSION_GRANTED }) {
+                    JL_Log.i(TAG, "onRequestPermissionsResult", "Location permission granted")
+                    addLogMessage("定位权限已获取，开始OTA流程...")
+                    startAutoOTAProcess()
+                } else {
+                    JL_Log.w(TAG, "onRequestPermissionsResult", "Location permission denied")
+                    addLogMessage("定位权限被拒绝，无法扫描BLE设备")
+                    showTips("需要定位权限才能扫描BLE设备")
+                }
+            }
+            REQUEST_BLUETOOTH_PERMISSIONS -> {
+                if (grantResults.isNotEmpty() && grantResults.all { it == PackageManager.PERMISSION_GRANTED }) {
+                    JL_Log.i(TAG, "onRequestPermissionsResult", "Bluetooth permissions granted")
+                    addLogMessage("蓝牙权限已获取，检查定位权限...")
+                    checkLocationPermissionAndStart()
+                } else {
+                    JL_Log.w(TAG, "onRequestPermissionsResult", "Bluetooth permissions denied")
+                    addLogMessage("蓝牙权限被拒绝，无法连接设备")
+                    showTips("需要蓝牙权限才能连接设备")
+                }
+            }
+        }
     }
 
     @SuppressLint("MissingPermission")
@@ -761,13 +889,6 @@ class OtaFragment : BaseFileFragment() {
         JL_Log.i(TAG, "startOTAOnConnectedDevice", "Starting OTA with file: $filePath")
         addLogMessage("Starting OTA with file: $filePath")
 
-        // Mark device as processed to prevent duplicate processing
-        val deviceAddress = device.address
-        if (deviceAddress != null) {
-            processedDevices.add(deviceAddress)
-            JL_Log.i(TAG, "startOTAOnConnectedDevice", "Marked device as processed: $deviceAddress")
-            addLogMessage("Marked device as processed: $deviceAddress")
-        }
 
         // Set OTA in progress flag
         isOTAInProgress = true
@@ -810,19 +931,6 @@ class OtaFragment : BaseFileFragment() {
         val device = discoveredDevices[currentDeviceIndex]
         val deviceAddress = device.address
 
-        // Check if device has already been processed
-        if (processedDevices.contains(deviceAddress)) {
-            JL_Log.i(
-                TAG,
-                "startOTAOnNextDevice",
-                "Device already processed. Skipping: ${device.name ?: "Unknown"} (${device.address})"
-            )
-            addLogMessage("Device already processed. Skipping: ${device.name ?: "Unknown"} (${device.address})")
-            currentDeviceIndex++
-            // Recursively call to process next device
-            startOTAOnNextDevice()
-            return
-        }
 
         JL_Log.i(
             TAG,
@@ -898,13 +1006,6 @@ class OtaFragment : BaseFileFragment() {
         JL_Log.i(TAG, "onOTACompleted", "Disconnecting from device")
         addLogMessage("断开连接")
         otaViewModel.disconnectDevice(device)
-
-        // Mark device as processed to avoid re-processing
-        val deviceAddress = device.address
-        processedDevices.add(deviceAddress)
-        JL_Log.i(TAG, "onOTACompleted", "Marked device as processed: $deviceAddress")
-        addLogMessage("Marked device as processed: $deviceAddress")
-
         // Reset scan attempts for new search
         scanAttempts = 0
         JL_Log.i(TAG, "onOTACompleted", "Reset scan attempts for new device search")

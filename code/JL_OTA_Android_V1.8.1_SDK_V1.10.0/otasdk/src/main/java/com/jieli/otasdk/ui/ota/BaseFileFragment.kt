@@ -54,9 +54,7 @@ open class BaseFileFragment : BaseFragment() {
     }
 
     @NeedsPermission(
-        Manifest.permission.READ_EXTERNAL_STORAGE,
-        Manifest.permission.BLUETOOTH_SCAN,
-        Manifest.permission.BLUETOOTH_CONNECT
+        Manifest.permission.READ_EXTERNAL_STORAGE
     )
     fun grantExternalPermission() {
         dismissPermissionTipsDialog()
@@ -65,26 +63,20 @@ open class BaseFileFragment : BaseFragment() {
 
     @OnShowRationale(
         Manifest.permission.READ_EXTERNAL_STORAGE,
-        Manifest.permission.BLUETOOTH_SCAN,
-        Manifest.permission.BLUETOOTH_CONNECT
     )
     fun showRationaleForPermission(request: PermissionRequest) {
         request.proceed()
     }
 
     @OnNeverAskAgain(
-        Manifest.permission.READ_EXTERNAL_STORAGE,
-        Manifest.permission.BLUETOOTH_SCAN,
-        Manifest.permission.BLUETOOTH_CONNECT
+        Manifest.permission.READ_EXTERNAL_STORAGE
     )
     fun onPermissionsNeverAskAgain() {
         onPermissionsDenied()
     }
 
     @OnPermissionDenied(
-        Manifest.permission.READ_EXTERNAL_STORAGE,
-        Manifest.permission.BLUETOOTH_SCAN,
-        Manifest.permission.BLUETOOTH_CONNECT
+        Manifest.permission.READ_EXTERNAL_STORAGE
     )
     fun onPermissionsDenied() {
         dismissPermissionTipsDialog()

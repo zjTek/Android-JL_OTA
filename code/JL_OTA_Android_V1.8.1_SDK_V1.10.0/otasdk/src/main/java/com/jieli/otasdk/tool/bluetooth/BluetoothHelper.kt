@@ -206,9 +206,9 @@ class BluetoothHelper {
     
     fun getDiscoveredDevices(): List<BluetoothDevice> {
         return if (configHelper.isBleWay()) {
-            bleManager.getDiscoveredDevices()
+            bleManager.discoveredDevices
         } else {
-            sppManager.getDiscoveredDevices()
+            sppManager.discoveredDevices
         }
     }
 

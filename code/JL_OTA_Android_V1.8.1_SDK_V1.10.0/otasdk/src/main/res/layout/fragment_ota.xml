@@ -44,6 +44,7 @@
             android:textSize="@dimen/text_14sp"
             android:focusable="true"
             android:focusableInTouchMode="true"
+
             android:clickable="true"
             android:inputType="text"
             android:imeOptions="actionDone"

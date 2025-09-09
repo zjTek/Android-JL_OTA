@@ -10,8 +10,8 @@ android {
     defaultConfig {
         minSdk 21
         targetSdk 34
-        versionCode 10807
-        versionName "2.1"
+        versionCode 1
+        versionName "2.2"
         applicationId "com.deerxy.com.cn.otasdk"
         archivesBaseName = getAppName("PB", versionName, versionCode)
 
