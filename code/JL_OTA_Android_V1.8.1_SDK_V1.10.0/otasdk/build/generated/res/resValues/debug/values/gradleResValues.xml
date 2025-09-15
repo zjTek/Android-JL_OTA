@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Automatically generated file. DO NOT MODIFY -->
+
+    <!-- Value from default config. -->
+    <string name="app_privacy_policy" translatable="false">https://cam.jieliapp.com/app/JL_OTA_app_privacy_policy.html</string>
+    <!-- Value from default config. -->
+    <string name="icp_number" translatable="false">粤ICP备18069041号-15A</string>
+    <!-- Value from default config. -->
+    <string name="user_agreement_url" translatable="false">https://cam.jieliapp.com/app/app.user.service.protocol.html</string>
+
+</resources>

@@ -1,0 +1,198 @@
+[
+    {
+        "merged": "/Users/fortress/.gradle/daemon/8.11.1/com.jieli.otasdk-mergeReleaseResources-55:/layout/view_top_bar.xml",
+        "source": "/Users/fortress/.gradle/daemon/8.11.1/com.jieli.otasdk-main-57:/layout/view_top_bar.xml"
+    },
+    {
+        "merged": "/Users/fortress/.gradle/daemon/8.11.1/com.jieli.otasdk-mergeReleaseResources-55:/layout/item_log_entry.xml",
+        "source": "/Users/fortress/.gradle/daemon/8.11.1/com.jieli.otasdk-main-57:/layout/item_log_entry.xml"
+    },
+    {
+        "merged": "/Users/fortress/.gradle/daemon/8.11.1/com.jieli.otasdk-mergeReleaseResources-55:/layout/fragment_dialog_download_file.xml",
+        "source": "/Users/fortress/.gradle/daemon/8.11.1/com.jieli.otasdk-main-57:/layout/fragment_dialog_download_file.xml"
+    },
+    {
+        "merged": "/Users/fortress/.gradle/daemon/8.11.1/com.jieli.otasdk-mergeReleaseResources-55:/layout/item_file_list_2.xml",
+        "source": "/Users/fortress/.gradle/daemon/8.11.1/com.jieli.otasdk-main-57:/layout/item_file_list_2.xml"
+    },
+    {
+        "merged": "/Users/fortress/.gradle/daemon/8.11.1/com.jieli.otasdk-mergeReleaseResources-55:/layout/item_file_list.xml",
+        "source": "/Users/fortress/.gradle/daemon/8.11.1/com.jieli.otasdk-main-57:/layout/item_file_list.xml"
+    },
+    {
+        "merged": "/Users/fortress/.gradle/daemon/8.11.1/com.jieli.otasdk-mergeReleaseResources-55:/layout/dialog_add_file_operation.xml",
+        "source": "/Users/fortress/.gradle/daemon/8.11.1/com.jieli.otasdk-main-57:/layout/dialog_add_file_operation.xml"
+    },
+    {
+        "merged": "/Users/fortress/.gradle/daemon/8.11.1/com.jieli.otasdk-mergeReleaseResources-55:/layout/activity_welcome.xml",
+        "source": "/Users/fortress/.gradle/daemon/8.11.1/com.jieli.otasdk-main-57:/layout/activity_welcome.xml"
+    },
+    {
+        "merged": "/Users/fortress/.gradle/daemon/8.11.1/com.jieli.otasdk-mergeReleaseResources-55:/layout/dialog_upgrade_device.xml",
+        "source": "/Users/fortress/.gradle/daemon/8.11.1/com.jieli.otasdk-main-57:/layout/dialog_upgrade_device.xml"
+    },
+    {
+        "merged": "/Users/fortress/.gradle/daemon/8.11.1/com.jieli.otasdk-mergeReleaseResources-55:/layout/item_device_list.xml",
+        "source": "/Users/fortress/.gradle/daemon/8.11.1/com.jieli.otasdk-main-57:/layout/item_device_list.xml"
+    },
+    {
+        "merged": "/Users/fortress/.gradle/daemon/8.11.1/com.jieli.otasdk-mergeReleaseResources-55:/layout/dialog_permission_tips.xml",
+        "source": "/Users/fortress/.gradle/daemon/8.11.1/com.jieli.otasdk-main-57:/layout/dialog_permission_tips.xml"
+    },
+    {
+        "merged": "/Users/fortress/.gradle/daemon/8.11.1/com.jieli.otasdk-mergeReleaseResources-55:/layout/activity_broadcast_box.xml",
+        "source": "/Users/fortress/.gradle/daemon/8.11.1/com.jieli.otasdk-main-57:/layout/activity_broadcast_box.xml"
+    },
+    {
+        "merged": "/Users/fortress/.gradle/daemon/8.11.1/com.jieli.otasdk-mergeReleaseResources-55:/layout/fragment_file_list.xml",
+        "source": "/Users/fortress/.gradle/daemon/8.11.1/com.jieli.otasdk-main-57:/layout/fragment_file_list.xml"
+    },
+    {
+        "merged": "/Users/fortress/.gradle/daemon/8.11.1/com.jieli.otasdk-mergeReleaseResources-55:/layout/fragment_connect.xml",
+        "source": "/Users/fortress/.gradle/daemon/8.11.1/com.jieli.otasdk-main-57:/layout/fragment_connect.xml"
+    },
+    {
+        "merged": "/Users/fortress/.gradle/daemon/8.11.1/com.jieli.otasdk-mergeReleaseResources-55:/layout/fragment_qr_code.xml",
+        "source": "/Users/fortress/.gradle/daemon/8.11.1/com.jieli.otasdk-main-57:/layout/fragment_qr_code.xml"
+    },
+    {
+        "merged": "/Users/fortress/.gradle/daemon/8.11.1/com.jieli.otasdk-mergeReleaseResources-55:/layout/fragment_files.xml",
+        "source": "/Users/fortress/.gradle/daemon/8.11.1/com.jieli.otasdk-main-57:/layout/fragment_files.xml"
+    },
+    {
+        "merged": "/Users/fortress/.gradle/daemon/8.11.1/com.jieli.otasdk-mergeReleaseResources-55:/layout/fragment_about.xml",
+        "source": "/Users/fortress/.gradle/daemon/8.11.1/com.jieli.otasdk-main-57:/layout/fragment_about.xml"
+    },
+    {
+        "merged": "/Users/fortress/.gradle/daemon/8.11.1/com.jieli.otasdk-mergeReleaseResources-55:/layout/dialog_permission.xml",
+        "source": "/Users/fortress/.gradle/daemon/8.11.1/com.jieli.otasdk-main-57:/layout/dialog_permission.xml"
+    },
+    {
+        "merged": "/Users/fortress/.gradle/daemon/8.11.1/com.jieli.otasdk-mergeReleaseResources-55:/layout/activity_content.xml",
+        "source": "/Users/fortress/.gradle/daemon/8.11.1/com.jieli.otasdk-main-57:/layout/activity_content.xml"
+    },
+    {
+        "merged": "/Users/fortress/.gradle/daemon/8.11.1/com.jieli.otasdk-mergeReleaseResources-55:/layout/popup_function_selector.xml",
+        "source": "/Users/fortress/.gradle/daemon/8.11.1/com.jieli.otasdk-main-57:/layout/popup_function_selector.xml"
+    },
+    {
+        "merged": "/Users/fortress/.gradle/daemon/8.11.1/com.jieli.otasdk-mergeReleaseResources-55:/layout/upgrade_file_item.xml",
+        "source": "/Users/fortress/.gradle/daemon/8.11.1/com.jieli.otasdk-main-57:/layout/upgrade_file_item.xml"
+    },
+    {
+        "merged": "/Users/fortress/.gradle/daemon/8.11.1/com.jieli.otasdk-mergeReleaseResources-55:/layout/fragment_upgrade.xml",
+        "source": "/Users/fortress/.gradle/daemon/8.11.1/com.jieli.otasdk-main-57:/layout/fragment_upgrade.xml"
+    },
+    {
+        "merged": "/Users/fortress/.gradle/daemon/8.11.1/com.jieli.otasdk-mergeReleaseResources-55:/layout/dialog_upgrade_file_picker.xml",
+        "source": "/Users/fortress/.gradle/daemon/8.11.1/com.jieli.otasdk-main-57:/layout/dialog_upgrade_file_picker.xml"
+    },
+    {
+        "merged": "/Users/fortress/.gradle/daemon/8.11.1/com.jieli.otasdk-mergeReleaseResources-55:/layout/dialog_file_operation.xml",
+        "source": "/Users/fortress/.gradle/daemon/8.11.1/com.jieli.otasdk-main-57:/layout/dialog_file_operation.xml"
+    },
+    {
+        "merged": "/Users/fortress/.gradle/daemon/8.11.1/com.jieli.otasdk-mergeReleaseResources-55:/layout/fragment_dialog_ota.xml",
+        "source": "/Users/fortress/.gradle/daemon/8.11.1/com.jieli.otasdk-main-57:/layout/fragment_dialog_ota.xml"
+    },
+    {
+        "merged": "/Users/fortress/.gradle/daemon/8.11.1/com.jieli.otasdk-mergeReleaseResources-55:/layout/fragment_settings.xml",
+        "source": "/Users/fortress/.gradle/daemon/8.11.1/com.jieli.otasdk-main-57:/layout/fragment_settings.xml"
+    },
+    {
+        "merged": "/Users/fortress/.gradle/daemon/8.11.1/com.jieli.otasdk-mergeReleaseResources-55:/layout/item_settings_check.xml",
+        "source": "/Users/fortress/.gradle/daemon/8.11.1/com.jieli.otasdk-main-57:/layout/item_settings_check.xml"
+    },
+    {
+        "merged": "/Users/fortress/.gradle/daemon/8.11.1/com.jieli.otasdk-mergeReleaseResources-55:/layout/notify_dialog.xml",
+        "source": "/Users/fortress/.gradle/daemon/8.11.1/com.jieli.otasdk-main-57:/layout/notify_dialog.xml"
+    },
+    {
+        "merged": "/Users/fortress/.gradle/daemon/8.11.1/com.jieli.otasdk-mergeReleaseResources-55:/layout/fragment_dialog_file_transfer.xml",
+        "source": "/Users/fortress/.gradle/daemon/8.11.1/com.jieli.otasdk-main-57:/layout/fragment_dialog_file_transfer.xml"
+    },
+    {
+        "merged": "/Users/fortress/.gradle/daemon/8.11.1/com.jieli.otasdk-mergeReleaseResources-55:/layout/fragment_scan.xml",
+        "source": "/Users/fortress/.gradle/daemon/8.11.1/com.jieli.otasdk-main-57:/layout/fragment_scan.xml"
+    },
+    {
+        "merged": "/Users/fortress/.gradle/daemon/8.11.1/com.jieli.otasdk-mergeReleaseResources-55:/layout/dialog_tips.xml",
+        "source": "/Users/fortress/.gradle/daemon/8.11.1/com.jieli.otasdk-main-57:/layout/dialog_tips.xml"
+    },
+    {
+        "merged": "/Users/fortress/.gradle/daemon/8.11.1/com.jieli.otasdk-mergeReleaseResources-55:/layout/fragment_file_detail.xml",
+        "source": "/Users/fortress/.gradle/daemon/8.11.1/com.jieli.otasdk-main-57:/layout/fragment_file_detail.xml"
+    },
+    {
+        "merged": "/Users/fortress/.gradle/daemon/8.11.1/com.jieli.otasdk-mergeReleaseResources-55:/layout/upgrade_progress_item.xml",
+        "source": "/Users/fortress/.gradle/daemon/8.11.1/com.jieli.otasdk-main-57:/layout/upgrade_progress_item.xml"
+    },
+    {
+        "merged": "/Users/fortress/.gradle/daemon/8.11.1/com.jieli.otasdk-mergeReleaseResources-55:/layout/item_settings_input.xml",
+        "source": "/Users/fortress/.gradle/daemon/8.11.1/com.jieli.otasdk-main-57:/layout/item_settings_input.xml"
+    },
+    {
+        "merged": "com.jieli.otasdk-mergeReleaseResources-55:/layout/fragment_ota.xml",
+        "source": "com.jieli.otasdk-main-57:/layout/fragment_ota.xml"
+    },
+    {
+        "merged": "/Users/fortress/.gradle/daemon/8.11.1/com.jieli.otasdk-mergeReleaseResources-55:/layout/item_settings_text.xml",
+        "source": "/Users/fortress/.gradle/daemon/8.11.1/com.jieli.otasdk-main-57:/layout/item_settings_text.xml"
+    },
+    {
+        "merged": "/Users/fortress/.gradle/daemon/8.11.1/com.jieli.otasdk-mergeReleaseResources-55:/layout/fragment_ota.xml",
+        "source": "/Users/fortress/.gradle/daemon/8.11.1/com.jieli.otasdk-main-57:/layout/fragment_ota.xml"
+    },
+    {
+        "merged": "/Users/fortress/.gradle/daemon/8.11.1/com.jieli.otasdk-mergeReleaseResources-55:/layout/upgrade_device_item.xml",
+        "source": "/Users/fortress/.gradle/daemon/8.11.1/com.jieli.otasdk-main-57:/layout/upgrade_device_item.xml"
+    },
+    {
+        "merged": "/Users/fortress/.gradle/daemon/8.11.1/com.jieli.otasdk-mergeReleaseResources-55:/layout/view_file_empty.xml",
+        "source": "/Users/fortress/.gradle/daemon/8.11.1/com.jieli.otasdk-main-57:/layout/view_file_empty.xml"
+    },
+    {
+        "merged": "/Users/fortress/.gradle/daemon/8.11.1/com.jieli.otasdk-mergeReleaseResources-55:/layout/item_settings_switch.xml",
+        "source": "/Users/fortress/.gradle/daemon/8.11.1/com.jieli.otasdk-main-57:/layout/item_settings_switch.xml"
+    },
+    {
+        "merged": "/Users/fortress/.gradle/daemon/8.11.1/com.jieli.otasdk-mergeReleaseResources-55:/layout/fragment_dialog_seek_bar.xml",
+        "source": "/Users/fortress/.gradle/daemon/8.11.1/com.jieli.otasdk-main-57:/layout/fragment_dialog_seek_bar.xml"
+    },
+    {
+        "merged": "/Users/fortress/.gradle/daemon/8.11.1/com.jieli.otasdk-mergeReleaseResources-55:/layout/dialog_loading.xml",
+        "source": "/Users/fortress/.gradle/daemon/8.11.1/com.jieli.otasdk-main-57:/layout/dialog_loading.xml"
+    },
+    {
+        "merged": "/Users/fortress/.gradle/daemon/8.11.1/com.jieli.otasdk-mergeReleaseResources-55:/layout/custom_indicator_oval.xml",
+        "source": "/Users/fortress/.gradle/daemon/8.11.1/com.jieli.otasdk-main-57:/layout/custom_indicator_oval.xml"
+    },
+    {
+        "merged": "/Users/fortress/.gradle/daemon/8.11.1/com.jieli.otasdk-mergeReleaseResources-55:/layout/fragment_feedback.xml",
+        "source": "/Users/fortress/.gradle/daemon/8.11.1/com.jieli.otasdk-main-57:/layout/fragment_feedback.xml"
+    },
+    {
+        "merged": "/Users/fortress/.gradle/daemon/8.11.1/com.jieli.otasdk-mergeReleaseResources-55:/layout/activity_main.xml",
+        "source": "/Users/fortress/.gradle/daemon/8.11.1/com.jieli.otasdk-main-57:/layout/activity_main.xml"
+    },
+    {
+        "merged": "/Users/fortress/.gradle/daemon/8.11.1/com.jieli.otasdk-mergeReleaseResources-55:/layout/fragment_dialog_input_text.xml",
+        "source": "/Users/fortress/.gradle/daemon/8.11.1/com.jieli.otasdk-main-57:/layout/fragment_dialog_input_text.xml"
+    },
+    {
+        "merged": "/Users/fortress/.gradle/daemon/8.11.1/com.jieli.otasdk-mergeReleaseResources-55:/layout/upgrade_file_picker_item.xml",
+        "source": "/Users/fortress/.gradle/daemon/8.11.1/com.jieli.otasdk-main-57:/layout/upgrade_file_picker_item.xml"
+    },
+    {
+        "merged": "/Users/fortress/.gradle/daemon/8.11.1/com.jieli.otasdk-mergeReleaseResources-55:/layout/fragment_web.xml",
+        "source": "/Users/fortress/.gradle/daemon/8.11.1/com.jieli.otasdk-main-57:/layout/fragment_web.xml"
+    },
+    {
+        "merged": "/Users/fortress/.gradle/daemon/8.11.1/com.jieli.otasdk-mergeReleaseResources-55:/layout/item_file_detail_list.xml",
+        "source": "/Users/fortress/.gradle/daemon/8.11.1/com.jieli.otasdk-main-57:/layout/item_file_detail_list.xml"
+    },
+    {
+        "merged": "/Users/fortress/.gradle/daemon/8.11.1/com.jieli.otasdk-mergeReleaseResources-55:/layout/dialog_privacy_policy.xml",
+        "source": "/Users/fortress/.gradle/daemon/8.11.1/com.jieli.otasdk-main-57:/layout/dialog_privacy_policy.xml"
+    }
+]

@@ -1,0 +1,42 @@
+#content { display:flex;margin: 0px auto 0px auto; width:100vw; height:57vw; position: relative;background: #FFFFFF; }
+.div_hidden{overflow:hidden}
+
+
+#right_wrapper {width:36vw;}
+
+
+#right_wrapper .content_title {width: 34vw;height: 2.9vw;background: #4378DB;font-size:  0.7vw;font-family: PingFangSC-Medium, PingFang SC;font-weight: 500;color: #FFFFFF;line-height:  2.6vw;padding-left: 2vw;}
+#right_wrapper .table_file_type {display:flex;background:#3568C7;height: 2.9vw;width: 36vw;}
+#right_wrapper .table_file_type .file_type_tab{width: 18.2vw; font-size:  0.78vw;font-family: PingFangSC-Medium, PingFang SC;font-weight: 500;color: #FFFFFF;line-height:  2.6vw;text-align:center}
+.tab_sel {height:0.1vw;width:4.2vw;background: #fff;border-radius: 0.2vw;display: block;margin: 0 auto;}
+#right_wrapper .table_header {display:flex;background:#4F82E2;height: 2.9vw;width: 36vw;}
+.filename{width: 20.8vw;margin-left: 4vw;}
+.filename1{width: 20.8vw;margin-left: 1.6vw;margin-right:2.3vw;}
+.size{text-align:center;width:8.2vw;}
+.operate{text-align:center;width:7.5vw;}
+.operate1{width:7.5vw;}
+.text_white{font-size:  0.7vw;font-family: PingFangSC-Regular, PingFang SC;font-weight: 400;color: #FFFFFF;line-height: 2.9vw;}
+#right_wrapper .files {background-image: url('../images/img_file_bg.jpg');background-size: 36vw 5.8vw;background-repeat: repeat-y;min-height:47.5vw;}
+#right_wrapper .files .files_item {display:flex; height:2.9vw;}
+#right_wrapper .files .files_item .operate1{display:flex;align-items:center;justify-content:center;}
+.progress_wrapper { color:#FFF; background-image: url('../images/progress_bg.jpg'); background-repeat: repeat-x;}
+.progress { position: absolute; height: 2.9vw; width: 0px;  background-image: url('../images/progress.jpg'); background-repeat: repeat-x; z-index: 1; }
+.download_btn{background-image: url('../images/ic_download.png'); background-size: cover;width:1.25vw; height:1.25vw;margin-right:0.83vw;}
+.delete_btn{background-image: url('../images/ic_delete.png'); background-size: cover;width:1.25vw; height:1.25vw;}
+#right_wrapper .files .precent {line-height: 2.9vw;text-align:center;margin-right:0.83vw;}
+#right_wrapper .files .trash_white { margin-left: 0px; width:1.25vw; height:1.25vw;  background-size: cover; background-image: url('../images/ic_delete.png'); }
+#right_wrapper .files .column { position:relative; overflow: hidden; z-index:2; }
+
+#left {width:64vw;}
+#left .top {display:flex; align-items:center; margin-top:2.9vw; margin-left:6.7vw;margin-right:6.7vw;}
+#left .top .top_left {width: 15.6vw;height: 3.6vw;font-size:  2.6vw;font-family: PingFangSC-Medium, PingFang SC;font-weight: 500;color: #242424;line-height: 3.6vw;}
+#left .top .top_right { margin-left:8.2vw; background-size: cover; background-image: url('../images/img_background.png'); width:26.2vw; height:19.68vw;}
+
+.file_upload { cursor: pointer; position: absolute; top:0px; left:-13vw; width:26vw; height:26vw;font-size: 26vw; opacity: 0; -moz-opacity: 0; filter:alpha(opacity=0); }
+#drag_area.active {display:flex;flex-direction:column;align-items:center; margin-top:5.1vw; margin-left:6.7vw; width: 50vw;height: 16.77vw;border-radius: 0.3vw; border: 0.1vw dashed transparent;background: linear-gradient(#F4F7FB,#F4F7FB) padding-box,repeating-linear-gradient(-45deg,#C9C9C9 0, #C9C9C9 0.3em, #fff 0,#fff 0.6em);}
+#drag_area.normal {display:flex;flex-direction:column;align-items:center; margin-top:5.1vw; margin-left:6.7vw; width: 50vw;height: 16.77vw;border-radius: 0.3vw; border: 0.1vw dashed transparent;background: linear-gradient(#ffffff,#ffffff) padding-box, repeating-linear-gradient(-45deg,#C9C9C9 0, #C9C9C9 0.3em, #fff 0,#fff 0.6em);}
+#left .bottom .icon{ background-size: cover; background-image: url('../images/img_upload.png'); width:4vw; height:4vw; margin-top:2.5vw}
+#left .bottom .upload_file_step_1{margin-top: 1.6vw;width: auto;height: 1.45vw;font-size: 1vw;font-family: PingFangSC-Medium, PingFang SC;font-weight: 500;line-height: 1.45vw;}
+#left .bottom .upload_file_step_2{margin-top:0.4vw;width: auto;height: 2.9vw;font-size: 1vw;font-family: PingFangSC-Medium, PingFang SC;color: #ACACAC;font-weight: 500;line-height: 1.45vw;}
+#left .bottom .upload_btn{ margin-top:12vw;width: auto;height: 1.45vw;font-size: 1vw;font-family: PingFangSC-Medium, PingFang SC;font-weight: 500;color: #398BFF;line-height: 1.45vw;position: absolute;overflow: hidden;}
+

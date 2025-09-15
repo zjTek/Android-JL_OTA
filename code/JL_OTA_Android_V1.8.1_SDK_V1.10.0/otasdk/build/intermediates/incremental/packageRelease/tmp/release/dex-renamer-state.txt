@@ -1,0 +1,7 @@
+#Mon Sep 15 16:22:45 CST 2025
+base.0=/Users/fortress/powerband/ghubcode/Android-JL_OTA/code/JL_OTA_Android_V1.8.1_SDK_V1.10.0/otasdk/build/intermediates/dex/release/mergeDexRelease/classes.dex
+base.1=/Users/fortress/powerband/ghubcode/Android-JL_OTA/code/JL_OTA_Android_V1.8.1_SDK_V1.10.0/otasdk/build/intermediates/dex/release/mergeDexRelease/classes2.dex
+path.0=classes.dex
+path.1=classes2.dex
+renamed.0=classes.dex
+renamed.1=classes2.dex

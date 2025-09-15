@@ -1,0 +1,683 @@
+-- Merging decision tree log ---
+provider#androidx.core.content.FileProvider
+INJECTED from /Users/fortress/powerband/ghubcode/Android-JL_OTA/code/JL_OTA_Android_V1.8.1_SDK_V1.10.0/otasdk/src/main/AndroidManifest.xml:128:9-136:20
+	android:grantUriPermissions
+		ADDED from /Users/fortress/powerband/ghubcode/Android-JL_OTA/code/JL_OTA_Android_V1.8.1_SDK_V1.10.0/otasdk/src/main/AndroidManifest.xml:132:13-47
+	android:authorities
+		INJECTED from /Users/fortress/powerband/ghubcode/Android-JL_OTA/code/JL_OTA_Android_V1.8.1_SDK_V1.10.0/otasdk/src/main/AndroidManifest.xml
+		ADDED from /Users/fortress/powerband/ghubcode/Android-JL_OTA/code/JL_OTA_Android_V1.8.1_SDK_V1.10.0/otasdk/src/main/AndroidManifest.xml:130:13-60
+	android:exported
+		ADDED from /Users/fortress/powerband/ghubcode/Android-JL_OTA/code/JL_OTA_Android_V1.8.1_SDK_V1.10.0/otasdk/src/main/AndroidManifest.xml:131:13-37
+	android:name
+		ADDED from /Users/fortress/powerband/ghubcode/Android-JL_OTA/code/JL_OTA_Android_V1.8.1_SDK_V1.10.0/otasdk/src/main/AndroidManifest.xml:129:13-62
+manifest
+ADDED from /Users/fortress/powerband/ghubcode/Android-JL_OTA/code/JL_OTA_Android_V1.8.1_SDK_V1.10.0/otasdk/src/main/AndroidManifest.xml:2:1-145:12
+INJECTED from /Users/fortress/powerband/ghubcode/Android-JL_OTA/code/JL_OTA_Android_V1.8.1_SDK_V1.10.0/otasdk/src/main/AndroidManifest.xml:2:1-145:12
+INJECTED from /Users/fortress/powerband/ghubcode/Android-JL_OTA/code/JL_OTA_Android_V1.8.1_SDK_V1.10.0/otasdk/src/main/AndroidManifest.xml:2:1-145:12
+INJECTED from /Users/fortress/powerband/ghubcode/Android-JL_OTA/code/JL_OTA_Android_V1.8.1_SDK_V1.10.0/otasdk/src/main/AndroidManifest.xml:2:1-145:12
+MERGED from [jl-component-lib_V1.2.2-release.aar] /Users/fortress/.gradle/caches/8.11.1/transforms/70381f6049fc61e91ed6ada3b1eaeeef/transformed/jetified-jl-component-lib_V1.2.2-release/AndroidManifest.xml:2:1-18:12
+MERGED from [jl_dialog_V1.1.1-release.aar] /Users/fortress/.gradle/caches/8.11.1/transforms/e0aee89bf560476766b52bbe649a31aa/transformed/jetified-jl_dialog_V1.1.1-release/AndroidManifest.xml:2:1-11:12
+MERGED from [czxing_V1.1.0-debug.aar] /Users/fortress/.gradle/caches/8.11.1/transforms/0b6b9b58d1639d58c9a55e4f28990d3c/transformed/jetified-czxing_V1.1.0-debug/AndroidManifest.xml:2:1-31:12
+MERGED from [jl_file_transfer_V1.0.0-release.aar] /Users/fortress/.gradle/caches/8.11.1/transforms/7be090d0a2339f7fafc1f5ff84207549/transformed/jetified-jl_file_transfer_V1.0.0-release/AndroidManifest.xml:2:1-13:12
+MERGED from [jl_bt_ota_V1.10.0_10931-release.aar] /Users/fortress/.gradle/caches/8.11.1/transforms/4c11081bd5effc69bf1dd7f52ecb9463/transformed/jetified-jl_bt_ota_V1.10.0_10931-release/AndroidManifest.xml:2:1-22:12
+MERGED from [androidx.databinding:databinding-adapters:8.10.0] /Users/fortress/.gradle/caches/8.11.1/transforms/16e1c66def0da16802c7e3558ca5da8f/transformed/databinding-adapters-8.10.0/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.databinding:databinding-ktx:8.10.0] /Users/fortress/.gradle/caches/8.11.1/transforms/5832dd47a6b8eca47665bd73ba6524fe/transformed/jetified-databinding-ktx-8.10.0/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.databinding:databinding-runtime:8.10.0] /Users/fortress/.gradle/caches/8.11.1/transforms/96bab48e222f27cfc9a34178a98bfd65/transformed/databinding-runtime-8.10.0/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.databinding:viewbinding:8.10.0] /Users/fortress/.gradle/caches/8.11.1/transforms/8fcccc5cb60cbc4d31cbaebd20ed2495/transformed/jetified-viewbinding-8.10.0/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.navigation:navigation-ui-ktx:2.4.1] /Users/fortress/.gradle/caches/8.11.1/transforms/3aa84980608cdff97057dfefaaf66e03/transformed/navigation-ui-ktx-2.4.1/AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.navigation:navigation-ui:2.4.1] /Users/fortress/.gradle/caches/8.11.1/transforms/4cde7bd02f47d8764834a9c311d6e904/transformed/navigation-ui-2.4.1/AndroidManifest.xml:17:1-24:12
+MERGED from [com.google.android.material:material:1.6.1] /Users/fortress/.gradle/caches/8.11.1/transforms/14dcd561591cb7c5bce091060b97bd6d/transformed/material-1.6.1/AndroidManifest.xml:17:1-26:12
+MERGED from [androidx.constraintlayout:constraintlayout:2.1.4] /Users/fortress/.gradle/caches/8.11.1/transforms/0bf8c58a5104fd251d3a8ec78ac9c64a/transformed/constraintlayout-2.1.4/AndroidManifest.xml:2:1-11:12
+MERGED from [com.anggrayudi:storage:0.13.0] /Users/fortress/.gradle/caches/8.11.1/transforms/b3d172b189bf931935a4ba23145f6332/transformed/jetified-storage-0.13.0/AndroidManifest.xml:2:1-15:12
+MERGED from [androidx.appcompat:appcompat:1.4.2] /Users/fortress/.gradle/caches/8.11.1/transforms/9a6908ed94625328821b011e932d9e21/transformed/appcompat-1.4.2/AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.legacy:legacy-support-v4:1.0.0] /Users/fortress/.gradle/caches/8.11.1/transforms/9b65b9954b36ca94b6cf610d3e4fdddd/transformed/legacy-support-v4-1.0.0/AndroidManifest.xml:17:1-22:12
+MERGED from [com.github.permissions-dispatcher:permissionsdispatcher:4.9.2] /Users/fortress/.gradle/caches/8.11.1/transforms/44e7caf908788644272ba75c3d228dba/transformed/jetified-permissionsdispatcher-4.9.2/AndroidManifest.xml:2:1-9:12
+MERGED from [androidx.viewpager2:viewpager2:1.0.0] /Users/fortress/.gradle/caches/8.11.1/transforms/f2c7a7a1f00d7f97dcc535b1ff77ff46/transformed/jetified-viewpager2-1.0.0/AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.navigation:navigation-fragment-ktx:2.4.1] /Users/fortress/.gradle/caches/8.11.1/transforms/f97fc3c9ca5a7cfb6ea0cfa6bd21915c/transformed/navigation-fragment-ktx-2.4.1/AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.navigation:navigation-fragment:2.4.1] /Users/fortress/.gradle/caches/8.11.1/transforms/e2b51921f6ca05a91d34e95e26af437b/transformed/navigation-fragment-2.4.1/AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.fragment:fragment-ktx:1.4.1] /Users/fortress/.gradle/caches/8.11.1/transforms/83a6f2dc98b844cd09bd189a52139757/transformed/jetified-fragment-ktx-1.4.1/AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.fragment:fragment:1.4.1] /Users/fortress/.gradle/caches/8.11.1/transforms/1361ef1d6e1b30cb56b10501886b18a9/transformed/fragment-1.4.1/AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.navigation:navigation-runtime-ktx:2.4.1] /Users/fortress/.gradle/caches/8.11.1/transforms/5f96b7d54bec95d0feeae72ca8887921/transformed/navigation-runtime-ktx-2.4.1/AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.navigation:navigation-runtime:2.4.1] /Users/fortress/.gradle/caches/8.11.1/transforms/07f9b152d1f07569998967f66d8084cd/transformed/navigation-runtime-2.4.1/AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.activity:activity-ktx:1.2.3] /Users/fortress/.gradle/caches/8.11.1/transforms/a13876b5fca89be83d218b04f62bbc96/transformed/jetified-activity-ktx-1.2.3/AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.activity:activity:1.2.4] /Users/fortress/.gradle/caches/8.11.1/transforms/4f4ceadc44091e989ba3b20b203f0203/transformed/jetified-activity-1.2.4/AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.lifecycle:lifecycle-livedata-core-ktx:2.6.1] /Users/fortress/.gradle/caches/8.11.1/transforms/686736b073bd7f58ccd846ad398c0f70/transformed/jetified-lifecycle-livedata-core-ktx-2.6.1/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.navigation:navigation-common-ktx:2.4.1] /Users/fortress/.gradle/caches/8.11.1/transforms/3b80cdb6f479b90e40dd1feb7d157aeb/transformed/navigation-common-ktx-2.4.1/AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.navigation:navigation-common:2.4.1] /Users/fortress/.gradle/caches/8.11.1/transforms/2d673d8424468cca8527072cc7a664e6/transformed/navigation-common-2.4.1/AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-savedstate:2.6.1] /Users/fortress/.gradle/caches/8.11.1/transforms/9410cf77333274adb56d5c77742273c6/transformed/jetified-lifecycle-viewmodel-savedstate-2.6.1/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.lifecycle:lifecycle-livedata-core:2.6.1] /Users/fortress/.gradle/caches/8.11.1/transforms/0f997aff21d41d28074e04ba400ff111/transformed/lifecycle-livedata-core-2.6.1/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.savedstate:savedstate-ktx:1.2.1] /Users/fortress/.gradle/caches/8.11.1/transforms/08cd2798909a7bb8f1fb67dfd7e22f7b/transformed/jetified-savedstate-ktx-1.2.1/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.savedstate:savedstate:1.2.1] /Users/fortress/.gradle/caches/8.11.1/transforms/469ab9498616c9d2f579599bef1ddfeb/transformed/jetified-savedstate-1.2.1/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-ktx:2.6.1] /Users/fortress/.gradle/caches/8.11.1/transforms/42a25af9af8883d9ee22424152571b8d/transformed/jetified-lifecycle-viewmodel-ktx-2.6.1/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.legacy:legacy-support-core-ui:1.0.0] /Users/fortress/.gradle/caches/8.11.1/transforms/0202a4c64a811ddcbb09c69c3f90d28c/transformed/legacy-support-core-ui-1.0.0/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.dynamicanimation:dynamicanimation:1.0.0] /Users/fortress/.gradle/caches/8.11.1/transforms/61dee504b14f9e5112c30f8355e92aa6/transformed/dynamicanimation-1.0.0/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.legacy:legacy-support-core-utils:1.0.0] /Users/fortress/.gradle/caches/8.11.1/transforms/781967d521e884f34d5362e7b3927a48/transformed/legacy-support-core-utils-1.0.0/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.loader:loader:1.0.0] /Users/fortress/.gradle/caches/8.11.1/transforms/c3097cc16287748c2c31cf4100373c35/transformed/loader-1.0.0/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.lifecycle:lifecycle-viewmodel:2.6.1] /Users/fortress/.gradle/caches/8.11.1/transforms/53ad8bc900fb226731830e7d3da8254a/transformed/lifecycle-viewmodel-2.6.1/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.lifecycle:lifecycle-service:2.6.1] /Users/fortress/.gradle/caches/8.11.1/transforms/bff0dc92cf6888ed820953ff88acc99b/transformed/jetified-lifecycle-service-2.6.1/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.emoji2:emoji2-views-helper:1.0.0] /Users/fortress/.gradle/caches/8.11.1/transforms/ca6a7d2a7e0249278b710df0a3c31938/transformed/jetified-emoji2-views-helper-1.0.0/AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.emoji2:emoji2:1.0.0] /Users/fortress/.gradle/caches/8.11.1/transforms/fe381f91c604e56cbe6b0c6eca5f323e/transformed/jetified-emoji2-1.0.0/AndroidManifest.xml:17:1-37:12
+MERGED from [androidx.lifecycle:lifecycle-process:2.6.1] /Users/fortress/.gradle/caches/8.11.1/transforms/54666f8ed61523dc5599de20dbf396c1/transformed/jetified-lifecycle-process-2.6.1/AndroidManifest.xml:17:1-35:12
+MERGED from [androidx.lifecycle:lifecycle-livedata:2.6.1] /Users/fortress/.gradle/caches/8.11.1/transforms/4345c50eba16cc1f20e16cb6a707164f/transformed/lifecycle-livedata-2.6.1/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.lifecycle:lifecycle-runtime-ktx:2.6.1] /Users/fortress/.gradle/caches/8.11.1/transforms/f0af3878706e94fd41d46c9fcdca763b/transformed/jetified-lifecycle-runtime-ktx-2.6.1/AndroidManifest.xml:17:1-22:12
+MERGED from [com.github.CymChad:BaseRecyclerViewAdapterHelper:3.0.4] /Users/fortress/.gradle/caches/8.11.1/transforms/23073be219b88b25509b60dc9db9dd5a/transformed/jetified-BaseRecyclerViewAdapterHelper-3.0.4/AndroidManifest.xml:2:1-11:12
+MERGED from [androidx.recyclerview:recyclerview:1.2.1] /Users/fortress/.gradle/caches/8.11.1/transforms/c97b4b89376f80bbc034c8f4d0e34ea9/transformed/recyclerview-1.2.1/AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.webkit:webkit:1.4.0] /Users/fortress/.gradle/caches/8.11.1/transforms/cc7fdfc637ddfd5b8cfe3632b1c968ac/transformed/webkit-1.4.0/AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.appcompat:appcompat-resources:1.4.2] /Users/fortress/.gradle/caches/8.11.1/transforms/d52c965dcd6f130d8ff6b51fd0f07aa7/transformed/jetified-appcompat-resources-1.4.2/AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.media:media:1.0.0] /Users/fortress/.gradle/caches/8.11.1/transforms/5b0811a5edbeea2b1446b20868716df1/transformed/media-1.0.0/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.drawerlayout:drawerlayout:1.1.1] /Users/fortress/.gradle/caches/8.11.1/transforms/76609051e4d33440093624a46806a0e2/transformed/drawerlayout-1.1.1/AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.coordinatorlayout:coordinatorlayout:1.1.0] /Users/fortress/.gradle/caches/8.11.1/transforms/2cd04bad82ece8bea562369856ba944f/transformed/coordinatorlayout-1.1.0/AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.vectordrawable:vectordrawable-animated:1.1.0] /Users/fortress/.gradle/caches/8.11.1/transforms/ab6a2d4c31b59015baed665c17b04e35/transformed/vectordrawable-animated-1.1.0/AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.vectordrawable:vectordrawable:1.1.0] /Users/fortress/.gradle/caches/8.11.1/transforms/64aa9c3c7127a8e98bcd3593ca4c25c4/transformed/vectordrawable-1.1.0/AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.core:core-ktx:1.3.2] /Users/fortress/.gradle/caches/8.11.1/transforms/8f1f74feb4a4ed5c7425e39b1742379b/transformed/jetified-core-ktx-1.3.2/AndroidManifest.xml:2:1-9:12
+MERGED from [androidx.viewpager:viewpager:1.0.0] /Users/fortress/.gradle/caches/8.11.1/transforms/0f10840cec72501567e4b96e4d42bacd/transformed/viewpager-1.0.0/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.slidingpanelayout:slidingpanelayout:1.2.0] /Users/fortress/.gradle/caches/8.11.1/transforms/3dddeebb1a527e8a1940f9c1e65a48ae/transformed/slidingpanelayout-1.2.0/AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.customview:customview:1.1.0] /Users/fortress/.gradle/caches/8.11.1/transforms/7145a2428f4fc486942093cc3ab50e09/transformed/customview-1.1.0/AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.swiperefreshlayout:swiperefreshlayout:1.0.0] /Users/fortress/.gradle/caches/8.11.1/transforms/81a8d0617336fbe5c2ccf503de08f7af/transformed/swiperefreshlayout-1.0.0/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.asynclayoutinflater:asynclayoutinflater:1.0.0] /Users/fortress/.gradle/caches/8.11.1/transforms/7a19578305901b1bdca0f2b53604eded/transformed/asynclayoutinflater-1.0.0/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.transition:transition:1.4.1] /Users/fortress/.gradle/caches/8.11.1/transforms/c81df435b0e597b77985f6c3a602c9f4/transformed/transition-1.4.1/AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.window:window:1.0.0] /Users/fortress/.gradle/caches/8.11.1/transforms/94b0af90aad9b9a15ead71da6624e4de/transformed/jetified-window-1.0.0/AndroidManifest.xml:17:1-33:12
+MERGED from [androidx.core:core:1.7.0] /Users/fortress/.gradle/caches/8.11.1/transforms/c14801aa074bda4c32f6d265ff8a6c15/transformed/core-1.7.0/AndroidManifest.xml:17:1-26:12
+MERGED from [androidx.lifecycle:lifecycle-runtime:2.6.1] /Users/fortress/.gradle/caches/8.11.1/transforms/1b343ace7aab75b753ec20856b302980/transformed/lifecycle-runtime-2.6.1/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.cardview:cardview:1.0.0] /Users/fortress/.gradle/caches/8.11.1/transforms/7f6112fd68d13eb162e597a70b467853/transformed/cardview-1.0.0/AndroidManifest.xml:17:1-22:12
+MERGED from [com.hwangjr.rxbus:rxbus:1.0.5] /Users/fortress/.gradle/caches/8.11.1/transforms/59fa2d45c246f7f9ca114292b82cd4e6/transformed/jetified-rxbus-1.0.5/AndroidManifest.xml:2:1-14:12
+MERGED from [androidx.cursoradapter:cursoradapter:1.0.0] /Users/fortress/.gradle/caches/8.11.1/transforms/119759c785b91be65dc68987679cd8c3/transformed/cursoradapter-1.0.0/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.documentfile:documentfile:1.0.1] /Users/fortress/.gradle/caches/8.11.1/transforms/d1a79a6639291fa6c3f72bc9dfeeed7b/transformed/documentfile-1.0.1/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.arch.core:core-runtime:2.2.0] /Users/fortress/.gradle/caches/8.11.1/transforms/54bd143af2a32bd5edc6b0dc74dbf440/transformed/core-runtime-2.2.0/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.profileinstaller:profileinstaller:1.3.0] /Users/fortress/.gradle/caches/8.11.1/transforms/1379a32d1540e8b4abf2d91884ea22e6/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:17:1-55:12
+MERGED from [androidx.startup:startup-runtime:1.1.1] /Users/fortress/.gradle/caches/8.11.1/transforms/c985ed937717e793df4e8c25ceba7b9a/transformed/jetified-startup-runtime-1.1.1/AndroidManifest.xml:17:1-33:12
+MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] /Users/fortress/.gradle/caches/8.11.1/transforms/973b56204c3ca2b6bc43762c5f0146b4/transformed/versionedparcelable-1.1.1/AndroidManifest.xml:17:1-27:12
+MERGED from [androidx.tracing:tracing:1.0.0] /Users/fortress/.gradle/caches/8.11.1/transforms/b237f50c2c3cd72b82065e0d9d46045e/transformed/jetified-tracing-1.0.0/AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.localbroadcastmanager:localbroadcastmanager:1.0.0] /Users/fortress/.gradle/caches/8.11.1/transforms/567a21245a126bf223562308cbb23bf6/transformed/localbroadcastmanager-1.0.0/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.print:print:1.0.0] /Users/fortress/.gradle/caches/8.11.1/transforms/4478c495aba4063d5179cee3f0ef2512/transformed/print-1.0.0/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.interpolator:interpolator:1.0.0] /Users/fortress/.gradle/caches/8.11.1/transforms/e5b616c60ca19118849bcb7fa30ee06a/transformed/interpolator-1.0.0/AndroidManifest.xml:17:1-22:12
+MERGED from [com.kyleduo.switchbutton:library:2.0.0] /Users/fortress/.gradle/caches/8.11.1/transforms/625aaac3d281b7c003d5aa7bbb849c57/transformed/jetified-library-2.0.0/AndroidManifest.xml:2:1-12:12
+MERGED from [com.github.warkiz.widget:indicatorseekbar:2.1.2] /Users/fortress/.gradle/caches/8.11.1/transforms/e5ee0a8636c2145daeadeba555f5a7f5/transformed/jetified-indicatorseekbar-2.1.2/AndroidManifest.xml:2:1-11:12
+MERGED from [com.koushikdutta.async:androidasync:3.1.0] /Users/fortress/.gradle/caches/8.11.1/transforms/4d402fbb71684dc9c5877edf892fa7e9/transformed/jetified-androidasync-3.1.0/AndroidManifest.xml:2:1-16:12
+MERGED from [com.jakewharton.timber:timber:4.7.1] /Users/fortress/.gradle/caches/8.11.1/transforms/2ff22d3021b7bff388d5b6bf68a5c46d/transformed/jetified-timber-4.7.1/AndroidManifest.xml:2:1-9:12
+MERGED from [com.wang.avi:library:2.1.3] /Users/fortress/.gradle/caches/8.11.1/transforms/df70cf75c8130db933322bdcd30832f3/transformed/jetified-library-2.1.3/AndroidManifest.xml:2:1-11:12
+MERGED from [androidx.annotation:annotation-experimental:1.1.0] /Users/fortress/.gradle/caches/8.11.1/transforms/b72894e8de7418e5dff26d74a29c95e6/transformed/jetified-annotation-experimental-1.1.0/AndroidManifest.xml:17:1-24:12
+MERGED from [io.reactivex:rxandroid:1.2.1] /Users/fortress/.gradle/caches/8.11.1/transforms/99b123e0c64eed0a82a2a96fca3c2d3a/transformed/jetified-rxandroid-1.2.1/AndroidManifest.xml:15:1-21:12
+	package
+		INJECTED from /Users/fortress/powerband/ghubcode/Android-JL_OTA/code/JL_OTA_Android_V1.8.1_SDK_V1.10.0/otasdk/src/main/AndroidManifest.xml
+	android:versionName
+		INJECTED from /Users/fortress/powerband/ghubcode/Android-JL_OTA/code/JL_OTA_Android_V1.8.1_SDK_V1.10.0/otasdk/src/main/AndroidManifest.xml
+	xmlns:tools
+		ADDED from /Users/fortress/powerband/ghubcode/Android-JL_OTA/code/JL_OTA_Android_V1.8.1_SDK_V1.10.0/otasdk/src/main/AndroidManifest.xml:3:5-51
+	android:versionCode
+		INJECTED from /Users/fortress/powerband/ghubcode/Android-JL_OTA/code/JL_OTA_Android_V1.8.1_SDK_V1.10.0/otasdk/src/main/AndroidManifest.xml
+	xmlns:android
+		ADDED from /Users/fortress/powerband/ghubcode/Android-JL_OTA/code/JL_OTA_Android_V1.8.1_SDK_V1.10.0/otasdk/src/main/AndroidManifest.xml:2:11-69
+uses-permission#android.permission.INTERNET
+ADDED from /Users/fortress/powerband/ghubcode/Android-JL_OTA/code/JL_OTA_Android_V1.8.1_SDK_V1.10.0/otasdk/src/main/AndroidManifest.xml:5:5-67
+MERGED from [jl_file_transfer_V1.0.0-release.aar] /Users/fortress/.gradle/caches/8.11.1/transforms/7be090d0a2339f7fafc1f5ff84207549/transformed/jetified-jl_file_transfer_V1.0.0-release/AndroidManifest.xml:10:5-67
+MERGED from [jl_file_transfer_V1.0.0-release.aar] /Users/fortress/.gradle/caches/8.11.1/transforms/7be090d0a2339f7fafc1f5ff84207549/transformed/jetified-jl_file_transfer_V1.0.0-release/AndroidManifest.xml:10:5-67
+MERGED from [jl_bt_ota_V1.10.0_10931-release.aar] /Users/fortress/.gradle/caches/8.11.1/transforms/4c11081bd5effc69bf1dd7f52ecb9463/transformed/jetified-jl_bt_ota_V1.10.0_10931-release/AndroidManifest.xml:7:5-67
+MERGED from [jl_bt_ota_V1.10.0_10931-release.aar] /Users/fortress/.gradle/caches/8.11.1/transforms/4c11081bd5effc69bf1dd7f52ecb9463/transformed/jetified-jl_bt_ota_V1.10.0_10931-release/AndroidManifest.xml:7:5-67
+MERGED from [com.koushikdutta.async:androidasync:3.1.0] /Users/fortress/.gradle/caches/8.11.1/transforms/4d402fbb71684dc9c5877edf892fa7e9/transformed/jetified-androidasync-3.1.0/AndroidManifest.xml:11:5-67
+MERGED from [com.koushikdutta.async:androidasync:3.1.0] /Users/fortress/.gradle/caches/8.11.1/transforms/4d402fbb71684dc9c5877edf892fa7e9/transformed/jetified-androidasync-3.1.0/AndroidManifest.xml:11:5-67
+	android:name
+		ADDED from /Users/fortress/powerband/ghubcode/Android-JL_OTA/code/JL_OTA_Android_V1.8.1_SDK_V1.10.0/otasdk/src/main/AndroidManifest.xml:5:22-64
+uses-permission#android.permission.BLUETOOTH
+ADDED from /Users/fortress/powerband/ghubcode/Android-JL_OTA/code/JL_OTA_Android_V1.8.1_SDK_V1.10.0/otasdk/src/main/AndroidManifest.xml:6:5-68
+MERGED from [jl_bt_ota_V1.10.0_10931-release.aar] /Users/fortress/.gradle/caches/8.11.1/transforms/4c11081bd5effc69bf1dd7f52ecb9463/transformed/jetified-jl_bt_ota_V1.10.0_10931-release/AndroidManifest.xml:10:5-68
+MERGED from [jl_bt_ota_V1.10.0_10931-release.aar] /Users/fortress/.gradle/caches/8.11.1/transforms/4c11081bd5effc69bf1dd7f52ecb9463/transformed/jetified-jl_bt_ota_V1.10.0_10931-release/AndroidManifest.xml:10:5-68
+	android:name
+		ADDED from /Users/fortress/powerband/ghubcode/Android-JL_OTA/code/JL_OTA_Android_V1.8.1_SDK_V1.10.0/otasdk/src/main/AndroidManifest.xml:6:22-65
+uses-permission#android.permission.BLUETOOTH_ADMIN
+ADDED from /Users/fortress/powerband/ghubcode/Android-JL_OTA/code/JL_OTA_Android_V1.8.1_SDK_V1.10.0/otasdk/src/main/AndroidManifest.xml:7:5-74
+MERGED from [jl_bt_ota_V1.10.0_10931-release.aar] /Users/fortress/.gradle/caches/8.11.1/transforms/4c11081bd5effc69bf1dd7f52ecb9463/transformed/jetified-jl_bt_ota_V1.10.0_10931-release/AndroidManifest.xml:11:5-74
+MERGED from [jl_bt_ota_V1.10.0_10931-release.aar] /Users/fortress/.gradle/caches/8.11.1/transforms/4c11081bd5effc69bf1dd7f52ecb9463/transformed/jetified-jl_bt_ota_V1.10.0_10931-release/AndroidManifest.xml:11:5-74
+	android:name
+		ADDED from /Users/fortress/powerband/ghubcode/Android-JL_OTA/code/JL_OTA_Android_V1.8.1_SDK_V1.10.0/otasdk/src/main/AndroidManifest.xml:7:22-71
+uses-permission#android.permission.CHANGE_WIFI_STATE
+ADDED from /Users/fortress/powerband/ghubcode/Android-JL_OTA/code/JL_OTA_Android_V1.8.1_SDK_V1.10.0/otasdk/src/main/AndroidManifest.xml:8:5-76
+	android:name
+		ADDED from /Users/fortress/powerband/ghubcode/Android-JL_OTA/code/JL_OTA_Android_V1.8.1_SDK_V1.10.0/otasdk/src/main/AndroidManifest.xml:8:22-73
+uses-permission#android.permission.ACCESS_WIFI_STATE
+ADDED from /Users/fortress/powerband/ghubcode/Android-JL_OTA/code/JL_OTA_Android_V1.8.1_SDK_V1.10.0/otasdk/src/main/AndroidManifest.xml:9:5-76
+	android:name
+		ADDED from /Users/fortress/powerband/ghubcode/Android-JL_OTA/code/JL_OTA_Android_V1.8.1_SDK_V1.10.0/otasdk/src/main/AndroidManifest.xml:9:22-73
+uses-permission#android.permission.CHANGE_NETWORK_STATE
+ADDED from /Users/fortress/powerband/ghubcode/Android-JL_OTA/code/JL_OTA_Android_V1.8.1_SDK_V1.10.0/otasdk/src/main/AndroidManifest.xml:10:5-79
+	android:name
+		ADDED from /Users/fortress/powerband/ghubcode/Android-JL_OTA/code/JL_OTA_Android_V1.8.1_SDK_V1.10.0/otasdk/src/main/AndroidManifest.xml:10:22-76
+uses-permission#android.permission.ACCESS_NETWORK_STATE
+ADDED from /Users/fortress/powerband/ghubcode/Android-JL_OTA/code/JL_OTA_Android_V1.8.1_SDK_V1.10.0/otasdk/src/main/AndroidManifest.xml:11:5-79
+	android:name
+		ADDED from /Users/fortress/powerband/ghubcode/Android-JL_OTA/code/JL_OTA_Android_V1.8.1_SDK_V1.10.0/otasdk/src/main/AndroidManifest.xml:11:22-76
+uses-permission#android.permission.READ_EXTERNAL_STORAGE
+ADDED from /Users/fortress/powerband/ghubcode/Android-JL_OTA/code/JL_OTA_Android_V1.8.1_SDK_V1.10.0/otasdk/src/main/AndroidManifest.xml:15:5-80
+MERGED from [jl_bt_ota_V1.10.0_10931-release.aar] /Users/fortress/.gradle/caches/8.11.1/transforms/4c11081bd5effc69bf1dd7f52ecb9463/transformed/jetified-jl_bt_ota_V1.10.0_10931-release/AndroidManifest.xml:13:5-80
+MERGED from [jl_bt_ota_V1.10.0_10931-release.aar] /Users/fortress/.gradle/caches/8.11.1/transforms/4c11081bd5effc69bf1dd7f52ecb9463/transformed/jetified-jl_bt_ota_V1.10.0_10931-release/AndroidManifest.xml:13:5-80
+MERGED from [com.anggrayudi:storage:0.13.0] /Users/fortress/.gradle/caches/8.11.1/transforms/b3d172b189bf931935a4ba23145f6332/transformed/jetified-storage-0.13.0/AndroidManifest.xml:10:5-80
+MERGED from [com.anggrayudi:storage:0.13.0] /Users/fortress/.gradle/caches/8.11.1/transforms/b3d172b189bf931935a4ba23145f6332/transformed/jetified-storage-0.13.0/AndroidManifest.xml:10:5-80
+	android:name
+		ADDED from /Users/fortress/powerband/ghubcode/Android-JL_OTA/code/JL_OTA_Android_V1.8.1_SDK_V1.10.0/otasdk/src/main/AndroidManifest.xml:15:22-77
+uses-permission#android.permission.WRITE_EXTERNAL_STORAGE
+ADDED from /Users/fortress/powerband/ghubcode/Android-JL_OTA/code/JL_OTA_Android_V1.8.1_SDK_V1.10.0/otasdk/src/main/AndroidManifest.xml:16:5-81
+MERGED from [jl_bt_ota_V1.10.0_10931-release.aar] /Users/fortress/.gradle/caches/8.11.1/transforms/4c11081bd5effc69bf1dd7f52ecb9463/transformed/jetified-jl_bt_ota_V1.10.0_10931-release/AndroidManifest.xml:12:5-81
+MERGED from [jl_bt_ota_V1.10.0_10931-release.aar] /Users/fortress/.gradle/caches/8.11.1/transforms/4c11081bd5effc69bf1dd7f52ecb9463/transformed/jetified-jl_bt_ota_V1.10.0_10931-release/AndroidManifest.xml:12:5-81
+MERGED from [com.anggrayudi:storage:0.13.0] /Users/fortress/.gradle/caches/8.11.1/transforms/b3d172b189bf931935a4ba23145f6332/transformed/jetified-storage-0.13.0/AndroidManifest.xml:11:5-13:40
+MERGED from [com.anggrayudi:storage:0.13.0] /Users/fortress/.gradle/caches/8.11.1/transforms/b3d172b189bf931935a4ba23145f6332/transformed/jetified-storage-0.13.0/AndroidManifest.xml:11:5-13:40
+	tools:ignore
+		ADDED from [com.anggrayudi:storage:0.13.0] /Users/fortress/.gradle/caches/8.11.1/transforms/b3d172b189bf931935a4ba23145f6332/transformed/jetified-storage-0.13.0/AndroidManifest.xml:13:9-37
+	android:name
+		ADDED from /Users/fortress/powerband/ghubcode/Android-JL_OTA/code/JL_OTA_Android_V1.8.1_SDK_V1.10.0/otasdk/src/main/AndroidManifest.xml:16:22-78
+uses-permission#android.permission.READ_MEDIA_IMAGES
+ADDED from /Users/fortress/powerband/ghubcode/Android-JL_OTA/code/JL_OTA_Android_V1.8.1_SDK_V1.10.0/otasdk/src/main/AndroidManifest.xml:17:5-75
+	android:name
+		ADDED from /Users/fortress/powerband/ghubcode/Android-JL_OTA/code/JL_OTA_Android_V1.8.1_SDK_V1.10.0/otasdk/src/main/AndroidManifest.xml:17:22-73
+uses-permission#android.permission.ACCESS_FINE_LOCATION
+ADDED from /Users/fortress/powerband/ghubcode/Android-JL_OTA/code/JL_OTA_Android_V1.8.1_SDK_V1.10.0/otasdk/src/main/AndroidManifest.xml:20:5-79
+MERGED from [jl_bt_ota_V1.10.0_10931-release.aar] /Users/fortress/.gradle/caches/8.11.1/transforms/4c11081bd5effc69bf1dd7f52ecb9463/transformed/jetified-jl_bt_ota_V1.10.0_10931-release/AndroidManifest.xml:9:5-79
+MERGED from [jl_bt_ota_V1.10.0_10931-release.aar] /Users/fortress/.gradle/caches/8.11.1/transforms/4c11081bd5effc69bf1dd7f52ecb9463/transformed/jetified-jl_bt_ota_V1.10.0_10931-release/AndroidManifest.xml:9:5-79
+	android:name
+		ADDED from /Users/fortress/powerband/ghubcode/Android-JL_OTA/code/JL_OTA_Android_V1.8.1_SDK_V1.10.0/otasdk/src/main/AndroidManifest.xml:20:22-76
+uses-permission#android.permission.BLUETOOTH_SCAN
+ADDED from /Users/fortress/powerband/ghubcode/Android-JL_OTA/code/JL_OTA_Android_V1.8.1_SDK_V1.10.0/otasdk/src/main/AndroidManifest.xml:23:5-73
+MERGED from [jl_bt_ota_V1.10.0_10931-release.aar] /Users/fortress/.gradle/caches/8.11.1/transforms/4c11081bd5effc69bf1dd7f52ecb9463/transformed/jetified-jl_bt_ota_V1.10.0_10931-release/AndroidManifest.xml:19:5-73
+MERGED from [jl_bt_ota_V1.10.0_10931-release.aar] /Users/fortress/.gradle/caches/8.11.1/transforms/4c11081bd5effc69bf1dd7f52ecb9463/transformed/jetified-jl_bt_ota_V1.10.0_10931-release/AndroidManifest.xml:19:5-73
+	android:name
+		ADDED from /Users/fortress/powerband/ghubcode/Android-JL_OTA/code/JL_OTA_Android_V1.8.1_SDK_V1.10.0/otasdk/src/main/AndroidManifest.xml:23:22-70
+uses-permission#android.permission.BLUETOOTH_CONNECT
+ADDED from /Users/fortress/powerband/ghubcode/Android-JL_OTA/code/JL_OTA_Android_V1.8.1_SDK_V1.10.0/otasdk/src/main/AndroidManifest.xml:24:5-76
+MERGED from [jl_bt_ota_V1.10.0_10931-release.aar] /Users/fortress/.gradle/caches/8.11.1/transforms/4c11081bd5effc69bf1dd7f52ecb9463/transformed/jetified-jl_bt_ota_V1.10.0_10931-release/AndroidManifest.xml:20:5-76
+MERGED from [jl_bt_ota_V1.10.0_10931-release.aar] /Users/fortress/.gradle/caches/8.11.1/transforms/4c11081bd5effc69bf1dd7f52ecb9463/transformed/jetified-jl_bt_ota_V1.10.0_10931-release/AndroidManifest.xml:20:5-76
+	android:name
+		ADDED from /Users/fortress/powerband/ghubcode/Android-JL_OTA/code/JL_OTA_Android_V1.8.1_SDK_V1.10.0/otasdk/src/main/AndroidManifest.xml:24:22-73
+uses-permission#android.permission.CAMERA
+ADDED from /Users/fortress/powerband/ghubcode/Android-JL_OTA/code/JL_OTA_Android_V1.8.1_SDK_V1.10.0/otasdk/src/main/AndroidManifest.xml:27:5-65
+MERGED from [czxing_V1.1.0-debug.aar] /Users/fortress/.gradle/caches/8.11.1/transforms/0b6b9b58d1639d58c9a55e4f28990d3c/transformed/jetified-czxing_V1.1.0-debug/AndroidManifest.xml:12:5-65
+MERGED from [czxing_V1.1.0-debug.aar] /Users/fortress/.gradle/caches/8.11.1/transforms/0b6b9b58d1639d58c9a55e4f28990d3c/transformed/jetified-czxing_V1.1.0-debug/AndroidManifest.xml:12:5-65
+	android:name
+		ADDED from /Users/fortress/powerband/ghubcode/Android-JL_OTA/code/JL_OTA_Android_V1.8.1_SDK_V1.10.0/otasdk/src/main/AndroidManifest.xml:27:22-62
+uses-permission#android.permission.MANAGE_EXTERNAL_STORAGE
+ADDED from /Users/fortress/powerband/ghubcode/Android-JL_OTA/code/JL_OTA_Android_V1.8.1_SDK_V1.10.0/otasdk/src/main/AndroidManifest.xml:29:5-101
+REJECTED from [jl_file_transfer_V1.0.0-release.aar] /Users/fortress/.gradle/caches/8.11.1/transforms/7be090d0a2339f7fafc1f5ff84207549/transformed/jetified-jl_file_transfer_V1.0.0-release/AndroidManifest.xml:11:5-82
+	tools:node
+		ADDED from /Users/fortress/powerband/ghubcode/Android-JL_OTA/code/JL_OTA_Android_V1.8.1_SDK_V1.10.0/otasdk/src/main/AndroidManifest.xml:29:80-99
+	android:name
+		ADDED from /Users/fortress/powerband/ghubcode/Android-JL_OTA/code/JL_OTA_Android_V1.8.1_SDK_V1.10.0/otasdk/src/main/AndroidManifest.xml:29:22-79
+uses-feature#android.hardware.bluetooth_le
+ADDED from /Users/fortress/powerband/ghubcode/Android-JL_OTA/code/JL_OTA_Android_V1.8.1_SDK_V1.10.0/otasdk/src/main/AndroidManifest.xml:31:5-33:35
+MERGED from [jl_bt_ota_V1.10.0_10931-release.aar] /Users/fortress/.gradle/caches/8.11.1/transforms/4c11081bd5effc69bf1dd7f52ecb9463/transformed/jetified-jl_bt_ota_V1.10.0_10931-release/AndroidManifest.xml:15:5-17:35
+MERGED from [jl_bt_ota_V1.10.0_10931-release.aar] /Users/fortress/.gradle/caches/8.11.1/transforms/4c11081bd5effc69bf1dd7f52ecb9463/transformed/jetified-jl_bt_ota_V1.10.0_10931-release/AndroidManifest.xml:15:5-17:35
+	android:required
+		ADDED from /Users/fortress/powerband/ghubcode/Android-JL_OTA/code/JL_OTA_Android_V1.8.1_SDK_V1.10.0/otasdk/src/main/AndroidManifest.xml:33:9-32
+	android:name
+		ADDED from /Users/fortress/powerband/ghubcode/Android-JL_OTA/code/JL_OTA_Android_V1.8.1_SDK_V1.10.0/otasdk/src/main/AndroidManifest.xml:32:9-53
+uses-feature#android.hardware.camera
+ADDED from /Users/fortress/powerband/ghubcode/Android-JL_OTA/code/JL_OTA_Android_V1.8.1_SDK_V1.10.0/otasdk/src/main/AndroidManifest.xml:34:5-36:35
+	android:required
+		ADDED from /Users/fortress/powerband/ghubcode/Android-JL_OTA/code/JL_OTA_Android_V1.8.1_SDK_V1.10.0/otasdk/src/main/AndroidManifest.xml:36:9-32
+	android:name
+		ADDED from /Users/fortress/powerband/ghubcode/Android-JL_OTA/code/JL_OTA_Android_V1.8.1_SDK_V1.10.0/otasdk/src/main/AndroidManifest.xml:35:9-47
+application
+ADDED from /Users/fortress/powerband/ghubcode/Android-JL_OTA/code/JL_OTA_Android_V1.8.1_SDK_V1.10.0/otasdk/src/main/AndroidManifest.xml:38:5-143:19
+INJECTED from /Users/fortress/powerband/ghubcode/Android-JL_OTA/code/JL_OTA_Android_V1.8.1_SDK_V1.10.0/otasdk/src/main/AndroidManifest.xml:38:5-143:19
+MERGED from [jl-component-lib_V1.2.2-release.aar] /Users/fortress/.gradle/caches/8.11.1/transforms/70381f6049fc61e91ed6ada3b1eaeeef/transformed/jetified-jl-component-lib_V1.2.2-release/AndroidManifest.xml:12:5-16:19
+MERGED from [jl-component-lib_V1.2.2-release.aar] /Users/fortress/.gradle/caches/8.11.1/transforms/70381f6049fc61e91ed6ada3b1eaeeef/transformed/jetified-jl-component-lib_V1.2.2-release/AndroidManifest.xml:12:5-16:19
+MERGED from [czxing_V1.1.0-debug.aar] /Users/fortress/.gradle/caches/8.11.1/transforms/0b6b9b58d1639d58c9a55e4f28990d3c/transformed/jetified-czxing_V1.1.0-debug/AndroidManifest.xml:14:5-29:19
+MERGED from [czxing_V1.1.0-debug.aar] /Users/fortress/.gradle/caches/8.11.1/transforms/0b6b9b58d1639d58c9a55e4f28990d3c/transformed/jetified-czxing_V1.1.0-debug/AndroidManifest.xml:14:5-29:19
+MERGED from [com.google.android.material:material:1.6.1] /Users/fortress/.gradle/caches/8.11.1/transforms/14dcd561591cb7c5bce091060b97bd6d/transformed/material-1.6.1/AndroidManifest.xml:24:5-20
+MERGED from [com.google.android.material:material:1.6.1] /Users/fortress/.gradle/caches/8.11.1/transforms/14dcd561591cb7c5bce091060b97bd6d/transformed/material-1.6.1/AndroidManifest.xml:24:5-20
+MERGED from [androidx.constraintlayout:constraintlayout:2.1.4] /Users/fortress/.gradle/caches/8.11.1/transforms/0bf8c58a5104fd251d3a8ec78ac9c64a/transformed/constraintlayout-2.1.4/AndroidManifest.xml:9:5-20
+MERGED from [androidx.constraintlayout:constraintlayout:2.1.4] /Users/fortress/.gradle/caches/8.11.1/transforms/0bf8c58a5104fd251d3a8ec78ac9c64a/transformed/constraintlayout-2.1.4/AndroidManifest.xml:9:5-20
+MERGED from [androidx.emoji2:emoji2:1.0.0] /Users/fortress/.gradle/caches/8.11.1/transforms/fe381f91c604e56cbe6b0c6eca5f323e/transformed/jetified-emoji2-1.0.0/AndroidManifest.xml:25:5-35:19
+MERGED from [androidx.emoji2:emoji2:1.0.0] /Users/fortress/.gradle/caches/8.11.1/transforms/fe381f91c604e56cbe6b0c6eca5f323e/transformed/jetified-emoji2-1.0.0/AndroidManifest.xml:25:5-35:19
+MERGED from [androidx.lifecycle:lifecycle-process:2.6.1] /Users/fortress/.gradle/caches/8.11.1/transforms/54666f8ed61523dc5599de20dbf396c1/transformed/jetified-lifecycle-process-2.6.1/AndroidManifest.xml:23:5-33:19
+MERGED from [androidx.lifecycle:lifecycle-process:2.6.1] /Users/fortress/.gradle/caches/8.11.1/transforms/54666f8ed61523dc5599de20dbf396c1/transformed/jetified-lifecycle-process-2.6.1/AndroidManifest.xml:23:5-33:19
+MERGED from [androidx.window:window:1.0.0] /Users/fortress/.gradle/caches/8.11.1/transforms/94b0af90aad9b9a15ead71da6624e4de/transformed/jetified-window-1.0.0/AndroidManifest.xml:24:5-31:19
+MERGED from [androidx.window:window:1.0.0] /Users/fortress/.gradle/caches/8.11.1/transforms/94b0af90aad9b9a15ead71da6624e4de/transformed/jetified-window-1.0.0/AndroidManifest.xml:24:5-31:19
+MERGED from [androidx.core:core:1.7.0] /Users/fortress/.gradle/caches/8.11.1/transforms/c14801aa074bda4c32f6d265ff8a6c15/transformed/core-1.7.0/AndroidManifest.xml:24:5-89
+MERGED from [androidx.core:core:1.7.0] /Users/fortress/.gradle/caches/8.11.1/transforms/c14801aa074bda4c32f6d265ff8a6c15/transformed/core-1.7.0/AndroidManifest.xml:24:5-89
+MERGED from [com.hwangjr.rxbus:rxbus:1.0.5] /Users/fortress/.gradle/caches/8.11.1/transforms/59fa2d45c246f7f9ca114292b82cd4e6/transformed/jetified-rxbus-1.0.5/AndroidManifest.xml:9:5-12:19
+MERGED from [com.hwangjr.rxbus:rxbus:1.0.5] /Users/fortress/.gradle/caches/8.11.1/transforms/59fa2d45c246f7f9ca114292b82cd4e6/transformed/jetified-rxbus-1.0.5/AndroidManifest.xml:9:5-12:19
+MERGED from [androidx.profileinstaller:profileinstaller:1.3.0] /Users/fortress/.gradle/caches/8.11.1/transforms/1379a32d1540e8b4abf2d91884ea22e6/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:23:5-53:19
+MERGED from [androidx.profileinstaller:profileinstaller:1.3.0] /Users/fortress/.gradle/caches/8.11.1/transforms/1379a32d1540e8b4abf2d91884ea22e6/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:23:5-53:19
+MERGED from [androidx.startup:startup-runtime:1.1.1] /Users/fortress/.gradle/caches/8.11.1/transforms/c985ed937717e793df4e8c25ceba7b9a/transformed/jetified-startup-runtime-1.1.1/AndroidManifest.xml:25:5-31:19
+MERGED from [androidx.startup:startup-runtime:1.1.1] /Users/fortress/.gradle/caches/8.11.1/transforms/c985ed937717e793df4e8c25ceba7b9a/transformed/jetified-startup-runtime-1.1.1/AndroidManifest.xml:25:5-31:19
+MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] /Users/fortress/.gradle/caches/8.11.1/transforms/973b56204c3ca2b6bc43762c5f0146b4/transformed/versionedparcelable-1.1.1/AndroidManifest.xml:24:5-25:19
+MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] /Users/fortress/.gradle/caches/8.11.1/transforms/973b56204c3ca2b6bc43762c5f0146b4/transformed/versionedparcelable-1.1.1/AndroidManifest.xml:24:5-25:19
+MERGED from [com.koushikdutta.async:androidasync:3.1.0] /Users/fortress/.gradle/caches/8.11.1/transforms/4d402fbb71684dc9c5877edf892fa7e9/transformed/jetified-androidasync-3.1.0/AndroidManifest.xml:13:5-14:19
+MERGED from [com.koushikdutta.async:androidasync:3.1.0] /Users/fortress/.gradle/caches/8.11.1/transforms/4d402fbb71684dc9c5877edf892fa7e9/transformed/jetified-androidasync-3.1.0/AndroidManifest.xml:13:5-14:19
+MERGED from [com.jakewharton.timber:timber:4.7.1] /Users/fortress/.gradle/caches/8.11.1/transforms/2ff22d3021b7bff388d5b6bf68a5c46d/transformed/jetified-timber-4.7.1/AndroidManifest.xml:7:5-20
+MERGED from [com.jakewharton.timber:timber:4.7.1] /Users/fortress/.gradle/caches/8.11.1/transforms/2ff22d3021b7bff388d5b6bf68a5c46d/transformed/jetified-timber-4.7.1/AndroidManifest.xml:7:5-20
+	android:extractNativeLibs
+		INJECTED from /Users/fortress/powerband/ghubcode/Android-JL_OTA/code/JL_OTA_Android_V1.8.1_SDK_V1.10.0/otasdk/src/main/AndroidManifest.xml
+	android:requestLegacyExternalStorage
+		ADDED from /Users/fortress/powerband/ghubcode/Android-JL_OTA/code/JL_OTA_Android_V1.8.1_SDK_V1.10.0/otasdk/src/main/AndroidManifest.xml:44:9-52
+	tools:ignore
+		ADDED from /Users/fortress/powerband/ghubcode/Android-JL_OTA/code/JL_OTA_Android_V1.8.1_SDK_V1.10.0/otasdk/src/main/AndroidManifest.xml:48:9-39
+	android:roundIcon
+		ADDED from /Users/fortress/powerband/ghubcode/Android-JL_OTA/code/JL_OTA_Android_V1.8.1_SDK_V1.10.0/otasdk/src/main/AndroidManifest.xml:45:9-44
+	android:icon
+		ADDED from /Users/fortress/powerband/ghubcode/Android-JL_OTA/code/JL_OTA_Android_V1.8.1_SDK_V1.10.0/otasdk/src/main/AndroidManifest.xml:42:9-39
+	android:allowNativeHeapPointerTagging
+		ADDED from /Users/fortress/powerband/ghubcode/Android-JL_OTA/code/JL_OTA_Android_V1.8.1_SDK_V1.10.0/otasdk/src/main/AndroidManifest.xml:41:9-54
+	android:appComponentFactory
+		ADDED from [androidx.core:core:1.7.0] /Users/fortress/.gradle/caches/8.11.1/transforms/c14801aa074bda4c32f6d265ff8a6c15/transformed/core-1.7.0/AndroidManifest.xml:24:18-86
+	android:supportsRtl
+		ADDED from /Users/fortress/powerband/ghubcode/Android-JL_OTA/code/JL_OTA_Android_V1.8.1_SDK_V1.10.0/otasdk/src/main/AndroidManifest.xml:46:9-35
+	android:label
+		ADDED from /Users/fortress/powerband/ghubcode/Android-JL_OTA/code/JL_OTA_Android_V1.8.1_SDK_V1.10.0/otasdk/src/main/AndroidManifest.xml:43:9-41
+	android:allowBackup
+		ADDED from /Users/fortress/powerband/ghubcode/Android-JL_OTA/code/JL_OTA_Android_V1.8.1_SDK_V1.10.0/otasdk/src/main/AndroidManifest.xml:40:9-36
+		REJECTED from [com.hwangjr.rxbus:rxbus:1.0.5] /Users/fortress/.gradle/caches/8.11.1/transforms/59fa2d45c246f7f9ca114292b82cd4e6/transformed/jetified-rxbus-1.0.5/AndroidManifest.xml:10:9-35
+	android:theme
+		ADDED from /Users/fortress/powerband/ghubcode/Android-JL_OTA/code/JL_OTA_Android_V1.8.1_SDK_V1.10.0/otasdk/src/main/AndroidManifest.xml:47:9-40
+	tools:replace
+		ADDED from /Users/fortress/powerband/ghubcode/Android-JL_OTA/code/JL_OTA_Android_V1.8.1_SDK_V1.10.0/otasdk/src/main/AndroidManifest.xml:49:9-44
+	android:name
+		ADDED from /Users/fortress/powerband/ghubcode/Android-JL_OTA/code/JL_OTA_Android_V1.8.1_SDK_V1.10.0/otasdk/src/main/AndroidManifest.xml:39:9-40
+activity#com.jieli.otasdk.ui.base.ContentActivity
+ADDED from /Users/fortress/powerband/ghubcode/Android-JL_OTA/code/JL_OTA_Android_V1.8.1_SDK_V1.10.0/otasdk/src/main/AndroidManifest.xml:50:9-53:40
+	android:exported
+		ADDED from /Users/fortress/powerband/ghubcode/Android-JL_OTA/code/JL_OTA_Android_V1.8.1_SDK_V1.10.0/otasdk/src/main/AndroidManifest.xml:53:13-37
+	android:configChanges
+		ADDED from /Users/fortress/powerband/ghubcode/Android-JL_OTA/code/JL_OTA_Android_V1.8.1_SDK_V1.10.0/otasdk/src/main/AndroidManifest.xml:52:13-160
+	android:name
+		ADDED from /Users/fortress/powerband/ghubcode/Android-JL_OTA/code/JL_OTA_Android_V1.8.1_SDK_V1.10.0/otasdk/src/main/AndroidManifest.xml:51:13-52
+activity#com.jieli.otasdk.ui.launcher.WelcomeActivity
+ADDED from /Users/fortress/powerband/ghubcode/Android-JL_OTA/code/JL_OTA_Android_V1.8.1_SDK_V1.10.0/otasdk/src/main/AndroidManifest.xml:54:9-65:20
+	android:screenOrientation
+		ADDED from /Users/fortress/powerband/ghubcode/Android-JL_OTA/code/JL_OTA_Android_V1.8.1_SDK_V1.10.0/otasdk/src/main/AndroidManifest.xml:59:13-49
+	android:enabled
+		ADDED from /Users/fortress/powerband/ghubcode/Android-JL_OTA/code/JL_OTA_Android_V1.8.1_SDK_V1.10.0/otasdk/src/main/AndroidManifest.xml:57:13-35
+	android:exported
+		ADDED from /Users/fortress/powerband/ghubcode/Android-JL_OTA/code/JL_OTA_Android_V1.8.1_SDK_V1.10.0/otasdk/src/main/AndroidManifest.xml:58:13-36
+	android:configChanges
+		ADDED from /Users/fortress/powerband/ghubcode/Android-JL_OTA/code/JL_OTA_Android_V1.8.1_SDK_V1.10.0/otasdk/src/main/AndroidManifest.xml:56:13-160
+	android:name
+		ADDED from /Users/fortress/powerband/ghubcode/Android-JL_OTA/code/JL_OTA_Android_V1.8.1_SDK_V1.10.0/otasdk/src/main/AndroidManifest.xml:55:13-56
+intent-filter#action:name:android.intent.action.MAIN+category:name:android.intent.category.LAUNCHER
+ADDED from /Users/fortress/powerband/ghubcode/Android-JL_OTA/code/JL_OTA_Android_V1.8.1_SDK_V1.10.0/otasdk/src/main/AndroidManifest.xml:60:13-64:29
+action#android.intent.action.MAIN
+ADDED from /Users/fortress/powerband/ghubcode/Android-JL_OTA/code/JL_OTA_Android_V1.8.1_SDK_V1.10.0/otasdk/src/main/AndroidManifest.xml:61:17-69
+	android:name
+		ADDED from /Users/fortress/powerband/ghubcode/Android-JL_OTA/code/JL_OTA_Android_V1.8.1_SDK_V1.10.0/otasdk/src/main/AndroidManifest.xml:61:25-66
+category#android.intent.category.LAUNCHER
+ADDED from /Users/fortress/powerband/ghubcode/Android-JL_OTA/code/JL_OTA_Android_V1.8.1_SDK_V1.10.0/otasdk/src/main/AndroidManifest.xml:63:17-77
+	android:name
+		ADDED from /Users/fortress/powerband/ghubcode/Android-JL_OTA/code/JL_OTA_Android_V1.8.1_SDK_V1.10.0/otasdk/src/main/AndroidManifest.xml:63:27-74
+activity#com.jieli.otasdk.ui.home.MainActivity
+ADDED from /Users/fortress/powerband/ghubcode/Android-JL_OTA/code/JL_OTA_Android_V1.8.1_SDK_V1.10.0/otasdk/src/main/AndroidManifest.xml:66:9-117:20
+	android:screenOrientation
+		ADDED from /Users/fortress/powerband/ghubcode/Android-JL_OTA/code/JL_OTA_Android_V1.8.1_SDK_V1.10.0/otasdk/src/main/AndroidManifest.xml:72:13-49
+	android:enabled
+		ADDED from /Users/fortress/powerband/ghubcode/Android-JL_OTA/code/JL_OTA_Android_V1.8.1_SDK_V1.10.0/otasdk/src/main/AndroidManifest.xml:69:13-35
+	android:launchMode
+		ADDED from /Users/fortress/powerband/ghubcode/Android-JL_OTA/code/JL_OTA_Android_V1.8.1_SDK_V1.10.0/otasdk/src/main/AndroidManifest.xml:71:13-44
+	android:exported
+		ADDED from /Users/fortress/powerband/ghubcode/Android-JL_OTA/code/JL_OTA_Android_V1.8.1_SDK_V1.10.0/otasdk/src/main/AndroidManifest.xml:70:13-36
+	android:configChanges
+		ADDED from /Users/fortress/powerband/ghubcode/Android-JL_OTA/code/JL_OTA_Android_V1.8.1_SDK_V1.10.0/otasdk/src/main/AndroidManifest.xml:68:13-160
+	android:name
+		ADDED from /Users/fortress/powerband/ghubcode/Android-JL_OTA/code/JL_OTA_Android_V1.8.1_SDK_V1.10.0/otasdk/src/main/AndroidManifest.xml:67:13-49
+intent-filter#action:name:android.intent.action.SEND+category:name:android.intent.category.DEFAULT+data:mimeType:*/*
+ADDED from /Users/fortress/powerband/ghubcode/Android-JL_OTA/code/JL_OTA_Android_V1.8.1_SDK_V1.10.0/otasdk/src/main/AndroidManifest.xml:73:13-79:29
+action#android.intent.action.SEND
+ADDED from /Users/fortress/powerband/ghubcode/Android-JL_OTA/code/JL_OTA_Android_V1.8.1_SDK_V1.10.0/otasdk/src/main/AndroidManifest.xml:74:17-69
+	android:name
+		ADDED from /Users/fortress/powerband/ghubcode/Android-JL_OTA/code/JL_OTA_Android_V1.8.1_SDK_V1.10.0/otasdk/src/main/AndroidManifest.xml:74:25-66
+category#android.intent.category.DEFAULT
+ADDED from /Users/fortress/powerband/ghubcode/Android-JL_OTA/code/JL_OTA_Android_V1.8.1_SDK_V1.10.0/otasdk/src/main/AndroidManifest.xml:76:17-76
+	android:name
+		ADDED from /Users/fortress/powerband/ghubcode/Android-JL_OTA/code/JL_OTA_Android_V1.8.1_SDK_V1.10.0/otasdk/src/main/AndroidManifest.xml:76:27-73
+data
+ADDED from /Users/fortress/powerband/ghubcode/Android-JL_OTA/code/JL_OTA_Android_V1.8.1_SDK_V1.10.0/otasdk/src/main/AndroidManifest.xml:78:17-48
+	android:host
+		ADDED from /Users/fortress/powerband/ghubcode/Android-JL_OTA/code/JL_OTA_Android_V1.8.1_SDK_V1.10.0/otasdk/src/main/AndroidManifest.xml:94:21-48
+	android:scheme
+		ADDED from /Users/fortress/powerband/ghubcode/Android-JL_OTA/code/JL_OTA_Android_V1.8.1_SDK_V1.10.0/otasdk/src/main/AndroidManifest.xml:95:21-42
+	android:mimeType
+		ADDED from /Users/fortress/powerband/ghubcode/Android-JL_OTA/code/JL_OTA_Android_V1.8.1_SDK_V1.10.0/otasdk/src/main/AndroidManifest.xml:78:23-45
+intent-filter#action:name:android.intent.action.SEND_MULTIPLE+category:name:android.intent.category.DEFAULT+data:mimeType:*/*
+ADDED from /Users/fortress/powerband/ghubcode/Android-JL_OTA/code/JL_OTA_Android_V1.8.1_SDK_V1.10.0/otasdk/src/main/AndroidManifest.xml:80:13-86:29
+action#android.intent.action.SEND_MULTIPLE
+ADDED from /Users/fortress/powerband/ghubcode/Android-JL_OTA/code/JL_OTA_Android_V1.8.1_SDK_V1.10.0/otasdk/src/main/AndroidManifest.xml:81:17-78
+	android:name
+		ADDED from /Users/fortress/powerband/ghubcode/Android-JL_OTA/code/JL_OTA_Android_V1.8.1_SDK_V1.10.0/otasdk/src/main/AndroidManifest.xml:81:25-75
+intent-filter#action:name:android.intent.action.VIEW+category:name:android.intent.category.BROWSABLE+category:name:android.intent.category.DEFAULT+data:host:snapdrop.net+data:host:snapdrop.net+data:scheme:http+data:scheme:https
+ADDED from /Users/fortress/powerband/ghubcode/Android-JL_OTA/code/JL_OTA_Android_V1.8.1_SDK_V1.10.0/otasdk/src/main/AndroidManifest.xml:87:13-99:29
+	android:label
+		ADDED from /Users/fortress/powerband/ghubcode/Android-JL_OTA/code/JL_OTA_Android_V1.8.1_SDK_V1.10.0/otasdk/src/main/AndroidManifest.xml:87:28-60
+action#android.intent.action.VIEW
+ADDED from /Users/fortress/powerband/ghubcode/Android-JL_OTA/code/JL_OTA_Android_V1.8.1_SDK_V1.10.0/otasdk/src/main/AndroidManifest.xml:88:17-69
+	android:name
+		ADDED from /Users/fortress/powerband/ghubcode/Android-JL_OTA/code/JL_OTA_Android_V1.8.1_SDK_V1.10.0/otasdk/src/main/AndroidManifest.xml:88:25-66
+category#android.intent.category.BROWSABLE
+ADDED from /Users/fortress/powerband/ghubcode/Android-JL_OTA/code/JL_OTA_Android_V1.8.1_SDK_V1.10.0/otasdk/src/main/AndroidManifest.xml:91:17-78
+	android:name
+		ADDED from /Users/fortress/powerband/ghubcode/Android-JL_OTA/code/JL_OTA_Android_V1.8.1_SDK_V1.10.0/otasdk/src/main/AndroidManifest.xml:91:27-75
+intent-filter#action:name:android.intent.action.VIEW+category:name:android.intent.category.BROWSABLE+category:name:android.intent.category.DEFAULT+data:mimeType:*/*+data:scheme:content
+ADDED from /Users/fortress/powerband/ghubcode/Android-JL_OTA/code/JL_OTA_Android_V1.8.1_SDK_V1.10.0/otasdk/src/main/AndroidManifest.xml:100:13-108:29
+	tools:ignore
+		ADDED from /Users/fortress/powerband/ghubcode/Android-JL_OTA/code/JL_OTA_Android_V1.8.1_SDK_V1.10.0/otasdk/src/main/AndroidManifest.xml:100:28-58
+intent-filter#action:name:android.intent.action.VIEW+category:name:android.intent.category.DEFAULT+data:mimeType:*/*+data:scheme:file
+ADDED from /Users/fortress/powerband/ghubcode/Android-JL_OTA/code/JL_OTA_Android_V1.8.1_SDK_V1.10.0/otasdk/src/main/AndroidManifest.xml:109:13-116:29
+service#com.jieli.jlFileTransfer.WebService
+ADDED from /Users/fortress/powerband/ghubcode/Android-JL_OTA/code/JL_OTA_Android_V1.8.1_SDK_V1.10.0/otasdk/src/main/AndroidManifest.xml:119:9-126:19
+	android:enabled
+		ADDED from /Users/fortress/powerband/ghubcode/Android-JL_OTA/code/JL_OTA_Android_V1.8.1_SDK_V1.10.0/otasdk/src/main/AndroidManifest.xml:122:13-35
+	android:exported
+		ADDED from /Users/fortress/powerband/ghubcode/Android-JL_OTA/code/JL_OTA_Android_V1.8.1_SDK_V1.10.0/otasdk/src/main/AndroidManifest.xml:121:13-36
+	android:name
+		ADDED from /Users/fortress/powerband/ghubcode/Android-JL_OTA/code/JL_OTA_Android_V1.8.1_SDK_V1.10.0/otasdk/src/main/AndroidManifest.xml:120:13-63
+intent-filter#action:name:com.dbjtech.myservice
+ADDED from /Users/fortress/powerband/ghubcode/Android-JL_OTA/code/JL_OTA_Android_V1.8.1_SDK_V1.10.0/otasdk/src/main/AndroidManifest.xml:123:13-125:29
+	android:priority
+		ADDED from /Users/fortress/powerband/ghubcode/Android-JL_OTA/code/JL_OTA_Android_V1.8.1_SDK_V1.10.0/otasdk/src/main/AndroidManifest.xml:123:28-51
+action#com.dbjtech.myservice
+ADDED from /Users/fortress/powerband/ghubcode/Android-JL_OTA/code/JL_OTA_Android_V1.8.1_SDK_V1.10.0/otasdk/src/main/AndroidManifest.xml:124:17-64
+	android:name
+		ADDED from /Users/fortress/powerband/ghubcode/Android-JL_OTA/code/JL_OTA_Android_V1.8.1_SDK_V1.10.0/otasdk/src/main/AndroidManifest.xml:124:25-61
+activity#com.jieli.broadcastbox.BroadcastBoxActivity
+ADDED from /Users/fortress/powerband/ghubcode/Android-JL_OTA/code/JL_OTA_Android_V1.8.1_SDK_V1.10.0/otasdk/src/main/AndroidManifest.xml:138:9-142:51
+	android:screenOrientation
+		ADDED from /Users/fortress/powerband/ghubcode/Android-JL_OTA/code/JL_OTA_Android_V1.8.1_SDK_V1.10.0/otasdk/src/main/AndroidManifest.xml:142:13-49
+	android:enabled
+		ADDED from /Users/fortress/powerband/ghubcode/Android-JL_OTA/code/JL_OTA_Android_V1.8.1_SDK_V1.10.0/otasdk/src/main/AndroidManifest.xml:140:13-35
+	android:exported
+		ADDED from /Users/fortress/powerband/ghubcode/Android-JL_OTA/code/JL_OTA_Android_V1.8.1_SDK_V1.10.0/otasdk/src/main/AndroidManifest.xml:141:13-36
+	android:configChanges
+		ADDED from /Users/fortress/powerband/ghubcode/Android-JL_OTA/code/JL_OTA_Android_V1.8.1_SDK_V1.10.0/otasdk/src/main/AndroidManifest.xml:139:13-160
+	android:name
+		ADDED from /Users/fortress/powerband/ghubcode/Android-JL_OTA/code/JL_OTA_Android_V1.8.1_SDK_V1.10.0/otasdk/src/main/AndroidManifest.xml:138:19-77
+meta-data#android.support.FILE_PROVIDER_PATHS
+ADDED from /Users/fortress/powerband/ghubcode/Android-JL_OTA/code/JL_OTA_Android_V1.8.1_SDK_V1.10.0/otasdk/src/main/AndroidManifest.xml:133:13-135:58
+	android:resource
+		ADDED from /Users/fortress/powerband/ghubcode/Android-JL_OTA/code/JL_OTA_Android_V1.8.1_SDK_V1.10.0/otasdk/src/main/AndroidManifest.xml:135:17-55
+	android:name
+		ADDED from /Users/fortress/powerband/ghubcode/Android-JL_OTA/code/JL_OTA_Android_V1.8.1_SDK_V1.10.0/otasdk/src/main/AndroidManifest.xml:134:17-67
+uses-sdk
+INJECTED from /Users/fortress/powerband/ghubcode/Android-JL_OTA/code/JL_OTA_Android_V1.8.1_SDK_V1.10.0/otasdk/src/main/AndroidManifest.xml reason: use-sdk injection requested
+INJECTED from /Users/fortress/powerband/ghubcode/Android-JL_OTA/code/JL_OTA_Android_V1.8.1_SDK_V1.10.0/otasdk/src/main/AndroidManifest.xml
+INJECTED from /Users/fortress/powerband/ghubcode/Android-JL_OTA/code/JL_OTA_Android_V1.8.1_SDK_V1.10.0/otasdk/src/main/AndroidManifest.xml
+MERGED from [jl-component-lib_V1.2.2-release.aar] /Users/fortress/.gradle/caches/8.11.1/transforms/70381f6049fc61e91ed6ada3b1eaeeef/transformed/jetified-jl-component-lib_V1.2.2-release/AndroidManifest.xml:8:5-10:41
+MERGED from [jl-component-lib_V1.2.2-release.aar] /Users/fortress/.gradle/caches/8.11.1/transforms/70381f6049fc61e91ed6ada3b1eaeeef/transformed/jetified-jl-component-lib_V1.2.2-release/AndroidManifest.xml:8:5-10:41
+MERGED from [jl_dialog_V1.1.1-release.aar] /Users/fortress/.gradle/caches/8.11.1/transforms/e0aee89bf560476766b52bbe649a31aa/transformed/jetified-jl_dialog_V1.1.1-release/AndroidManifest.xml:7:5-9:41
+MERGED from [jl_dialog_V1.1.1-release.aar] /Users/fortress/.gradle/caches/8.11.1/transforms/e0aee89bf560476766b52bbe649a31aa/transformed/jetified-jl_dialog_V1.1.1-release/AndroidManifest.xml:7:5-9:41
+MERGED from [czxing_V1.1.0-debug.aar] /Users/fortress/.gradle/caches/8.11.1/transforms/0b6b9b58d1639d58c9a55e4f28990d3c/transformed/jetified-czxing_V1.1.0-debug/AndroidManifest.xml:8:5-10:41
+MERGED from [czxing_V1.1.0-debug.aar] /Users/fortress/.gradle/caches/8.11.1/transforms/0b6b9b58d1639d58c9a55e4f28990d3c/transformed/jetified-czxing_V1.1.0-debug/AndroidManifest.xml:8:5-10:41
+MERGED from [jl_file_transfer_V1.0.0-release.aar] /Users/fortress/.gradle/caches/8.11.1/transforms/7be090d0a2339f7fafc1f5ff84207549/transformed/jetified-jl_file_transfer_V1.0.0-release/AndroidManifest.xml:6:5-8:41
+MERGED from [jl_file_transfer_V1.0.0-release.aar] /Users/fortress/.gradle/caches/8.11.1/transforms/7be090d0a2339f7fafc1f5ff84207549/transformed/jetified-jl_file_transfer_V1.0.0-release/AndroidManifest.xml:6:5-8:41
+MERGED from [jl_bt_ota_V1.10.0_10931-release.aar] /Users/fortress/.gradle/caches/8.11.1/transforms/4c11081bd5effc69bf1dd7f52ecb9463/transformed/jetified-jl_bt_ota_V1.10.0_10931-release/AndroidManifest.xml:5:5-44
+MERGED from [jl_bt_ota_V1.10.0_10931-release.aar] /Users/fortress/.gradle/caches/8.11.1/transforms/4c11081bd5effc69bf1dd7f52ecb9463/transformed/jetified-jl_bt_ota_V1.10.0_10931-release/AndroidManifest.xml:5:5-44
+MERGED from [androidx.databinding:databinding-adapters:8.10.0] /Users/fortress/.gradle/caches/8.11.1/transforms/16e1c66def0da16802c7e3558ca5da8f/transformed/databinding-adapters-8.10.0/AndroidManifest.xml:5:5-44
+MERGED from [androidx.databinding:databinding-adapters:8.10.0] /Users/fortress/.gradle/caches/8.11.1/transforms/16e1c66def0da16802c7e3558ca5da8f/transformed/databinding-adapters-8.10.0/AndroidManifest.xml:5:5-44
+MERGED from [androidx.databinding:databinding-ktx:8.10.0] /Users/fortress/.gradle/caches/8.11.1/transforms/5832dd47a6b8eca47665bd73ba6524fe/transformed/jetified-databinding-ktx-8.10.0/AndroidManifest.xml:5:5-44
+MERGED from [androidx.databinding:databinding-ktx:8.10.0] /Users/fortress/.gradle/caches/8.11.1/transforms/5832dd47a6b8eca47665bd73ba6524fe/transformed/jetified-databinding-ktx-8.10.0/AndroidManifest.xml:5:5-44
+MERGED from [androidx.databinding:databinding-runtime:8.10.0] /Users/fortress/.gradle/caches/8.11.1/transforms/96bab48e222f27cfc9a34178a98bfd65/transformed/databinding-runtime-8.10.0/AndroidManifest.xml:5:5-44
+MERGED from [androidx.databinding:databinding-runtime:8.10.0] /Users/fortress/.gradle/caches/8.11.1/transforms/96bab48e222f27cfc9a34178a98bfd65/transformed/databinding-runtime-8.10.0/AndroidManifest.xml:5:5-44
+MERGED from [androidx.databinding:viewbinding:8.10.0] /Users/fortress/.gradle/caches/8.11.1/transforms/8fcccc5cb60cbc4d31cbaebd20ed2495/transformed/jetified-viewbinding-8.10.0/AndroidManifest.xml:5:5-44
+MERGED from [androidx.databinding:viewbinding:8.10.0] /Users/fortress/.gradle/caches/8.11.1/transforms/8fcccc5cb60cbc4d31cbaebd20ed2495/transformed/jetified-viewbinding-8.10.0/AndroidManifest.xml:5:5-44
+MERGED from [androidx.navigation:navigation-ui-ktx:2.4.1] /Users/fortress/.gradle/caches/8.11.1/transforms/3aa84980608cdff97057dfefaaf66e03/transformed/navigation-ui-ktx-2.4.1/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.navigation:navigation-ui-ktx:2.4.1] /Users/fortress/.gradle/caches/8.11.1/transforms/3aa84980608cdff97057dfefaaf66e03/transformed/navigation-ui-ktx-2.4.1/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.navigation:navigation-ui:2.4.1] /Users/fortress/.gradle/caches/8.11.1/transforms/4cde7bd02f47d8764834a9c311d6e904/transformed/navigation-ui-2.4.1/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.navigation:navigation-ui:2.4.1] /Users/fortress/.gradle/caches/8.11.1/transforms/4cde7bd02f47d8764834a9c311d6e904/transformed/navigation-ui-2.4.1/AndroidManifest.xml:20:5-22:41
+MERGED from [com.google.android.material:material:1.6.1] /Users/fortress/.gradle/caches/8.11.1/transforms/14dcd561591cb7c5bce091060b97bd6d/transformed/material-1.6.1/AndroidManifest.xml:20:5-22:41
+MERGED from [com.google.android.material:material:1.6.1] /Users/fortress/.gradle/caches/8.11.1/transforms/14dcd561591cb7c5bce091060b97bd6d/transformed/material-1.6.1/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.constraintlayout:constraintlayout:2.1.4] /Users/fortress/.gradle/caches/8.11.1/transforms/0bf8c58a5104fd251d3a8ec78ac9c64a/transformed/constraintlayout-2.1.4/AndroidManifest.xml:5:5-7:41
+MERGED from [androidx.constraintlayout:constraintlayout:2.1.4] /Users/fortress/.gradle/caches/8.11.1/transforms/0bf8c58a5104fd251d3a8ec78ac9c64a/transformed/constraintlayout-2.1.4/AndroidManifest.xml:5:5-7:41
+MERGED from [com.anggrayudi:storage:0.13.0] /Users/fortress/.gradle/caches/8.11.1/transforms/b3d172b189bf931935a4ba23145f6332/transformed/jetified-storage-0.13.0/AndroidManifest.xml:6:5-8:41
+MERGED from [com.anggrayudi:storage:0.13.0] /Users/fortress/.gradle/caches/8.11.1/transforms/b3d172b189bf931935a4ba23145f6332/transformed/jetified-storage-0.13.0/AndroidManifest.xml:6:5-8:41
+MERGED from [androidx.appcompat:appcompat:1.4.2] /Users/fortress/.gradle/caches/8.11.1/transforms/9a6908ed94625328821b011e932d9e21/transformed/appcompat-1.4.2/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.appcompat:appcompat:1.4.2] /Users/fortress/.gradle/caches/8.11.1/transforms/9a6908ed94625328821b011e932d9e21/transformed/appcompat-1.4.2/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.legacy:legacy-support-v4:1.0.0] /Users/fortress/.gradle/caches/8.11.1/transforms/9b65b9954b36ca94b6cf610d3e4fdddd/transformed/legacy-support-v4-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.legacy:legacy-support-v4:1.0.0] /Users/fortress/.gradle/caches/8.11.1/transforms/9b65b9954b36ca94b6cf610d3e4fdddd/transformed/legacy-support-v4-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [com.github.permissions-dispatcher:permissionsdispatcher:4.9.2] /Users/fortress/.gradle/caches/8.11.1/transforms/44e7caf908788644272ba75c3d228dba/transformed/jetified-permissionsdispatcher-4.9.2/AndroidManifest.xml:5:5-7:41
+MERGED from [com.github.permissions-dispatcher:permissionsdispatcher:4.9.2] /Users/fortress/.gradle/caches/8.11.1/transforms/44e7caf908788644272ba75c3d228dba/transformed/jetified-permissionsdispatcher-4.9.2/AndroidManifest.xml:5:5-7:41
+MERGED from [androidx.viewpager2:viewpager2:1.0.0] /Users/fortress/.gradle/caches/8.11.1/transforms/f2c7a7a1f00d7f97dcc535b1ff77ff46/transformed/jetified-viewpager2-1.0.0/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.viewpager2:viewpager2:1.0.0] /Users/fortress/.gradle/caches/8.11.1/transforms/f2c7a7a1f00d7f97dcc535b1ff77ff46/transformed/jetified-viewpager2-1.0.0/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.navigation:navigation-fragment-ktx:2.4.1] /Users/fortress/.gradle/caches/8.11.1/transforms/f97fc3c9ca5a7cfb6ea0cfa6bd21915c/transformed/navigation-fragment-ktx-2.4.1/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.navigation:navigation-fragment-ktx:2.4.1] /Users/fortress/.gradle/caches/8.11.1/transforms/f97fc3c9ca5a7cfb6ea0cfa6bd21915c/transformed/navigation-fragment-ktx-2.4.1/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.navigation:navigation-fragment:2.4.1] /Users/fortress/.gradle/caches/8.11.1/transforms/e2b51921f6ca05a91d34e95e26af437b/transformed/navigation-fragment-2.4.1/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.navigation:navigation-fragment:2.4.1] /Users/fortress/.gradle/caches/8.11.1/transforms/e2b51921f6ca05a91d34e95e26af437b/transformed/navigation-fragment-2.4.1/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.fragment:fragment-ktx:1.4.1] /Users/fortress/.gradle/caches/8.11.1/transforms/83a6f2dc98b844cd09bd189a52139757/transformed/jetified-fragment-ktx-1.4.1/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.fragment:fragment-ktx:1.4.1] /Users/fortress/.gradle/caches/8.11.1/transforms/83a6f2dc98b844cd09bd189a52139757/transformed/jetified-fragment-ktx-1.4.1/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.fragment:fragment:1.4.1] /Users/fortress/.gradle/caches/8.11.1/transforms/1361ef1d6e1b30cb56b10501886b18a9/transformed/fragment-1.4.1/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.fragment:fragment:1.4.1] /Users/fortress/.gradle/caches/8.11.1/transforms/1361ef1d6e1b30cb56b10501886b18a9/transformed/fragment-1.4.1/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.navigation:navigation-runtime-ktx:2.4.1] /Users/fortress/.gradle/caches/8.11.1/transforms/5f96b7d54bec95d0feeae72ca8887921/transformed/navigation-runtime-ktx-2.4.1/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.navigation:navigation-runtime-ktx:2.4.1] /Users/fortress/.gradle/caches/8.11.1/transforms/5f96b7d54bec95d0feeae72ca8887921/transformed/navigation-runtime-ktx-2.4.1/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.navigation:navigation-runtime:2.4.1] /Users/fortress/.gradle/caches/8.11.1/transforms/07f9b152d1f07569998967f66d8084cd/transformed/navigation-runtime-2.4.1/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.navigation:navigation-runtime:2.4.1] /Users/fortress/.gradle/caches/8.11.1/transforms/07f9b152d1f07569998967f66d8084cd/transformed/navigation-runtime-2.4.1/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.activity:activity-ktx:1.2.3] /Users/fortress/.gradle/caches/8.11.1/transforms/a13876b5fca89be83d218b04f62bbc96/transformed/jetified-activity-ktx-1.2.3/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.activity:activity-ktx:1.2.3] /Users/fortress/.gradle/caches/8.11.1/transforms/a13876b5fca89be83d218b04f62bbc96/transformed/jetified-activity-ktx-1.2.3/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.activity:activity:1.2.4] /Users/fortress/.gradle/caches/8.11.1/transforms/4f4ceadc44091e989ba3b20b203f0203/transformed/jetified-activity-1.2.4/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.activity:activity:1.2.4] /Users/fortress/.gradle/caches/8.11.1/transforms/4f4ceadc44091e989ba3b20b203f0203/transformed/jetified-activity-1.2.4/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.lifecycle:lifecycle-livedata-core-ktx:2.6.1] /Users/fortress/.gradle/caches/8.11.1/transforms/686736b073bd7f58ccd846ad398c0f70/transformed/jetified-lifecycle-livedata-core-ktx-2.6.1/AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-livedata-core-ktx:2.6.1] /Users/fortress/.gradle/caches/8.11.1/transforms/686736b073bd7f58ccd846ad398c0f70/transformed/jetified-lifecycle-livedata-core-ktx-2.6.1/AndroidManifest.xml:20:5-44
+MERGED from [androidx.navigation:navigation-common-ktx:2.4.1] /Users/fortress/.gradle/caches/8.11.1/transforms/3b80cdb6f479b90e40dd1feb7d157aeb/transformed/navigation-common-ktx-2.4.1/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.navigation:navigation-common-ktx:2.4.1] /Users/fortress/.gradle/caches/8.11.1/transforms/3b80cdb6f479b90e40dd1feb7d157aeb/transformed/navigation-common-ktx-2.4.1/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.navigation:navigation-common:2.4.1] /Users/fortress/.gradle/caches/8.11.1/transforms/2d673d8424468cca8527072cc7a664e6/transformed/navigation-common-2.4.1/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.navigation:navigation-common:2.4.1] /Users/fortress/.gradle/caches/8.11.1/transforms/2d673d8424468cca8527072cc7a664e6/transformed/navigation-common-2.4.1/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-savedstate:2.6.1] /Users/fortress/.gradle/caches/8.11.1/transforms/9410cf77333274adb56d5c77742273c6/transformed/jetified-lifecycle-viewmodel-savedstate-2.6.1/AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-savedstate:2.6.1] /Users/fortress/.gradle/caches/8.11.1/transforms/9410cf77333274adb56d5c77742273c6/transformed/jetified-lifecycle-viewmodel-savedstate-2.6.1/AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-livedata-core:2.6.1] /Users/fortress/.gradle/caches/8.11.1/transforms/0f997aff21d41d28074e04ba400ff111/transformed/lifecycle-livedata-core-2.6.1/AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-livedata-core:2.6.1] /Users/fortress/.gradle/caches/8.11.1/transforms/0f997aff21d41d28074e04ba400ff111/transformed/lifecycle-livedata-core-2.6.1/AndroidManifest.xml:20:5-44
+MERGED from [androidx.savedstate:savedstate-ktx:1.2.1] /Users/fortress/.gradle/caches/8.11.1/transforms/08cd2798909a7bb8f1fb67dfd7e22f7b/transformed/jetified-savedstate-ktx-1.2.1/AndroidManifest.xml:20:5-44
+MERGED from [androidx.savedstate:savedstate-ktx:1.2.1] /Users/fortress/.gradle/caches/8.11.1/transforms/08cd2798909a7bb8f1fb67dfd7e22f7b/transformed/jetified-savedstate-ktx-1.2.1/AndroidManifest.xml:20:5-44
+MERGED from [androidx.savedstate:savedstate:1.2.1] /Users/fortress/.gradle/caches/8.11.1/transforms/469ab9498616c9d2f579599bef1ddfeb/transformed/jetified-savedstate-1.2.1/AndroidManifest.xml:20:5-44
+MERGED from [androidx.savedstate:savedstate:1.2.1] /Users/fortress/.gradle/caches/8.11.1/transforms/469ab9498616c9d2f579599bef1ddfeb/transformed/jetified-savedstate-1.2.1/AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-ktx:2.6.1] /Users/fortress/.gradle/caches/8.11.1/transforms/42a25af9af8883d9ee22424152571b8d/transformed/jetified-lifecycle-viewmodel-ktx-2.6.1/AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-ktx:2.6.1] /Users/fortress/.gradle/caches/8.11.1/transforms/42a25af9af8883d9ee22424152571b8d/transformed/jetified-lifecycle-viewmodel-ktx-2.6.1/AndroidManifest.xml:20:5-44
+MERGED from [androidx.legacy:legacy-support-core-ui:1.0.0] /Users/fortress/.gradle/caches/8.11.1/transforms/0202a4c64a811ddcbb09c69c3f90d28c/transformed/legacy-support-core-ui-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.legacy:legacy-support-core-ui:1.0.0] /Users/fortress/.gradle/caches/8.11.1/transforms/0202a4c64a811ddcbb09c69c3f90d28c/transformed/legacy-support-core-ui-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.dynamicanimation:dynamicanimation:1.0.0] /Users/fortress/.gradle/caches/8.11.1/transforms/61dee504b14f9e5112c30f8355e92aa6/transformed/dynamicanimation-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.dynamicanimation:dynamicanimation:1.0.0] /Users/fortress/.gradle/caches/8.11.1/transforms/61dee504b14f9e5112c30f8355e92aa6/transformed/dynamicanimation-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.legacy:legacy-support-core-utils:1.0.0] /Users/fortress/.gradle/caches/8.11.1/transforms/781967d521e884f34d5362e7b3927a48/transformed/legacy-support-core-utils-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.legacy:legacy-support-core-utils:1.0.0] /Users/fortress/.gradle/caches/8.11.1/transforms/781967d521e884f34d5362e7b3927a48/transformed/legacy-support-core-utils-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.loader:loader:1.0.0] /Users/fortress/.gradle/caches/8.11.1/transforms/c3097cc16287748c2c31cf4100373c35/transformed/loader-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.loader:loader:1.0.0] /Users/fortress/.gradle/caches/8.11.1/transforms/c3097cc16287748c2c31cf4100373c35/transformed/loader-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-viewmodel:2.6.1] /Users/fortress/.gradle/caches/8.11.1/transforms/53ad8bc900fb226731830e7d3da8254a/transformed/lifecycle-viewmodel-2.6.1/AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-viewmodel:2.6.1] /Users/fortress/.gradle/caches/8.11.1/transforms/53ad8bc900fb226731830e7d3da8254a/transformed/lifecycle-viewmodel-2.6.1/AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-service:2.6.1] /Users/fortress/.gradle/caches/8.11.1/transforms/bff0dc92cf6888ed820953ff88acc99b/transformed/jetified-lifecycle-service-2.6.1/AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-service:2.6.1] /Users/fortress/.gradle/caches/8.11.1/transforms/bff0dc92cf6888ed820953ff88acc99b/transformed/jetified-lifecycle-service-2.6.1/AndroidManifest.xml:20:5-44
+MERGED from [androidx.emoji2:emoji2-views-helper:1.0.0] /Users/fortress/.gradle/caches/8.11.1/transforms/ca6a7d2a7e0249278b710df0a3c31938/transformed/jetified-emoji2-views-helper-1.0.0/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.emoji2:emoji2-views-helper:1.0.0] /Users/fortress/.gradle/caches/8.11.1/transforms/ca6a7d2a7e0249278b710df0a3c31938/transformed/jetified-emoji2-views-helper-1.0.0/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.emoji2:emoji2:1.0.0] /Users/fortress/.gradle/caches/8.11.1/transforms/fe381f91c604e56cbe6b0c6eca5f323e/transformed/jetified-emoji2-1.0.0/AndroidManifest.xml:21:5-23:41
+MERGED from [androidx.emoji2:emoji2:1.0.0] /Users/fortress/.gradle/caches/8.11.1/transforms/fe381f91c604e56cbe6b0c6eca5f323e/transformed/jetified-emoji2-1.0.0/AndroidManifest.xml:21:5-23:41
+MERGED from [androidx.lifecycle:lifecycle-process:2.6.1] /Users/fortress/.gradle/caches/8.11.1/transforms/54666f8ed61523dc5599de20dbf396c1/transformed/jetified-lifecycle-process-2.6.1/AndroidManifest.xml:21:5-44
+MERGED from [androidx.lifecycle:lifecycle-process:2.6.1] /Users/fortress/.gradle/caches/8.11.1/transforms/54666f8ed61523dc5599de20dbf396c1/transformed/jetified-lifecycle-process-2.6.1/AndroidManifest.xml:21:5-44
+MERGED from [androidx.lifecycle:lifecycle-livedata:2.6.1] /Users/fortress/.gradle/caches/8.11.1/transforms/4345c50eba16cc1f20e16cb6a707164f/transformed/lifecycle-livedata-2.6.1/AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-livedata:2.6.1] /Users/fortress/.gradle/caches/8.11.1/transforms/4345c50eba16cc1f20e16cb6a707164f/transformed/lifecycle-livedata-2.6.1/AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-runtime-ktx:2.6.1] /Users/fortress/.gradle/caches/8.11.1/transforms/f0af3878706e94fd41d46c9fcdca763b/transformed/jetified-lifecycle-runtime-ktx-2.6.1/AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-runtime-ktx:2.6.1] /Users/fortress/.gradle/caches/8.11.1/transforms/f0af3878706e94fd41d46c9fcdca763b/transformed/jetified-lifecycle-runtime-ktx-2.6.1/AndroidManifest.xml:20:5-44
+MERGED from [com.github.CymChad:BaseRecyclerViewAdapterHelper:3.0.4] /Users/fortress/.gradle/caches/8.11.1/transforms/23073be219b88b25509b60dc9db9dd5a/transformed/jetified-BaseRecyclerViewAdapterHelper-3.0.4/AndroidManifest.xml:7:5-9:41
+MERGED from [com.github.CymChad:BaseRecyclerViewAdapterHelper:3.0.4] /Users/fortress/.gradle/caches/8.11.1/transforms/23073be219b88b25509b60dc9db9dd5a/transformed/jetified-BaseRecyclerViewAdapterHelper-3.0.4/AndroidManifest.xml:7:5-9:41
+MERGED from [androidx.recyclerview:recyclerview:1.2.1] /Users/fortress/.gradle/caches/8.11.1/transforms/c97b4b89376f80bbc034c8f4d0e34ea9/transformed/recyclerview-1.2.1/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.recyclerview:recyclerview:1.2.1] /Users/fortress/.gradle/caches/8.11.1/transforms/c97b4b89376f80bbc034c8f4d0e34ea9/transformed/recyclerview-1.2.1/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.webkit:webkit:1.4.0] /Users/fortress/.gradle/caches/8.11.1/transforms/cc7fdfc637ddfd5b8cfe3632b1c968ac/transformed/webkit-1.4.0/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.webkit:webkit:1.4.0] /Users/fortress/.gradle/caches/8.11.1/transforms/cc7fdfc637ddfd5b8cfe3632b1c968ac/transformed/webkit-1.4.0/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.appcompat:appcompat-resources:1.4.2] /Users/fortress/.gradle/caches/8.11.1/transforms/d52c965dcd6f130d8ff6b51fd0f07aa7/transformed/jetified-appcompat-resources-1.4.2/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.appcompat:appcompat-resources:1.4.2] /Users/fortress/.gradle/caches/8.11.1/transforms/d52c965dcd6f130d8ff6b51fd0f07aa7/transformed/jetified-appcompat-resources-1.4.2/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.media:media:1.0.0] /Users/fortress/.gradle/caches/8.11.1/transforms/5b0811a5edbeea2b1446b20868716df1/transformed/media-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.media:media:1.0.0] /Users/fortress/.gradle/caches/8.11.1/transforms/5b0811a5edbeea2b1446b20868716df1/transformed/media-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.drawerlayout:drawerlayout:1.1.1] /Users/fortress/.gradle/caches/8.11.1/transforms/76609051e4d33440093624a46806a0e2/transformed/drawerlayout-1.1.1/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.drawerlayout:drawerlayout:1.1.1] /Users/fortress/.gradle/caches/8.11.1/transforms/76609051e4d33440093624a46806a0e2/transformed/drawerlayout-1.1.1/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.coordinatorlayout:coordinatorlayout:1.1.0] /Users/fortress/.gradle/caches/8.11.1/transforms/2cd04bad82ece8bea562369856ba944f/transformed/coordinatorlayout-1.1.0/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.coordinatorlayout:coordinatorlayout:1.1.0] /Users/fortress/.gradle/caches/8.11.1/transforms/2cd04bad82ece8bea562369856ba944f/transformed/coordinatorlayout-1.1.0/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.vectordrawable:vectordrawable-animated:1.1.0] /Users/fortress/.gradle/caches/8.11.1/transforms/ab6a2d4c31b59015baed665c17b04e35/transformed/vectordrawable-animated-1.1.0/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.vectordrawable:vectordrawable-animated:1.1.0] /Users/fortress/.gradle/caches/8.11.1/transforms/ab6a2d4c31b59015baed665c17b04e35/transformed/vectordrawable-animated-1.1.0/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.vectordrawable:vectordrawable:1.1.0] /Users/fortress/.gradle/caches/8.11.1/transforms/64aa9c3c7127a8e98bcd3593ca4c25c4/transformed/vectordrawable-1.1.0/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.vectordrawable:vectordrawable:1.1.0] /Users/fortress/.gradle/caches/8.11.1/transforms/64aa9c3c7127a8e98bcd3593ca4c25c4/transformed/vectordrawable-1.1.0/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.core:core-ktx:1.3.2] /Users/fortress/.gradle/caches/8.11.1/transforms/8f1f74feb4a4ed5c7425e39b1742379b/transformed/jetified-core-ktx-1.3.2/AndroidManifest.xml:5:5-7:41
+MERGED from [androidx.core:core-ktx:1.3.2] /Users/fortress/.gradle/caches/8.11.1/transforms/8f1f74feb4a4ed5c7425e39b1742379b/transformed/jetified-core-ktx-1.3.2/AndroidManifest.xml:5:5-7:41
+MERGED from [androidx.viewpager:viewpager:1.0.0] /Users/fortress/.gradle/caches/8.11.1/transforms/0f10840cec72501567e4b96e4d42bacd/transformed/viewpager-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.viewpager:viewpager:1.0.0] /Users/fortress/.gradle/caches/8.11.1/transforms/0f10840cec72501567e4b96e4d42bacd/transformed/viewpager-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.slidingpanelayout:slidingpanelayout:1.2.0] /Users/fortress/.gradle/caches/8.11.1/transforms/3dddeebb1a527e8a1940f9c1e65a48ae/transformed/slidingpanelayout-1.2.0/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.slidingpanelayout:slidingpanelayout:1.2.0] /Users/fortress/.gradle/caches/8.11.1/transforms/3dddeebb1a527e8a1940f9c1e65a48ae/transformed/slidingpanelayout-1.2.0/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.customview:customview:1.1.0] /Users/fortress/.gradle/caches/8.11.1/transforms/7145a2428f4fc486942093cc3ab50e09/transformed/customview-1.1.0/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.customview:customview:1.1.0] /Users/fortress/.gradle/caches/8.11.1/transforms/7145a2428f4fc486942093cc3ab50e09/transformed/customview-1.1.0/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.swiperefreshlayout:swiperefreshlayout:1.0.0] /Users/fortress/.gradle/caches/8.11.1/transforms/81a8d0617336fbe5c2ccf503de08f7af/transformed/swiperefreshlayout-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.swiperefreshlayout:swiperefreshlayout:1.0.0] /Users/fortress/.gradle/caches/8.11.1/transforms/81a8d0617336fbe5c2ccf503de08f7af/transformed/swiperefreshlayout-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.asynclayoutinflater:asynclayoutinflater:1.0.0] /Users/fortress/.gradle/caches/8.11.1/transforms/7a19578305901b1bdca0f2b53604eded/transformed/asynclayoutinflater-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.asynclayoutinflater:asynclayoutinflater:1.0.0] /Users/fortress/.gradle/caches/8.11.1/transforms/7a19578305901b1bdca0f2b53604eded/transformed/asynclayoutinflater-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.transition:transition:1.4.1] /Users/fortress/.gradle/caches/8.11.1/transforms/c81df435b0e597b77985f6c3a602c9f4/transformed/transition-1.4.1/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.transition:transition:1.4.1] /Users/fortress/.gradle/caches/8.11.1/transforms/c81df435b0e597b77985f6c3a602c9f4/transformed/transition-1.4.1/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.window:window:1.0.0] /Users/fortress/.gradle/caches/8.11.1/transforms/94b0af90aad9b9a15ead71da6624e4de/transformed/jetified-window-1.0.0/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.window:window:1.0.0] /Users/fortress/.gradle/caches/8.11.1/transforms/94b0af90aad9b9a15ead71da6624e4de/transformed/jetified-window-1.0.0/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.core:core:1.7.0] /Users/fortress/.gradle/caches/8.11.1/transforms/c14801aa074bda4c32f6d265ff8a6c15/transformed/core-1.7.0/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.core:core:1.7.0] /Users/fortress/.gradle/caches/8.11.1/transforms/c14801aa074bda4c32f6d265ff8a6c15/transformed/core-1.7.0/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.lifecycle:lifecycle-runtime:2.6.1] /Users/fortress/.gradle/caches/8.11.1/transforms/1b343ace7aab75b753ec20856b302980/transformed/lifecycle-runtime-2.6.1/AndroidManifest.xml:5:5-44
+MERGED from [androidx.lifecycle:lifecycle-runtime:2.6.1] /Users/fortress/.gradle/caches/8.11.1/transforms/1b343ace7aab75b753ec20856b302980/transformed/lifecycle-runtime-2.6.1/AndroidManifest.xml:5:5-44
+MERGED from [androidx.cardview:cardview:1.0.0] /Users/fortress/.gradle/caches/8.11.1/transforms/7f6112fd68d13eb162e597a70b467853/transformed/cardview-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.cardview:cardview:1.0.0] /Users/fortress/.gradle/caches/8.11.1/transforms/7f6112fd68d13eb162e597a70b467853/transformed/cardview-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [com.hwangjr.rxbus:rxbus:1.0.5] /Users/fortress/.gradle/caches/8.11.1/transforms/59fa2d45c246f7f9ca114292b82cd4e6/transformed/jetified-rxbus-1.0.5/AndroidManifest.xml:5:5-7:41
+MERGED from [com.hwangjr.rxbus:rxbus:1.0.5] /Users/fortress/.gradle/caches/8.11.1/transforms/59fa2d45c246f7f9ca114292b82cd4e6/transformed/jetified-rxbus-1.0.5/AndroidManifest.xml:5:5-7:41
+MERGED from [androidx.cursoradapter:cursoradapter:1.0.0] /Users/fortress/.gradle/caches/8.11.1/transforms/119759c785b91be65dc68987679cd8c3/transformed/cursoradapter-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.cursoradapter:cursoradapter:1.0.0] /Users/fortress/.gradle/caches/8.11.1/transforms/119759c785b91be65dc68987679cd8c3/transformed/cursoradapter-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.documentfile:documentfile:1.0.1] /Users/fortress/.gradle/caches/8.11.1/transforms/d1a79a6639291fa6c3f72bc9dfeeed7b/transformed/documentfile-1.0.1/AndroidManifest.xml:20:5-44
+MERGED from [androidx.documentfile:documentfile:1.0.1] /Users/fortress/.gradle/caches/8.11.1/transforms/d1a79a6639291fa6c3f72bc9dfeeed7b/transformed/documentfile-1.0.1/AndroidManifest.xml:20:5-44
+MERGED from [androidx.arch.core:core-runtime:2.2.0] /Users/fortress/.gradle/caches/8.11.1/transforms/54bd143af2a32bd5edc6b0dc74dbf440/transformed/core-runtime-2.2.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.arch.core:core-runtime:2.2.0] /Users/fortress/.gradle/caches/8.11.1/transforms/54bd143af2a32bd5edc6b0dc74dbf440/transformed/core-runtime-2.2.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.profileinstaller:profileinstaller:1.3.0] /Users/fortress/.gradle/caches/8.11.1/transforms/1379a32d1540e8b4abf2d91884ea22e6/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:21:5-44
+MERGED from [androidx.profileinstaller:profileinstaller:1.3.0] /Users/fortress/.gradle/caches/8.11.1/transforms/1379a32d1540e8b4abf2d91884ea22e6/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:21:5-44
+MERGED from [androidx.startup:startup-runtime:1.1.1] /Users/fortress/.gradle/caches/8.11.1/transforms/c985ed937717e793df4e8c25ceba7b9a/transformed/jetified-startup-runtime-1.1.1/AndroidManifest.xml:21:5-23:41
+MERGED from [androidx.startup:startup-runtime:1.1.1] /Users/fortress/.gradle/caches/8.11.1/transforms/c985ed937717e793df4e8c25ceba7b9a/transformed/jetified-startup-runtime-1.1.1/AndroidManifest.xml:21:5-23:41
+MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] /Users/fortress/.gradle/caches/8.11.1/transforms/973b56204c3ca2b6bc43762c5f0146b4/transformed/versionedparcelable-1.1.1/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] /Users/fortress/.gradle/caches/8.11.1/transforms/973b56204c3ca2b6bc43762c5f0146b4/transformed/versionedparcelable-1.1.1/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.tracing:tracing:1.0.0] /Users/fortress/.gradle/caches/8.11.1/transforms/b237f50c2c3cd72b82065e0d9d46045e/transformed/jetified-tracing-1.0.0/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.tracing:tracing:1.0.0] /Users/fortress/.gradle/caches/8.11.1/transforms/b237f50c2c3cd72b82065e0d9d46045e/transformed/jetified-tracing-1.0.0/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.localbroadcastmanager:localbroadcastmanager:1.0.0] /Users/fortress/.gradle/caches/8.11.1/transforms/567a21245a126bf223562308cbb23bf6/transformed/localbroadcastmanager-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.localbroadcastmanager:localbroadcastmanager:1.0.0] /Users/fortress/.gradle/caches/8.11.1/transforms/567a21245a126bf223562308cbb23bf6/transformed/localbroadcastmanager-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.print:print:1.0.0] /Users/fortress/.gradle/caches/8.11.1/transforms/4478c495aba4063d5179cee3f0ef2512/transformed/print-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.print:print:1.0.0] /Users/fortress/.gradle/caches/8.11.1/transforms/4478c495aba4063d5179cee3f0ef2512/transformed/print-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.interpolator:interpolator:1.0.0] /Users/fortress/.gradle/caches/8.11.1/transforms/e5b616c60ca19118849bcb7fa30ee06a/transformed/interpolator-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.interpolator:interpolator:1.0.0] /Users/fortress/.gradle/caches/8.11.1/transforms/e5b616c60ca19118849bcb7fa30ee06a/transformed/interpolator-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [com.kyleduo.switchbutton:library:2.0.0] /Users/fortress/.gradle/caches/8.11.1/transforms/625aaac3d281b7c003d5aa7bbb849c57/transformed/jetified-library-2.0.0/AndroidManifest.xml:8:5-10:41
+MERGED from [com.kyleduo.switchbutton:library:2.0.0] /Users/fortress/.gradle/caches/8.11.1/transforms/625aaac3d281b7c003d5aa7bbb849c57/transformed/jetified-library-2.0.0/AndroidManifest.xml:8:5-10:41
+MERGED from [com.github.warkiz.widget:indicatorseekbar:2.1.2] /Users/fortress/.gradle/caches/8.11.1/transforms/e5ee0a8636c2145daeadeba555f5a7f5/transformed/jetified-indicatorseekbar-2.1.2/AndroidManifest.xml:7:5-9:41
+MERGED from [com.github.warkiz.widget:indicatorseekbar:2.1.2] /Users/fortress/.gradle/caches/8.11.1/transforms/e5ee0a8636c2145daeadeba555f5a7f5/transformed/jetified-indicatorseekbar-2.1.2/AndroidManifest.xml:7:5-9:41
+MERGED from [com.koushikdutta.async:androidasync:3.1.0] /Users/fortress/.gradle/caches/8.11.1/transforms/4d402fbb71684dc9c5877edf892fa7e9/transformed/jetified-androidasync-3.1.0/AndroidManifest.xml:7:5-9:41
+MERGED from [com.koushikdutta.async:androidasync:3.1.0] /Users/fortress/.gradle/caches/8.11.1/transforms/4d402fbb71684dc9c5877edf892fa7e9/transformed/jetified-androidasync-3.1.0/AndroidManifest.xml:7:5-9:41
+MERGED from [com.jakewharton.timber:timber:4.7.1] /Users/fortress/.gradle/caches/8.11.1/transforms/2ff22d3021b7bff388d5b6bf68a5c46d/transformed/jetified-timber-4.7.1/AndroidManifest.xml:5:5-43
+MERGED from [com.jakewharton.timber:timber:4.7.1] /Users/fortress/.gradle/caches/8.11.1/transforms/2ff22d3021b7bff388d5b6bf68a5c46d/transformed/jetified-timber-4.7.1/AndroidManifest.xml:5:5-43
+MERGED from [com.wang.avi:library:2.1.3] /Users/fortress/.gradle/caches/8.11.1/transforms/df70cf75c8130db933322bdcd30832f3/transformed/jetified-library-2.1.3/AndroidManifest.xml:7:5-9:41
+MERGED from [com.wang.avi:library:2.1.3] /Users/fortress/.gradle/caches/8.11.1/transforms/df70cf75c8130db933322bdcd30832f3/transformed/jetified-library-2.1.3/AndroidManifest.xml:7:5-9:41
+MERGED from [androidx.annotation:annotation-experimental:1.1.0] /Users/fortress/.gradle/caches/8.11.1/transforms/b72894e8de7418e5dff26d74a29c95e6/transformed/jetified-annotation-experimental-1.1.0/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.annotation:annotation-experimental:1.1.0] /Users/fortress/.gradle/caches/8.11.1/transforms/b72894e8de7418e5dff26d74a29c95e6/transformed/jetified-annotation-experimental-1.1.0/AndroidManifest.xml:20:5-22:41
+MERGED from [io.reactivex:rxandroid:1.2.1] /Users/fortress/.gradle/caches/8.11.1/transforms/99b123e0c64eed0a82a2a96fca3c2d3a/transformed/jetified-rxandroid-1.2.1/AndroidManifest.xml:19:5-43
+MERGED from [io.reactivex:rxandroid:1.2.1] /Users/fortress/.gradle/caches/8.11.1/transforms/99b123e0c64eed0a82a2a96fca3c2d3a/transformed/jetified-rxandroid-1.2.1/AndroidManifest.xml:19:5-43
+	android:targetSdkVersion
+		INJECTED from /Users/fortress/powerband/ghubcode/Android-JL_OTA/code/JL_OTA_Android_V1.8.1_SDK_V1.10.0/otasdk/src/main/AndroidManifest.xml
+	android:minSdkVersion
+		INJECTED from /Users/fortress/powerband/ghubcode/Android-JL_OTA/code/JL_OTA_Android_V1.8.1_SDK_V1.10.0/otasdk/src/main/AndroidManifest.xml
+activity#com.jieli.component.permission.PermissionActivity
+ADDED from [jl-component-lib_V1.2.2-release.aar] /Users/fortress/.gradle/caches/8.11.1/transforms/70381f6049fc61e91ed6ada3b1eaeeef/transformed/jetified-jl-component-lib_V1.2.2-release/AndroidManifest.xml:13:9-15:50
+	android:theme
+		ADDED from [jl-component-lib_V1.2.2-release.aar] /Users/fortress/.gradle/caches/8.11.1/transforms/70381f6049fc61e91ed6ada3b1eaeeef/transformed/jetified-jl-component-lib_V1.2.2-release/AndroidManifest.xml:15:13-47
+	android:name
+		ADDED from [jl-component-lib_V1.2.2-release.aar] /Users/fortress/.gradle/caches/8.11.1/transforms/70381f6049fc61e91ed6ada3b1eaeeef/transformed/jetified-jl-component-lib_V1.2.2-release/AndroidManifest.xml:14:13-77
+activity#me.devilsen.czxing.ScanActivity
+ADDED from [czxing_V1.1.0-debug.aar] /Users/fortress/.gradle/caches/8.11.1/transforms/0b6b9b58d1639d58c9a55e4f28990d3c/transformed/jetified-czxing_V1.1.0-debug/AndroidManifest.xml:17:9-22:48
+	android:enabled
+		ADDED from [czxing_V1.1.0-debug.aar] /Users/fortress/.gradle/caches/8.11.1/transforms/0b6b9b58d1639d58c9a55e4f28990d3c/transformed/jetified-czxing_V1.1.0-debug/AndroidManifest.xml:19:13-35
+	android:launchMode
+		ADDED from [czxing_V1.1.0-debug.aar] /Users/fortress/.gradle/caches/8.11.1/transforms/0b6b9b58d1639d58c9a55e4f28990d3c/transformed/jetified-czxing_V1.1.0-debug/AndroidManifest.xml:21:13-43
+	android:exported
+		ADDED from [czxing_V1.1.0-debug.aar] /Users/fortress/.gradle/caches/8.11.1/transforms/0b6b9b58d1639d58c9a55e4f28990d3c/transformed/jetified-czxing_V1.1.0-debug/AndroidManifest.xml:20:13-36
+	android:theme
+		ADDED from [czxing_V1.1.0-debug.aar] /Users/fortress/.gradle/caches/8.11.1/transforms/0b6b9b58d1639d58c9a55e4f28990d3c/transformed/jetified-czxing_V1.1.0-debug/AndroidManifest.xml:22:13-45
+	android:name
+		ADDED from [czxing_V1.1.0-debug.aar] /Users/fortress/.gradle/caches/8.11.1/transforms/0b6b9b58d1639d58c9a55e4f28990d3c/transformed/jetified-czxing_V1.1.0-debug/AndroidManifest.xml:18:13-59
+activity#me.devilsen.czxing.ResultActivity
+ADDED from [czxing_V1.1.0-debug.aar] /Users/fortress/.gradle/caches/8.11.1/transforms/0b6b9b58d1639d58c9a55e4f28990d3c/transformed/jetified-czxing_V1.1.0-debug/AndroidManifest.xml:23:9-28:54
+	android:enabled
+		ADDED from [czxing_V1.1.0-debug.aar] /Users/fortress/.gradle/caches/8.11.1/transforms/0b6b9b58d1639d58c9a55e4f28990d3c/transformed/jetified-czxing_V1.1.0-debug/AndroidManifest.xml:25:13-35
+	android:launchMode
+		ADDED from [czxing_V1.1.0-debug.aar] /Users/fortress/.gradle/caches/8.11.1/transforms/0b6b9b58d1639d58c9a55e4f28990d3c/transformed/jetified-czxing_V1.1.0-debug/AndroidManifest.xml:27:13-43
+	android:exported
+		ADDED from [czxing_V1.1.0-debug.aar] /Users/fortress/.gradle/caches/8.11.1/transforms/0b6b9b58d1639d58c9a55e4f28990d3c/transformed/jetified-czxing_V1.1.0-debug/AndroidManifest.xml:26:13-36
+	android:theme
+		ADDED from [czxing_V1.1.0-debug.aar] /Users/fortress/.gradle/caches/8.11.1/transforms/0b6b9b58d1639d58c9a55e4f28990d3c/transformed/jetified-czxing_V1.1.0-debug/AndroidManifest.xml:28:13-51
+	android:name
+		ADDED from [czxing_V1.1.0-debug.aar] /Users/fortress/.gradle/caches/8.11.1/transforms/0b6b9b58d1639d58c9a55e4f28990d3c/transformed/jetified-czxing_V1.1.0-debug/AndroidManifest.xml:24:13-61
+uses-permission#android.permission.ACCESS_COARSE_LOCATION
+ADDED from [jl_bt_ota_V1.10.0_10931-release.aar] /Users/fortress/.gradle/caches/8.11.1/transforms/4c11081bd5effc69bf1dd7f52ecb9463/transformed/jetified-jl_bt_ota_V1.10.0_10931-release/AndroidManifest.xml:8:5-81
+	android:name
+		ADDED from [jl_bt_ota_V1.10.0_10931-release.aar] /Users/fortress/.gradle/caches/8.11.1/transforms/4c11081bd5effc69bf1dd7f52ecb9463/transformed/jetified-jl_bt_ota_V1.10.0_10931-release/AndroidManifest.xml:8:22-78
+provider#androidx.startup.InitializationProvider
+ADDED from [androidx.emoji2:emoji2:1.0.0] /Users/fortress/.gradle/caches/8.11.1/transforms/fe381f91c604e56cbe6b0c6eca5f323e/transformed/jetified-emoji2-1.0.0/AndroidManifest.xml:26:9-34:20
+MERGED from [androidx.lifecycle:lifecycle-process:2.6.1] /Users/fortress/.gradle/caches/8.11.1/transforms/54666f8ed61523dc5599de20dbf396c1/transformed/jetified-lifecycle-process-2.6.1/AndroidManifest.xml:24:9-32:20
+MERGED from [androidx.lifecycle:lifecycle-process:2.6.1] /Users/fortress/.gradle/caches/8.11.1/transforms/54666f8ed61523dc5599de20dbf396c1/transformed/jetified-lifecycle-process-2.6.1/AndroidManifest.xml:24:9-32:20
+MERGED from [androidx.profileinstaller:profileinstaller:1.3.0] /Users/fortress/.gradle/caches/8.11.1/transforms/1379a32d1540e8b4abf2d91884ea22e6/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:24:9-32:20
+MERGED from [androidx.profileinstaller:profileinstaller:1.3.0] /Users/fortress/.gradle/caches/8.11.1/transforms/1379a32d1540e8b4abf2d91884ea22e6/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:24:9-32:20
+MERGED from [androidx.startup:startup-runtime:1.1.1] /Users/fortress/.gradle/caches/8.11.1/transforms/c985ed937717e793df4e8c25ceba7b9a/transformed/jetified-startup-runtime-1.1.1/AndroidManifest.xml:26:9-30:34
+MERGED from [androidx.startup:startup-runtime:1.1.1] /Users/fortress/.gradle/caches/8.11.1/transforms/c985ed937717e793df4e8c25ceba7b9a/transformed/jetified-startup-runtime-1.1.1/AndroidManifest.xml:26:9-30:34
+	tools:node
+		ADDED from [androidx.emoji2:emoji2:1.0.0] /Users/fortress/.gradle/caches/8.11.1/transforms/fe381f91c604e56cbe6b0c6eca5f323e/transformed/jetified-emoji2-1.0.0/AndroidManifest.xml:30:13-31
+	android:authorities
+		ADDED from [androidx.emoji2:emoji2:1.0.0] /Users/fortress/.gradle/caches/8.11.1/transforms/fe381f91c604e56cbe6b0c6eca5f323e/transformed/jetified-emoji2-1.0.0/AndroidManifest.xml:28:13-68
+	android:exported
+		ADDED from [androidx.emoji2:emoji2:1.0.0] /Users/fortress/.gradle/caches/8.11.1/transforms/fe381f91c604e56cbe6b0c6eca5f323e/transformed/jetified-emoji2-1.0.0/AndroidManifest.xml:29:13-37
+	android:name
+		ADDED from [androidx.emoji2:emoji2:1.0.0] /Users/fortress/.gradle/caches/8.11.1/transforms/fe381f91c604e56cbe6b0c6eca5f323e/transformed/jetified-emoji2-1.0.0/AndroidManifest.xml:27:13-67
+meta-data#androidx.emoji2.text.EmojiCompatInitializer
+ADDED from [androidx.emoji2:emoji2:1.0.0] /Users/fortress/.gradle/caches/8.11.1/transforms/fe381f91c604e56cbe6b0c6eca5f323e/transformed/jetified-emoji2-1.0.0/AndroidManifest.xml:31:13-33:52
+	android:value
+		ADDED from [androidx.emoji2:emoji2:1.0.0] /Users/fortress/.gradle/caches/8.11.1/transforms/fe381f91c604e56cbe6b0c6eca5f323e/transformed/jetified-emoji2-1.0.0/AndroidManifest.xml:33:17-49
+	android:name
+		ADDED from [androidx.emoji2:emoji2:1.0.0] /Users/fortress/.gradle/caches/8.11.1/transforms/fe381f91c604e56cbe6b0c6eca5f323e/transformed/jetified-emoji2-1.0.0/AndroidManifest.xml:32:17-75
+meta-data#androidx.lifecycle.ProcessLifecycleInitializer
+ADDED from [androidx.lifecycle:lifecycle-process:2.6.1] /Users/fortress/.gradle/caches/8.11.1/transforms/54666f8ed61523dc5599de20dbf396c1/transformed/jetified-lifecycle-process-2.6.1/AndroidManifest.xml:29:13-31:52
+	android:value
+		ADDED from [androidx.lifecycle:lifecycle-process:2.6.1] /Users/fortress/.gradle/caches/8.11.1/transforms/54666f8ed61523dc5599de20dbf396c1/transformed/jetified-lifecycle-process-2.6.1/AndroidManifest.xml:31:17-49
+	android:name
+		ADDED from [androidx.lifecycle:lifecycle-process:2.6.1] /Users/fortress/.gradle/caches/8.11.1/transforms/54666f8ed61523dc5599de20dbf396c1/transformed/jetified-lifecycle-process-2.6.1/AndroidManifest.xml:30:17-78
+uses-library#androidx.window.extensions
+ADDED from [androidx.window:window:1.0.0] /Users/fortress/.gradle/caches/8.11.1/transforms/94b0af90aad9b9a15ead71da6624e4de/transformed/jetified-window-1.0.0/AndroidManifest.xml:25:9-27:40
+	android:required
+		ADDED from [androidx.window:window:1.0.0] /Users/fortress/.gradle/caches/8.11.1/transforms/94b0af90aad9b9a15ead71da6624e4de/transformed/jetified-window-1.0.0/AndroidManifest.xml:27:13-37
+	android:name
+		ADDED from [androidx.window:window:1.0.0] /Users/fortress/.gradle/caches/8.11.1/transforms/94b0af90aad9b9a15ead71da6624e4de/transformed/jetified-window-1.0.0/AndroidManifest.xml:26:13-54
+uses-library#androidx.window.sidecar
+ADDED from [androidx.window:window:1.0.0] /Users/fortress/.gradle/caches/8.11.1/transforms/94b0af90aad9b9a15ead71da6624e4de/transformed/jetified-window-1.0.0/AndroidManifest.xml:28:9-30:40
+	android:required
+		ADDED from [androidx.window:window:1.0.0] /Users/fortress/.gradle/caches/8.11.1/transforms/94b0af90aad9b9a15ead71da6624e4de/transformed/jetified-window-1.0.0/AndroidManifest.xml:30:13-37
+	android:name
+		ADDED from [androidx.window:window:1.0.0] /Users/fortress/.gradle/caches/8.11.1/transforms/94b0af90aad9b9a15ead71da6624e4de/transformed/jetified-window-1.0.0/AndroidManifest.xml:29:13-51
+meta-data#androidx.profileinstaller.ProfileInstallerInitializer
+ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] /Users/fortress/.gradle/caches/8.11.1/transforms/1379a32d1540e8b4abf2d91884ea22e6/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:29:13-31:52
+	android:value
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] /Users/fortress/.gradle/caches/8.11.1/transforms/1379a32d1540e8b4abf2d91884ea22e6/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:31:17-49
+	android:name
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] /Users/fortress/.gradle/caches/8.11.1/transforms/1379a32d1540e8b4abf2d91884ea22e6/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:30:17-85
+receiver#androidx.profileinstaller.ProfileInstallReceiver
+ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] /Users/fortress/.gradle/caches/8.11.1/transforms/1379a32d1540e8b4abf2d91884ea22e6/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:34:9-52:20
+	android:enabled
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] /Users/fortress/.gradle/caches/8.11.1/transforms/1379a32d1540e8b4abf2d91884ea22e6/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:37:13-35
+	android:exported
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] /Users/fortress/.gradle/caches/8.11.1/transforms/1379a32d1540e8b4abf2d91884ea22e6/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:38:13-36
+	android:permission
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] /Users/fortress/.gradle/caches/8.11.1/transforms/1379a32d1540e8b4abf2d91884ea22e6/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:39:13-57
+	android:directBootAware
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] /Users/fortress/.gradle/caches/8.11.1/transforms/1379a32d1540e8b4abf2d91884ea22e6/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:36:13-44
+	android:name
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] /Users/fortress/.gradle/caches/8.11.1/transforms/1379a32d1540e8b4abf2d91884ea22e6/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:35:13-76
+intent-filter#action:name:androidx.profileinstaller.action.INSTALL_PROFILE
+ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] /Users/fortress/.gradle/caches/8.11.1/transforms/1379a32d1540e8b4abf2d91884ea22e6/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:40:13-42:29
+action#androidx.profileinstaller.action.INSTALL_PROFILE
+ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] /Users/fortress/.gradle/caches/8.11.1/transforms/1379a32d1540e8b4abf2d91884ea22e6/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:41:17-91
+	android:name
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] /Users/fortress/.gradle/caches/8.11.1/transforms/1379a32d1540e8b4abf2d91884ea22e6/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:41:25-88
+intent-filter#action:name:androidx.profileinstaller.action.SKIP_FILE
+ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] /Users/fortress/.gradle/caches/8.11.1/transforms/1379a32d1540e8b4abf2d91884ea22e6/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:43:13-45:29
+action#androidx.profileinstaller.action.SKIP_FILE
+ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] /Users/fortress/.gradle/caches/8.11.1/transforms/1379a32d1540e8b4abf2d91884ea22e6/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:44:17-85
+	android:name
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] /Users/fortress/.gradle/caches/8.11.1/transforms/1379a32d1540e8b4abf2d91884ea22e6/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:44:25-82
+intent-filter#action:name:androidx.profileinstaller.action.SAVE_PROFILE
+ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] /Users/fortress/.gradle/caches/8.11.1/transforms/1379a32d1540e8b4abf2d91884ea22e6/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:46:13-48:29
+action#androidx.profileinstaller.action.SAVE_PROFILE
+ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] /Users/fortress/.gradle/caches/8.11.1/transforms/1379a32d1540e8b4abf2d91884ea22e6/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:47:17-88
+	android:name
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] /Users/fortress/.gradle/caches/8.11.1/transforms/1379a32d1540e8b4abf2d91884ea22e6/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:47:25-85
+intent-filter#action:name:androidx.profileinstaller.action.BENCHMARK_OPERATION
+ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] /Users/fortress/.gradle/caches/8.11.1/transforms/1379a32d1540e8b4abf2d91884ea22e6/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:49:13-51:29
+action#androidx.profileinstaller.action.BENCHMARK_OPERATION
+ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] /Users/fortress/.gradle/caches/8.11.1/transforms/1379a32d1540e8b4abf2d91884ea22e6/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:50:17-95
+	android:name
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] /Users/fortress/.gradle/caches/8.11.1/transforms/1379a32d1540e8b4abf2d91884ea22e6/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:50:25-92
