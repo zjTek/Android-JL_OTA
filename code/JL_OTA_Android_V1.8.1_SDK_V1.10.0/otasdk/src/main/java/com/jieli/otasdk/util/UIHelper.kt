@@ -119,7 +119,6 @@ object UIHelper {
                                 contentResolver.openInputStream(uri),
                                 resultPath
                             )
-                            showTips(tag, context.getString(R.string.please_refresh_web))
                             callback?.onSuccess(true)
                         } catch (e: FileNotFoundException) {
                             showTips(tag, context.getString(R.string.upload_failed))

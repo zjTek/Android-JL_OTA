@@ -11,6 +11,7 @@ import com.jieli.otasdk.ui.base.BaseActivity
 import com.jieli.otasdk.ui.base.WebFragment
 import com.jieli.otasdk.ui.dialog.PrivacyPolicyDialog
 import com.jieli.otasdk.ui.home.MainActivity
+import kotlinx.coroutines.MainScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
@@ -22,7 +23,11 @@ class WelcomeActivity : BaseActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_welcome)
-        checkAgreePolicy()
+        MainScope().launch {
+            MainApplication.instance.init()
+            delay(1000)
+            goToMainActivity()
+        }
     }
 
     private fun goToMainActivity() {

@@ -217,7 +217,7 @@ open class BaseBluetoothFragment : BaseFragment() {
                 dialog.dismiss()
                 onFail()
             }
-            .confirmBtn(getString(R.string.to_setting), R.color.red_FF688C) { dialog, _ ->
+            .confirmBtn(getString(R.string.delete), R.color.red_FF688C) { dialog, _ ->
                 dialog.dismiss()
                 method()
             }.build().also {

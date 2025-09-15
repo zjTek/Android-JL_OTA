@@ -93,13 +93,13 @@ class ConnectViewModel : BluetoothViewModel() {
 
     fun isScanning(): Boolean = bluetoothHelper.isScanning()
 
-    fun startScan() {
+    fun startScan(): Boolean {
         if (!BluetoothUtil.isBluetoothEnable()) {
             AppUtil.enableBluetooth(getContext())
-            return
+            return false
         }
-        if (isScanning()) return
-        bluetoothHelper.startScan(OtaConstant.SCAN_TIMEOUT)
+        if (isScanning()) return false
+        return bluetoothHelper.startScan(OtaConstant.SCAN_TIMEOUT)
     }
 
     fun stopScan() {

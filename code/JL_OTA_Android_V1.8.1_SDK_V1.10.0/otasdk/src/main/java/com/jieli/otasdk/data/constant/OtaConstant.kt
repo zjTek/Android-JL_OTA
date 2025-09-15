@@ -53,7 +53,7 @@ class OtaConstant {
         const val DIR_UPGRADE = "upgrade"
         const val DIR_LOGCAT = "logcat"
 
-        const val SCAN_TIMEOUT = 30 * 1000L
+        const val SCAN_TIMEOUT = 10 * 1000L
 
 
         fun formatString(format: String, vararg args: Any?): String {

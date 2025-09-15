@@ -282,7 +282,7 @@ class OtaAutoTestFragment : BaseFileFragment() {
                     AppUtil.printBtDeviceInfo(device)
                 }"
             )
-            (requireActivity() as MainActivity).switchSubFragment(1)
+//            (requireActivity() as MainActivity).switchSubFragment(1)
             if (!otaViewModel.isOTA()) {
                 showTips(getString(R.string.device_must_mandatory_upgrade))
             }
@@ -328,8 +328,8 @@ class OtaAutoTestFragment : BaseFileFragment() {
 
     private fun updateConnectedDeviceInfo(device: BluetoothDevice?) {
         if (!isFragmentValid) return
-        binding.tvConnectDevTypeVale.text =
-            DeviceUtil.getBtDeviceTypeString(requireContext(), device)
+//        binding.tvConnectDevTypeVale.text =
+//            DeviceUtil.getBtDeviceTypeString(requireContext(), device)
         binding.tvConnectStatus.let {
             it.text = if (otaViewModel.isDeviceConnected(device)) {
                 getString(R.string.device_status_connected)

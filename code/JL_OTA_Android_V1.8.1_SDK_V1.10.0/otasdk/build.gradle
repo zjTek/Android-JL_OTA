@@ -10,9 +10,10 @@ android {
     defaultConfig {
         minSdk 21
         targetSdk 34
-        versionCode 10807
-        versionName "1.8.1"
-        archivesBaseName = getAppName("JLOTA", versionName, versionCode)
+        versionCode 1
+        versionName "1.1"
+        applicationId "com.powerband.otasdk"
+        archivesBaseName = getAppName("PBOTA", versionName, versionCode)
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         resValue "string", "user_agreement_url", "https://cam.jieliapp.com/app/app.user.service.protocol.html"
